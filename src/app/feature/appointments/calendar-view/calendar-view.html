@@ -1,125 +1,136 @@
-<div class="overflow-x-auto rounded-2xl border border-border bg-surface">
-  <div class="grid min-w-[760px]" [style.grid-template-columns]="gridTemplate()">
-    <!-- Encabezado: días -->
+<div class="overflow-x-auto rounded-2xl border border-border bg-surface shadow-[0_1px_2px_rgb(3_34_70/0.05)]">
+  <div class="grid min-w-190" [style.grid-template-columns]="gridTemplate()">
     <div class="sticky top-0 z-20 border-b border-border bg-surface"></div>
     @for (day of days(); track day.getTime()) {
-      <div class="sticky top-0 z-20 flex h-11 cursor-default items-center justify-center gap-1.5 border-b border-l border-border bg-surface text-xs font-semibold capitalize"
-        [class.text-brand]="isToday(day)" [class.text-navy]="!isToday(day)"
-        (mouseenter)="showDay($event, day)" (mouseleave)="hideHover()">
-        <span [class.rounded-full]="isToday(day)" [class.bg-icon-soft]="isToday(day)" [class.px-2]="isToday(day)" [class.py-0.5]="isToday(day)">
-          {{ dayLabel(day) }}
+      <div (mouseenter)="showDay($event, day)" (mouseleave)="hideHover()"
+        class="sticky top-0 z-20 flex h-16 cursor-default items-center justify-center gap-2 border-b border-l border-border bg-surface">
+        <span class="flex flex-col items-center leading-none">
+          <span class="text-xs font-medium capitalize" [class]="isToday(day) ? 'text-brand-fg' : 'text-muted'">{{ weekdayLabel(day) }}</span>
+          <span class="mt-1 flex size-8 items-center justify-center rounded-full text-base font-semibold tabular-nums"
+            [class]="isToday(day) ? 'bg-brand text-white' : 'text-fg'">{{ day.getDate() }}</span>
         </span>
         @if (appointmentsFor(day).length; as count) {
-          <span class="rounded-full bg-icon-soft px-1.5 py-0.5 text-[10px] font-semibold text-brand normal-case">{{ count }}</span>
+          <span class="self-end mb-2 rounded-full bg-surface-alt px-1.5 py-0.5 text-[0.6875rem] font-semibold text-muted tabular-nums"
+            [attr.aria-label]="count + (count === 1 ? ' cita' : ' citas')">{{ count }}</span>
         }
       </div>
     }
 
-    <!-- Columna de horas: franjas fijas, solo para el rótulo -->
     <div class="flex flex-col">
       @for (hour of hours; track hour) {
-        <div [style.height.px]="rowHeight" class="border-b border-border px-2 pt-2 text-right text-xs text-muted">{{ timeLabel(hour) }}</div>
+        <div [style.height.px]="rowHeight" class="border-b border-border pr-3 text-right">
+          <span class="relative -top-2 bg-surface pl-1 text-xs text-muted tabular-nums">{{ timeLabel(hour) }}</span>
+        </div>
       }
     </div>
 
-    <!-- Una columna por día: fondo de franjas clickeables + tarjetas posicionadas por hora/duración real -->
     @for (day of days(); track day.getTime(); let di = $index) {
-      <div class="relative border-l border-border">
-        <div class="flex flex-col">
-          @for (hour of hours; track hour) {
-            <div [style.height.px]="rowHeight" class="border-b border-border transition-colors"
-              [class]="isBlockedCell(day, hour) ? 'calendar-cell-blocked cursor-not-allowed bg-surface-alt' : 'cursor-pointer hover:bg-icon-soft'"
-              (click)="onCellClick(day, hour)"></div>
-          }
-        </div>
+        <div class="relative border-l border-border" [class.bg-brand-soft/30]="isToday(day)">
+          <div class="flex flex-col">
+            @for (hour of hours; track hour) {
+              <div [style.height.px]="rowHeight" (click)="onCellClick(day, hour)"
+                class="relative border-b border-border transition-colors after:pointer-events-none after:absolute after:inset-x-0 after:top-1/2 after:border-t after:border-dashed after:border-border"
+                [class]="isPastCell(day, hour)
+                  ? 'cursor-not-allowed bg-table-head/70'
+                  : isOutsideSchedule(day, hour)
+                    ? 'cursor-not-allowed bg-[repeating-linear-gradient(135deg,var(--color-border)_0_1px,transparent_1px_8px)]'
+                    : 'cursor-pointer hover:bg-brand-soft/60'"></div>
+            }
+          </div>
 
-        <div class="pointer-events-none absolute inset-0">
-          @for (card of dayLayouts()[di]; track card.appt.id) {
-            <button type="button" (click)="onSelect(card.appt); $event.stopPropagation()"
-              (mouseenter)="showAppointment($event, card.appt)" (mouseleave)="hideHover()"
-              (focus)="showAppointment($event, card.appt)" (blur)="hideHover()"
-              class="pointer-events-auto absolute cursor-pointer overflow-hidden rounded-lg border border-l-4 px-2.5 py-1.5 text-left text-xs leading-snug transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-brand"
-              [style.top.px]="card.top" [style.height.px]="card.height" [style.left]="card.left" [style.width]="card.width"
-              [class]="accentClass(card.appt) + (isInactive(card.appt)
-                ? ' border-dashed border-border bg-surface text-fg-muted'
-                : ' border-brand/15 bg-icon-soft text-brand')">
-              <span class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold whitespace-nowrap">{{ apptTimeRange(card.appt) }}</span>
-                <span class="shrink-0 text-[10px] text-fg-muted">{{ durationMinutes(card.appt) }}′</span>
-              </span>
-              <span class="mt-0.5 block truncate font-medium" [class.text-navy]="!isInactive(card.appt)" [class.line-through]="isInactive(card.appt)">
-                {{ apptTitle(card.appt) }}
-              </span>
-              @if (card.appt.service_name) {
-                <span class="block truncate text-[11px] text-fg-muted">{{ card.appt.service_name }}</span>
-              }
-            </button>
+          @if (isToday(day) && nowTop() !== null) {
+            <div class="pointer-events-none absolute inset-x-0 z-10 flex items-center" [style.top.px]="nowTop()" aria-hidden="true">
+              <span class="-ml-1 size-2 rounded-full bg-danger"></span>
+              <span class="h-0.5 flex-1 bg-danger"></span>
+            </div>
           }
+
+          <div class="pointer-events-none absolute inset-x-1 inset-y-0">
+            @for (card of dayLayouts()[di]; track card.appt.id) {
+              <button type="button" (click)="onSelect(card.appt); $event.stopPropagation()"
+                (mouseenter)="showAppointment($event, card.appt)" (mouseleave)="hideHover()"
+                (focus)="showAppointment($event, card.appt)" (blur)="hideHover()"
+                [style.top.px]="card.top" [style.height.px]="card.height" [style.left]="card.left" [style.width]="card.width"
+                class="pointer-events-auto absolute overflow-hidden rounded-lg border px-2 text-left text-xs leading-snug transition-[box-shadow,border-color] duration-150 hover:z-10 hover:shadow-[0_4px_12px_rgb(3_34_70/0.14)] focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand"
+                [class]="cardSurface(card.appt) + (card.height < 52 ? ' flex items-center py-0' : ' py-1.5')">
+                <app-calendar-appointment-card [appointment]="card.appt" [compact]="card.height < 52" />
+              </button>
+            }
+          </div>
         </div>
-      </div>
-    }
+      }
   </div>
+
+  <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border px-4 py-3 text-xs text-muted" aria-label="Estados de cita">
+    @for (item of legend; track item.status) {
+      <li class="flex items-center gap-1.5">
+        <span class="flex size-5 items-center justify-center rounded-md border text-[0.6875rem]" [class]="item.surface">
+          <i [class]="'ti ti-' + item.icon" aria-hidden="true"></i>
+        </span>
+        {{ item.label }}
+      </li>
+    }
+  </ul>
 </div>
 
-<!-- Popover de hover: detalle de la cita o resumen del día -->
 @if (hoverCard(); as card) {
   <div role="tooltip"
-    class="pointer-events-none fixed z-50 max-h-[70vh] overflow-hidden rounded-xl border border-border bg-surface p-4 text-sm text-fg shadow-xl"
+    class="pointer-events-none fixed z-50 max-h-[70vh] animate-popover-in overflow-hidden rounded-xl border border-border bg-surface p-4 text-sm text-fg shadow-[0_12px_32px_rgb(3_34_70/0.16)] motion-reduce:animate-none"
     [style.top.px]="card.top" [style.left.px]="card.left" [style.width.px]="popoverWidth">
     @if (card.kind === 'appointment') {
       @let appt = card.appt;
-      <div class="flex items-start justify-between gap-2">
-        <div class="min-w-0">
-          <p class="truncate text-base font-semibold text-navy">{{ appt.patient_name || 'Paciente' }}</p>
-          <p class="mt-0.5 text-xs text-muted">{{ apptTimeRange(appt) }} · {{ durationMinutes(appt) }} min</p>
-        </div>
+      <div class="flex flex-col items-start gap-2">
         @if (statusLabel(appt); as label) {
           <app-status-chip [label]="label" [tone]="statusTone(appt)" />
         }
+        <div class="min-w-0 max-w-full">
+          <p class="text-base leading-snug font-semibold text-balance text-fg">{{ appt.patient_name || 'Paciente' }}</p>
+          <p class="mt-0.5 text-xs whitespace-nowrap text-muted tabular-nums">{{ apptTimeRange(appt) }}, {{ durationMinutes(appt) }} min</p>
+        </div>
       </div>
 
       <div class="mt-3 flex flex-col gap-1.5 text-xs">
         @if (appt.professional_name) {
-          <div class="flex gap-2"><i class="ti ti-stethoscope text-brand"></i><span class="truncate">{{ appt.professional_name }}</span></div>
+          <div class="flex gap-2"><i class="ti ti-stethoscope text-brand-fg"></i><span class="truncate">{{ appt.professional_name }}</span></div>
         }
         @if (appt.service_name) {
-          <div class="flex gap-2"><i class="ti ti-clipboard-list text-brand"></i><span class="truncate">{{ appt.service_name }}</span></div>
+          <div class="flex gap-2"><i class="ti ti-clipboard-list text-brand-fg"></i><span class="truncate">{{ appt.service_name }}</span></div>
         }
         @if (appt.branch_name || appt.room_name) {
-          <div class="flex gap-2"><i class="ti ti-building-hospital text-brand"></i>
-            <span class="truncate">{{ appt.branch_name }}@if (appt.branch_name && appt.room_name) { · }{{ appt.room_name }}</span>
+          <div class="flex gap-2"><i class="ti ti-building-hospital text-brand-fg"></i>
+            <span class="truncate">{{ appt.branch_name }}@if (appt.branch_name && appt.room_name) {, }{{ appt.room_name }}</span>
           </div>
         }
         @if (typeLabel(appt); as type) {
-          <div class="flex gap-2"><i class="ti ti-video text-brand"></i><span>{{ type }}</span></div>
+          <div class="flex gap-2"><i class="ti ti-video text-brand-fg"></i><span>{{ type }}</span></div>
         }
       </div>
 
       @if (appt.reason) {
         <div class="mt-3 border-t border-border pt-3">
-          <p class="text-[11px] font-semibold tracking-wide text-muted uppercase">Motivo</p>
+          <p class="text-xs font-medium text-muted">Motivo</p>
           <p class="mt-0.5 line-clamp-3 text-xs">{{ appt.reason }}</p>
         </div>
       }
       @if (appt.notes) {
         <div class="mt-2">
-          <p class="text-[11px] font-semibold tracking-wide text-muted uppercase">Notas</p>
+          <p class="text-xs font-medium text-muted">Notas</p>
           <p class="mt-0.5 line-clamp-3 text-xs">{{ appt.notes }}</p>
         </div>
       }
-      <p class="mt-3 text-[11px] text-fg-subtle">Click para editar</p>
+      <p class="mt-3 text-xs text-muted">Haz clic para abrir la cita.</p>
     } @else {
       @let dayAppts = appointmentsFor(card.day);
-      <p class="text-base font-semibold text-navy capitalize">{{ longDayLabel(card.day) }}</p>
+      <p class="text-base font-semibold text-fg capitalize">{{ longDayLabel(card.day) }}</p>
       <p class="mt-0.5 text-xs text-muted">{{ dayAppts.length }} {{ dayAppts.length === 1 ? 'cita' : 'citas' }}</p>
       <ul class="mt-3 flex flex-col gap-2">
         @for (appt of dayAppts; track appt.id) {
           <li class="flex gap-3 text-xs" [class.opacity-60]="isInactive(appt)">
-            <span class="w-20 shrink-0 font-semibold text-brand">{{ apptTimeRange(appt) }}</span>
+            <span class="w-20 shrink-0 font-semibold text-brand-fg tabular-nums">{{ apptTimeRange(appt) }}</span>
             <span class="min-w-0">
-              <span class="block truncate font-medium text-navy">{{ apptTitle(appt) }}</span>
+              <span class="block truncate font-medium text-fg">{{ apptTitle(appt) }}</span>
               @if (appt.service_name || appt.professional_name) {
-                <span class="block truncate text-muted">{{ appt.service_name }}@if (appt.service_name && appt.professional_name) { · }{{ appt.professional_name }}</span>
+                <span class="block truncate text-muted">{{ appt.service_name }}@if (appt.service_name && appt.professional_name) {, }{{ appt.professional_name }}</span>
               }
             </span>
           </li>

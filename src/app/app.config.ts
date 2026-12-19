@@ -7,11 +7,12 @@ import { provideClientHydration, withEventReplay } from '@angular/platform-brows
 import { authInterceptor } from './core/interceptors/auth.interceptor';
 import { httpErrorInterceptor } from './core/interceptors/http-error.interceptor';
 import { hydrateSessionInitializer } from './core/init/hydrate-session.initializer';
+import { pageViewTransitions } from './core/init/view-transitions';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
+    provideRouter(routes, pageViewTransitions()),
     provideClientHydration(withEventReplay()),
     // Orden importa: authInterceptor queda "afuera" para que un 401 que
     // httpErrorInterceptor deja pasar sin tocar termine en su lógica de

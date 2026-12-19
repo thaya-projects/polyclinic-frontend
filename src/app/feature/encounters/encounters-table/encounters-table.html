@@ -1,10 +1,10 @@
 <app-data-table [columns]="columns" [rows]="rows()" emptyMessage="Sin encuentros para los filtros seleccionados.">
   <ng-template appDataTableCell="encounter_date" let-row>
-    <span class="text-sm text-text">{{ formatDate(row.encounter_date) }}</span>
+    <span class="text-sm text-fg">{{ formatDate(row.encounter_date) }}</span>
   </ng-template>
 
   <ng-template appDataTableCell="patient" let-row>
-    <span class="font-semibold text-text">{{ patientName(row.patient_id) }}</span>
+    <span class="font-semibold text-fg">{{ patientName(row.patient_id) }}</span>
   </ng-template>
 
   <ng-template appDataTableCell="professional" let-row>
@@ -21,7 +21,7 @@
 
   <ng-template appDataTableCell="actions" let-row>
     <button type="button" (click)="view.emit(row)"
-      class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-navy transition-colors hover:border-brand hover:text-brand">
+      class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg">
       Ver
     </button>
   </ng-template>

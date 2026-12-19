@@ -2,13 +2,13 @@
   <label class="flex flex-col gap-1.5">
     <span class="text-xs font-medium text-muted">Nuevo estado</span>
     <select formControlName="to_status" [class]="inputClass(form.controls.to_status)">
-      <option value="" disabled>Seleccioná un estado</option>
+      <option value="" disabled>Selecciona un estado</option>
       @for (status of statusOptions(); track status) {
         <option [value]="status">{{ statusLabels[status] }}</option>
       }
     </select>
     @if (isInvalid(form.controls.to_status)) {
-      <span class="text-xs text-red-500">{{ errorMessage(form.controls.to_status) }}</span>
+      <span class="text-xs text-danger">{{ errorMessage(form.controls.to_status) }}</span>
     }
   </label>
 
@@ -16,7 +16,7 @@
     <span class="text-xs font-medium text-muted">Nota</span>
     <input type="text" formControlName="note" placeholder="Opcional" [class]="inputClass(form.controls.note)" />
     @if (isInvalid(form.controls.note)) {
-      <span class="text-xs text-red-500">{{ errorMessage(form.controls.note) }}</span>
+      <span class="text-xs text-danger">{{ errorMessage(form.controls.note) }}</span>
     }
   </label>
 
@@ -25,7 +25,7 @@
       <span class="text-xs font-medium text-muted">Motivo de cancelación</span>
       <input type="text" formControlName="cancelled_reason" [class]="inputClass(form.controls.cancelled_reason)" />
       @if (isInvalid(form.controls.cancelled_reason)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.cancelled_reason) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.cancelled_reason) }}</span>
       }
     </label>
   }

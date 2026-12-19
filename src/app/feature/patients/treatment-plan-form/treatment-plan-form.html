@@ -3,9 +3,9 @@
     <label class="flex flex-col gap-1.5">
       <span class="text-xs font-medium text-muted">Notas</span>
       <textarea formControlName="notes" rows="2"
-        class="rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-muted focus:border-brand focus:ring-3 focus:ring-brand/18 focus:outline-none"></textarea>
+        class="rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm text-fg placeholder:text-muted focus:border-brand focus:ring-3 focus:ring-brand/18 focus:outline-none"></textarea>
       @if (isInvalid(form.controls.notes)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.notes) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.notes) }}</span>
       }
     </label>
 
@@ -17,7 +17,7 @@
         }
       </select>
       @if (isInvalid(form.controls.currency)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.currency) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.currency) }}</span>
       }
     </label>
   </form>
@@ -34,14 +34,14 @@
     <section class="flex flex-col gap-3">
       <div class="flex items-center justify-between">
         <h4 class="text-xs font-semibold tracking-wide text-muted uppercase">Items del plan</h4>
-        <span class="text-sm font-bold text-navy">Total estimado: {{ totalPreview().toFixed(2) }}</span>
+        <span class="text-sm font-bold text-fg">Total estimado: {{ totalPreview().toFixed(2) }}</span>
       </div>
       <app-treatment-plan-items-preview [items]="items()" (remove)="onItemRemoved($event)" />
     </section>
   }
 
   @if (saveError()) {
-    <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+    <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
       <i class="ti ti-alert-circle"></i>
       {{ saveError() }}
     </div>
@@ -49,7 +49,7 @@
 
   <div class="flex items-center justify-end gap-3 border-t border-border pt-4">
     <button type="button" (click)="cancel()" [disabled]="saving()"
-      class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-navy transition-colors hover:border-brand hover:text-brand disabled:opacity-50">
+      class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg disabled:opacity-50">
       Cancelar
     </button>
     <button type="button" (click)="submit()" [disabled]="saving()"

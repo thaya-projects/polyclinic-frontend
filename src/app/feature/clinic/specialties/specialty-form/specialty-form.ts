@@ -68,7 +68,7 @@ export class SpecialtyForm {
   // 409 del alta (SpecialtyCodeAlreadyExistsException): el código ya está en uso en la clínica.
   markCodeTaken(): void {
     const code = this.form.controls.code;
-    code.setErrors({ ...(code.errors ?? {}), server: 'Ya existe una especialidad con ese código. Elegí otro.' });
+    code.setErrors({ ...(code.errors ?? {}), server: 'Ya existe una especialidad con ese código. Elige otro.' });
     code.markAsTouched();
   }
 

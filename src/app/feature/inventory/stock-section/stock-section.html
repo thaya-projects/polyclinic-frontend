@@ -1,7 +1,7 @@
 <div class="flex flex-col gap-6">
   <div class="flex items-center justify-end gap-3">
     <button type="button" (click)="openMovement()"
-      class="flex h-11 items-center justify-center gap-2 rounded-xl border border-border px-5 text-sm font-medium text-navy transition-colors hover:border-brand hover:text-brand">
+      class="flex h-11 items-center justify-center gap-2 rounded-xl border border-border px-5 text-sm font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg">
       <i class="ti ti-package-import"></i>
       Registrar movimiento
     </button>
@@ -13,7 +13,7 @@
   </div>
 
   @if (summaryError()) {
-    <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+    <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
       <i class="ti ti-alert-circle"></i>
       {{ summaryError() }}
     </div>
@@ -28,12 +28,12 @@
     <div class="flex items-center gap-2">
       <button type="button" (click)="setViewMode('total')"
         class="rounded-full px-4 py-1.5 text-xs font-semibold transition-colors"
-        [class]="viewMode() === 'total' ? 'bg-brand text-white' : 'border border-border text-muted hover:text-navy'">
+        [class]="viewMode() === 'total' ? 'bg-brand text-white' : 'border border-border text-muted hover:text-fg'">
         Total clínica
       </button>
       <button type="button" (click)="setViewMode('branch')"
         class="rounded-full px-4 py-1.5 text-xs font-semibold transition-colors"
-        [class]="viewMode() === 'branch' ? 'bg-brand text-white' : 'border border-border text-muted hover:text-navy'">
+        [class]="viewMode() === 'branch' ? 'bg-brand text-white' : 'border border-border text-muted hover:text-fg'">
         Por sucursal
       </button>
     </div>
@@ -59,7 +59,7 @@
 
 <app-modal [open]="modalMode() === 'movement'" title="Registrar movimiento" size="lg" (closed)="closeModal()">
   @if (actionError()) {
-    <div class="mb-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+    <div class="mb-4 flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
       <i class="ti ti-alert-circle"></i>
       {{ actionError() }}
     </div>
@@ -70,7 +70,7 @@
 
   <div modalFooter class="flex items-center justify-end gap-3 border-t border-border px-6 py-4">
     <button type="button" (click)="closeModal()" [disabled]="saving()"
-      class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-navy transition-colors hover:border-brand hover:text-brand disabled:opacity-50">
+      class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg disabled:opacity-50">
       Cancelar
     </button>
     <button type="button" (click)="submitMovement()" [disabled]="saving()"
@@ -82,7 +82,7 @@
 
 <app-modal [open]="modalMode() === 'transfer'" title="Transferir stock" size="lg" (closed)="closeModal()">
   @if (actionError()) {
-    <div class="mb-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+    <div class="mb-4 flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
       <i class="ti ti-alert-circle"></i>
       {{ actionError() }}
     </div>
@@ -93,7 +93,7 @@
 
   <div modalFooter class="flex items-center justify-end gap-3 border-t border-border px-6 py-4">
     <button type="button" (click)="closeModal()" [disabled]="saving()"
-      class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-navy transition-colors hover:border-brand hover:text-brand disabled:opacity-50">
+      class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg disabled:opacity-50">
       Cancelar
     </button>
     <button type="button" (click)="submitTransfer()" [disabled]="saving()"

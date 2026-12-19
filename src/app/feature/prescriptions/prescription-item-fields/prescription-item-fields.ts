@@ -120,7 +120,7 @@ export class PrescriptionItemFields {
 
   inputClass(name: FieldName): string {
     return `${INPUT_BASE_CLASS} w-full ${this.showError(name)
-      ? 'border-red-400 focus:border-red-400 focus:ring-red-400/18'
+      ? 'border-danger focus:border-danger focus:ring-danger/18'
       : 'border-border focus:border-brand focus:ring-brand/18'}`;
   }
 }

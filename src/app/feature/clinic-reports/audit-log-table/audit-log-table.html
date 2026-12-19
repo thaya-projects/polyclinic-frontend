@@ -4,11 +4,11 @@
   </ng-template>
 
   <ng-template appDataTableCell="actor_name" let-row>
-    <span [class]="row.actor_id ? 'text-text' : 'text-xs text-muted italic'">{{ row.actor_name }}</span>
+    <span [class]="row.actor_id ? 'text-fg' : 'text-xs text-muted italic'">{{ row.actor_name }}</span>
   </ng-template>
 
   <ng-template appDataTableCell="action" let-row>
-    <code class="text-xs text-text">{{ row.action }}</code>
+    <code class="text-xs text-fg">{{ row.action }}</code>
   </ng-template>
 
   <ng-template appDataTableCell="entity" let-row>
@@ -22,7 +22,7 @@
   <ng-template appDataTableCell="actions" let-row>
     <div class="flex justify-end">
       <button type="button" (click)="view.emit(row)"
-        class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-navy transition-colors hover:border-brand hover:text-brand">
+        class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg">
         Ver detalle
       </button>
     </div>

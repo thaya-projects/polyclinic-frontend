@@ -58,7 +58,7 @@ export interface OdontogramError {
 
 export const ODONTOGRAM_NO_CURRENT_MESSAGE = 'Este paciente todavía no tiene odontograma.';
 export const ODONTOGRAM_READ_FORBIDDEN_MESSAGE =
-  'No tenés acceso al odontograma (requiere ser profesional activo o tener permisos clínicos).';
+  'No tienes acceso al odontograma (requiere ser profesional activo o tener permisos clínicos).';
 export const ODONTOGRAM_WRITE_FORBIDDEN_MESSAGE = 'Solo un profesional activo puede crear odontogramas.';
 export const ODONTOGRAM_CONFLICT_MESSAGE =
   'Otro usuario creó un odontograma para este paciente al mismo tiempo. Se recargó el odontograma actual.';
@@ -70,16 +70,16 @@ export const ODONTOGRAM_LOAD_ERROR_MESSAGE = 'No se pudo cargar el odontograma.'
 export const TOOTH_CONDITION_NOT_FOUND_MESSAGE = 'La condición marcada ya no existe. Se recargó la pieza.';
 export const TOOTH_CONDITION_WRITE_FORBIDDEN_MESSAGE =
   'Solo un profesional activo puede marcar condiciones en el odontograma.';
-export const TOOTH_CONDITION_HISTORIC_MESSAGE = 'Este odontograma es histórico; creá uno nuevo o volvé al actual';
+export const TOOTH_CONDITION_HISTORIC_MESSAGE = 'Este odontograma es histórico; crea uno nuevo o vuelve al actual';
 export const TOOTH_CONDITION_CONFLICT_MESSAGE =
-  'Otro cambio se cruzó con esta operación. Se recargó la pieza; intentá de nuevo.';
+  'Otro cambio se cruzó con esta operación. Se recargó la pieza; inténtalo de nuevo.';
 export const ODONTOGRAM_ENCOUNTER_SIGNED_MESSAGE = 'El encuentro está firmado; no se puede asociar el odontograma.';
 export const ODONTOGRAM_ENCOUNTER_VOIDED_MESSAGE = 'El encuentro está anulado; no se puede asociar el odontograma.';
 export const ODONTOGRAM_ENCOUNTER_CLOSED_MESSAGE = 'El encuentro ya no está abierto; no se puede asociar el odontograma.';
 export const ODONTOGRAM_ENCOUNTER_NOT_OWNER_MESSAGE =
   'Solo el profesional del encuentro puede asociarle un odontograma.';
 export const ODONTOGRAM_ENCOUNTER_PROFESSIONAL_INACTIVE_MESSAGE = 'El profesional del encuentro está inactivo.';
-export const ODONTOGRAM_SESSION_EXPIRED_MESSAGE = 'Tu sesión expiró. Iniciá sesión de nuevo.';
+export const ODONTOGRAM_SESSION_EXPIRED_MESSAGE = 'Tu sesión expiró. Inicia sesión de nuevo.';
 
 type KnownMessage = { pattern: RegExp; translate: (match: RegExpMatchArray) => string };
 
@@ -113,14 +113,14 @@ const VALIDATION_MESSAGES: KnownMessage[] = [
     translate: () => 'La dentición debe ser permanente, temporal o mixta.' },
   // Condiciones por pieza (/tenants/odontograms/{id}/teeth): ToothFdi, ToothCondition,
   // ToothConditionService y sus excepciones (ToothFdiNotInDentition, ToothConditionDentalConditionNotFound).
-  { pattern: /^tooth_fdi is required\.?$/i, translate: () => 'Elegí la pieza a marcar.' },
+  { pattern: /^tooth_fdi is required\.?$/i, translate: () => 'Elige la pieza a marcar.' },
   { pattern: /^tooth_fdi (-?\d+) is not a valid FDI tooth number\b.*$/i,
     translate: m => `La pieza ${m[1]} no es un número FDI válido (11-18, 21-28, 31-38, 41-48, 51-55, 61-65, 71-75, 81-85).` },
   { pattern: /^tooth_fdi (\d+) is not valid for a '(permanent|temporary|mixed)' dentition\.?$/i,
     translate: m => `La pieza ${m[1]} no corresponde a la dentición ${dentitionLabel(m[2].toLowerCase() as Dentition).toLowerCase()} de este odontograma.` },
-  { pattern: /^condition_id (is required|cannot be empty)\.?$/i, translate: () => 'Elegí una condición del catálogo.' },
+  { pattern: /^condition_id (is required|cannot be empty)\.?$/i, translate: () => 'Elige una condición del catálogo.' },
   { pattern: /^condition_id '.*' does not exist in the dental condition catalog\.?$/i,
-    translate: () => 'La condición elegida ya no existe en el catálogo dental. Recargá la página y elegí otra.' },
+    translate: () => 'La condición elegida ya no existe en el catálogo dental. Recarga la página y elige otra.' },
   { pattern: /^surface (must be one of: .*|cannot be null\.?)$/i, translate: () => 'La cara elegida no es válida.' },
   { pattern: /^state (must be one of: .*|cannot be null\.?)$/i, translate: () => 'El estado elegido no es válido.' },
   { pattern: /^note cannot exceed (\d+) characters\.?$/i,

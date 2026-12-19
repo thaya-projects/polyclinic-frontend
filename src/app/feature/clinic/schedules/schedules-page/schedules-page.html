@@ -1,16 +1,16 @@
 <div class="flex flex-col gap-6">
   <div>
-    <h2 class="text-2xl font-bold text-navy">Horarios</h2>
+    <h2 class="text-2xl font-bold text-fg">Horarios</h2>
     <p class="mt-1 text-sm text-muted">Grilla semanal de atención por profesional y excepciones (feriados, licencias).</p>
   </div>
 
   @if (professionals().length === 0) {
-    <div class="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-700">
+    <div class="flex items-center gap-2 rounded-xl border border-warning-line bg-warning-soft px-4 py-3 text-sm text-warning">
       <i class="ti ti-info-circle"></i>
       Primero registra al menos un profesional activo.
     </div>
   } @else if (activeBranches().length === 0) {
-    <div class="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-700">
+    <div class="flex items-center gap-2 rounded-xl border border-warning-line bg-warning-soft px-4 py-3 text-sm text-warning">
       <i class="ti ti-info-circle"></i>
       Primero registra al menos una sucursal activa.
     </div>
@@ -19,7 +19,7 @@
       <label class="text-xs font-medium text-muted uppercase tracking-wide" for="prof-selector">Profesional</label>
       <select id="prof-selector" [value]="selectedProfessionalId() ?? ''"
         (change)="onProfessionalChange($any($event.target).value)"
-        class="h-11 rounded-xl border border-border bg-surface px-3.5 text-sm text-text focus:border-brand focus:ring-3 focus:ring-brand/18 focus:outline-none md:w-96">
+        class="h-11 rounded-xl border border-border bg-surface px-3.5 text-sm text-fg focus:border-brand focus:ring-3 focus:ring-brand/18 focus:outline-none md:w-96">
         @for (p of professionals(); track p.id) {
           <option [value]="p.id">{{ p.full_name }}</option>
         }
@@ -27,13 +27,13 @@
     </div>
 
     @if (scheduleError()) {
-      <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+      <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
         <i class="ti ti-alert-circle"></i>
         {{ scheduleError() }}
       </div>
     }
     @if (saveScheduleError()) {
-      <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+      <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
         <i class="ti ti-alert-circle"></i>
         {{ saveScheduleError() }}
       </div>

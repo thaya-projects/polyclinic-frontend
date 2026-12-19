@@ -42,7 +42,7 @@ export const PRESCRIPTION_ENCOUNTER_FORBIDDEN_MESSAGE = 'Solo el profesional del
 export const PRESCRIPTION_ITEM_FORBIDDEN_MESSAGE =
   'Solo el profesional que emitió la receta puede agregarle medicamentos.';
 export const PRESCRIPTION_INACTIVE_PROFESSIONAL_MESSAGE =
-  'Tu profesional está desactivado: no podés emitir recetas ni agregar medicamentos.';
+  'Tu profesional está desactivado: no puedes emitir recetas ni agregar medicamentos.';
 export const PRESCRIPTION_CONFLICT_MESSAGE =
   'El encuentro ya fue firmado o anulado: no se pueden emitir recetas ni agregar medicamentos en él. Se recargaron los datos.';
 export const PRESCRIPTION_ENCOUNTER_CLOSED_MESSAGE =
@@ -53,12 +53,12 @@ export const PRESCRIPTION_WINDOW_CLOSED_MESSAGE =
 export const PRESCRIPTION_WINDOW_LIKELY_CLOSED_MESSAGE =
   'Probablemente ya pasaron 24 h desde la emisión de esta receta suelta: el sistema podría rechazar medicamentos nuevos.';
 // 409 que no es de estado ni de la ventana (concurrencia, choque de índice único, inmutabilidad…).
-export const PRESCRIPTION_CONCURRENCY_MESSAGE = 'Otro cambio se guardó al mismo tiempo. Reintentá.';
+export const PRESCRIPTION_CONCURRENCY_MESSAGE = 'Otro cambio se guardó al mismo tiempo. Reintenta.';
 export const PRESCRIPTION_MAX_ITEMS_MESSAGE =
   `Una receta puede tener como máximo ${PRESCRIPTION_LIMITS.maxItems} medicamentos.`;
 export const PRESCRIPTION_VALIDATION_MESSAGE =
-  'Revisá la receta: el medicamento es obligatorio y cada campo tiene un largo máximo.';
-export const PRESCRIPTION_MEDICATION_REQUIRED_MESSAGE = 'Ingresá el medicamento.';
+  'Revisa la receta: el medicamento es obligatorio y cada campo tiene un largo máximo.';
+export const PRESCRIPTION_MEDICATION_REQUIRED_MESSAGE = 'Ingresa el medicamento.';
 
 const FIELD_LABEL: Record<string, string> = {
   medication: 'medicamento',
@@ -95,7 +95,7 @@ export const PRESCRIPTION_MESSAGES: KnownMessage[] = [
     translate: m => (m[1] !== undefined ? `Faltan los datos del medicamento ${Number(m[1]) + 1}.` : 'Faltan los datos del medicamento.') },
   // NullCharacterGuard sobre el body completo o sobre los textos (con o sin el prefijo items[n].).
   { pattern: new RegExp(`^${ITEM_PREFIX}Request body cannot contain the null character.*$`, 'i'),
-    translate: () => 'La receta contiene un carácter inválido. Revisá los textos e intentá de nuevo.' },
+    translate: () => 'La receta contiene un carácter inválido. Revisa los textos e inténtalo de nuevo.' },
   { pattern: new RegExp(`^${ITEM_PREFIX}Text values cannot contain the null character.*$`, 'i'),
     translate: m => (m[1] !== undefined
       ? `Un texto del medicamento ${Number(m[1]) + 1} contiene un carácter inválido.`
@@ -120,7 +120,7 @@ export const PRESCRIPTION_MESSAGES: KnownMessage[] = [
     translate: m => `El campo ${fieldText(m[2], m[1])} no puede superar los ${m[3]} caracteres.` },
   { pattern: new RegExp(`^${ITEM_PREFIX}medication is required\\.?$`, 'i'),
     translate: m => (m[1] !== undefined
-      ? `Ingresá el medicamento ${Number(m[1]) + 1}.`
+      ? `Ingresa el medicamento ${Number(m[1]) + 1}.`
       : PRESCRIPTION_MEDICATION_REQUIRED_MESSAGE) },
   { pattern: new RegExp(`^${ITEM_PREFIX}(\\w+) is required\\.?$`, 'i'),
     translate: m => `Falta un dato obligatorio: ${fieldText(m[2], m[1])}.` },

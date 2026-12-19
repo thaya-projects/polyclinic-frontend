@@ -3,29 +3,22 @@ import { Router } from '@angular/router';
 import { EncounterLookupsService } from '../../../core/services/encounter-lookups.service';
 import { FeaturesService } from '../../../core/services/features.service';
 
-export type PatientDetailTab = 'personal' | 'clinical' | 'habits' | 'notes' | 'contacts' | 'plans';
-export type PatientQuickAction = 'encounters' | 'measurements' | 'prescriptions' | 'odontogram';
+export type PatientDetailTab = 'resumen' | 'personal' | 'historia' | 'contacts' | 'plans';
+export type PatientQuickAction =
+  | 'odontogram' | 'radiographs' | 'encounters' | 'measurements' | 'prescriptions' | 'invoices';
 
-// Ocultos a pedido (no listos para mostrarse todavía) — en false para
-// volver a mostrarlos, sin tocar nada más.
-const ENCOUNTER_QUICK_ACTIONS_VISIBLE = false;
+export interface PatientFichaTabEntry {
+  key: string;
+  label: string;
+  testId: string;
+  active: boolean;
+  disabled: boolean;
+  title: string;
+  onClick: () => void;
+}
 
-export const PATIENT_DETAIL_TABS: { key: PatientDetailTab; label: string }[] = [
-  { key: 'personal', label: 'Datos personales' },
-  { key: 'clinical', label: 'Historia clínica' },
-  { key: 'habits', label: 'Hábitos' },
-  { key: 'notes', label: 'Notas' },
-  { key: 'contacts', label: 'Contactos' },
-  { key: 'plans', label: 'Planes de tratamiento' },
-];
-
-// Barra única (pestañas de la ficha + accesos rápidos) reutilizada en la ficha
-// misma Y en las 4 páginas a las que llevan los accesos rápidos (Encuentros,
-// Signos vitales, Recetas, Odontograma), para que esa navegación no se pierda
-// al salir de la ficha. Las pestañas de contenido nunca navegan solas: emiten
-// `contentTabClick` y cada host decide (la ficha cambia de sección in-place;
-// las demás páginas vuelven a /patients/:id). Los accesos rápidos sí navegan
-// solos acá porque su destino es siempre el mismo en todos los hosts.
+// Barra única del flujo dental, reutilizada en la ficha y en sus páginas ruteadas.
+// `entries` resuelve cada posición ya con su estado final (active/disabled/title).
 @Component({
   selector: 'app-patient-ficha-tabs',
   imports: [],
@@ -38,53 +31,107 @@ export class PatientFichaTabs {
   private features = inject(FeaturesService);
 
   patientId = input.required<string>();
-  // Solo la ficha conoce esto de entrada; en las otras páginas no hay data real del
-  // paciente a mano y se asume activo (el backend igual revalida al crear).
-  patientActive = input(true);
   activeContentTab = input<PatientDetailTab | null>(null);
   activeQuickAction = input<PatientQuickAction | null>(null);
 
   contentTabClick = output<PatientDetailTab>();
 
-  readonly tabs = PATIENT_DETAIL_TABS;
   readonly encountersAccess = this.encounterLookups.encountersAccess;
-  readonly showEncounterButtons = computed(() => ENCOUNTER_QUICK_ACTIONS_VISIBLE && this.encountersAccess() !== 'denied');
-  readonly encountersButtonDisabledReason = computed(() => {
+  private readonly encountersButtonDisabledReason = computed(() => {
     switch (this.encountersAccess()) {
       case 'loading': return 'Cargando…';
       case 'error': return this.encounterLookups.professionalsError() ?? 'No se pudo verificar el acceso.';
       default: return null;
     }
   });
-  readonly odontogramEnabled = computed(() => this.features.enabledMap()['odontogram'] === true);
-  readonly newEncounterDisabledReason = computed(() => {
-    if (!this.patientActive()) return 'Paciente inactivo';
-    return this.encountersButtonDisabledReason() ?? this.encounterLookups.createDisabledReason();
+  private readonly odontogramEnabled = computed(() => this.features.enabledMap()['odontogram'] === true);
+
+  readonly entries = computed<PatientFichaTabEntry[]>(() => {
+    const list: PatientFichaTabEntry[] = [
+      this.content('resumen', 'Resumen'),
+      this.content('personal', 'Datos'),
+      this.content('historia', 'Historia'),
+      this.content('plans', 'Planes de tratamiento'),
+    ];
+
+    if (this.odontogramEnabled()) {
+      list.push({
+        key: 'odontogram', label: 'Odontograma', testId: 'patient-odontogram',
+        active: this.activeQuickAction() === 'odontogram', disabled: false, title: '',
+        onClick: () => this.goToOdontogram(),
+      });
+    }
+
+    list.push({
+      key: 'radiographs', label: 'Radiografías', testId: 'patient-radiographs',
+      active: this.activeQuickAction() === 'radiographs', disabled: false, title: '',
+      onClick: () => this.goToRadiographs(),
+    });
+
+    if (this.encountersAccess() !== 'denied') {
+      const reason = this.encountersButtonDisabledReason();
+      list.push(
+        this.quickAction('encounters', 'Encuentros', reason, () => this.goToEncounters()),
+        this.quickAction('prescriptions', 'Recetas', reason, () => this.goToPrescriptions()),
+        this.quickAction('measurements', 'Signos vitales', reason, () => this.goToMeasurements()),
+      );
+    }
+
+    list.push({
+      key: 'invoices', label: 'Facturas', testId: 'patient-invoices',
+      active: this.activeQuickAction() === 'invoices', disabled: false, title: '',
+      onClick: () => this.goToInvoices(),
+    });
+    list.push(this.content('contacts', 'Contactos'));
+    return list;
   });
 
   constructor() {
     this.encounterLookups.loadProfessionals();
   }
 
-  goToEncounters(create = false): void {
-    if (this.encountersButtonDisabledReason() || !this.showEncounterButtons()) return;
-    if (create && this.newEncounterDisabledReason()) return;
-    this.router.navigate(['/encounters'], {
-      queryParams: create ? { patient_id: this.patientId(), new: 1 } : { patient_id: this.patientId() },
-    });
+  private content(key: PatientDetailTab, label: string): PatientFichaTabEntry {
+    return {
+      key, label, testId: `patient-tab-${key}`,
+      active: this.activeContentTab() === key, disabled: false, title: '',
+      onClick: () => this.contentTabClick.emit(key),
+    };
   }
 
-  goToOdontogram(): void {
+  private quickAction(
+    key: PatientQuickAction, label: string, disabledReason: string | null, onClick: () => void,
+  ): PatientFichaTabEntry {
+    return {
+      key, label, testId: `patient-${key}`,
+      active: this.activeQuickAction() === key, disabled: !!disabledReason, title: disabledReason ?? '',
+      onClick,
+    };
+  }
+
+  private goToEncounters(): void {
+    if (this.encountersButtonDisabledReason()) return;
+    this.router.navigate(['/encounters'], { queryParams: { patient_id: this.patientId() } });
+  }
+
+  private goToOdontogram(): void {
     this.router.navigate(['/patients', this.patientId(), 'odontogram']);
   }
 
-  goToMeasurements(): void {
-    if (this.encountersButtonDisabledReason() || !this.showEncounterButtons()) return;
+  private goToMeasurements(): void {
+    if (this.encountersButtonDisabledReason()) return;
     this.router.navigate(['/patients', this.patientId(), 'measurements']);
   }
 
-  goToPrescriptions(): void {
-    if (this.encountersButtonDisabledReason() || !this.showEncounterButtons()) return;
+  private goToPrescriptions(): void {
+    if (this.encountersButtonDisabledReason()) return;
     this.router.navigate(['/patients', this.patientId(), 'prescriptions']);
+  }
+
+  private goToInvoices(): void {
+    this.router.navigate(['/patients', this.patientId(), 'invoices']);
+  }
+
+  private goToRadiographs(): void {
+    this.router.navigate(['/patients', this.patientId(), 'attachments']);
   }
 }

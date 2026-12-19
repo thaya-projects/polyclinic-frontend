@@ -67,7 +67,7 @@ export class AppointmentStatusForm {
 
   errorMessage(control: AbstractControl | null): string {
     if (control?.errors?.['cancelledReasonRequired']) return 'Es obligatorio indicar el motivo para cancelar la cita.';
-    if (control === this.form.controls.to_status && control.errors?.['required']) return 'Seleccioná el nuevo estado.';
+    if (control === this.form.controls.to_status && control.errors?.['required']) return 'Selecciona el nuevo estado.';
     return fieldErrorMessage(control);
   }
 

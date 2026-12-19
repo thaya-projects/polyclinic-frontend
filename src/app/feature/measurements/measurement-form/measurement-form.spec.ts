@@ -66,7 +66,7 @@ describe('MeasurementForm', () => {
     selectType('weight');
     submit();
     expect(emitted).toEqual([]);
-    expect(q('measurement-value-error')?.textContent).toContain('Ingresá un valor');
+    expect(q('measurement-value-error')?.textContent).toContain('Ingresa un valor');
 
     selectType('');
     type('measurement-value', '70');
@@ -120,7 +120,7 @@ describe('MeasurementForm', () => {
 
     submit();
     expect(emitted).toEqual([]);
-    expect(q('measurement-custom-type-error')?.textContent).toContain('Ingresá el código');
+    expect(q('measurement-custom-type-error')?.textContent).toContain('Ingresa el código');
     expect(q('measurement-unit-error')).not.toBeNull();
 
     type('measurement-custom-type', 'Cintura');

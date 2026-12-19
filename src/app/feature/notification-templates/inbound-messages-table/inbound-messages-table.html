@@ -1,13 +1,13 @@
 <app-data-table [columns]="columns" [rows]="rows()" emptyMessage="Todavía no llegaron mensajes.">
   <ng-template appDataTableCell="from_address" let-row>
-    <span class="font-medium text-text">{{ row.from_address }}</span>
+    <span class="font-medium text-fg">{{ row.from_address }}</span>
   </ng-template>
 
   <ng-template appDataTableCell="patient_name" let-row>
     @if (row.patient_name) {
-      <span class="text-text">{{ row.patient_name }}</span>
+      <span class="text-fg">{{ row.patient_name }}</span>
     } @else {
-      <span class="inline-flex items-center gap-1 text-xs font-medium text-amber-600">
+      <span class="inline-flex items-center gap-1 text-xs font-medium text-warning">
         <i class="ti ti-user-question"></i>
         Sin paciente asociado
       </span>
@@ -15,7 +15,7 @@
   </ng-template>
 
   <ng-template appDataTableCell="body" let-row>
-    <span class="text-sm text-text">{{ row.body || '—' }}</span>
+    <span class="text-sm text-fg">{{ row.body || '—' }}</span>
   </ng-template>
 
   <ng-template appDataTableCell="received_at" let-row>

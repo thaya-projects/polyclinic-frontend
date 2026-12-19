@@ -10,9 +10,9 @@ import { translateServerMessage } from './server-errors.util';
 // 401/403/404/0 son comunes a toda acción de este módulo; cada función
 // específica solo agrega lo que le es propio (409, 422) y su fallback final.
 function baseRolesModuleMessage(err: HttpErrorResponse): string | null {
-  if (err.status === 401) return 'Tu sesión expiró. Iniciá sesión de nuevo.';
+  if (err.status === 401) return 'Tu sesión expiró. Inicia sesión de nuevo.';
   if (err.status === 403) {
-    return 'No tenés permisos para gestionar roles de esta clínica. Verificá que iniciaste sesión con una cuenta de la clínica (no de Super Admin).';
+    return 'No tienes permisos para gestionar roles de esta clínica. Verifica que iniciaste sesión con una cuenta de la clínica (no de Super Admin).';
   }
   if (err.status === 404) {
     return 'No se encontró: el rol, el usuario o la sucursal pueden pertenecer a otra clínica, o ya no existir.';
@@ -27,7 +27,7 @@ function backendText(err: HttpErrorResponse): string | null {
   return typeof raw === 'string' && raw ? translateServerMessage(raw) : null;
 }
 
-export const ROLE_CODE_TAKEN_MESSAGE = 'Ya existe un rol con ese código en tu clínica. Elegí un código distinto.';
+export const ROLE_CODE_TAKEN_MESSAGE = 'Ya existe un rol con ese código en tu clínica. Elige un código distinto.';
 
 // GET /tenants/roles
 export function rolesListErrorMessage(err: unknown): string {

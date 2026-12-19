@@ -41,7 +41,7 @@ describe('measurementError', () => {
     const cases: [string, string][] = [
       ["unit for type 'weight' must be 'kg' (or omitted). (Parameter 'unit')", 'Peso: la unidad debe ser kg.'],
       ["unit is required for custom measurement types. (Parameter 'unit')",
-        'Indicá la unidad: es obligatoria para los tipos que no están en el catálogo.'],
+        'Indica la unidad: es obligatoria para los tipos que no están en el catálogo.'],
       ["value for type 'heart_rate' must be between 0 and 350 bpm. (Parameter 'value')",
         'Frecuencia cardíaca: el valor debe estar entre 0 y 350 bpm.'],
       ["value cannot have more than 4 decimal places. (Parameter 'value')", 'El valor no puede tener más de 4 decimales.'],

@@ -71,8 +71,8 @@ describe('prescriptionError', () => {
 
   it('422: mensajes en español (sin el sufijo "(Parameter \'x\')"); desconocido → genérico', () => {
     const t = (detail: string) => prescriptionError(error(422, detail)).message;
-    expect(t("medication is required. (Parameter 'medication')")).toBe('Ingresá el medicamento.');
-    expect(t("items[1].medication is required. (Parameter 'items[1].medication')")).toBe('Ingresá el medicamento 2.');
+    expect(t("medication is required. (Parameter 'medication')")).toBe('Ingresa el medicamento.');
+    expect(t("items[1].medication is required. (Parameter 'items[1].medication')")).toBe('Ingresa el medicamento 2.');
     expect(t("medication cannot exceed 200 characters. (Parameter 'medication')"))
       .toBe('El campo medicamento no puede superar los 200 caracteres.');
     expect(t("instructions cannot exceed 1000 characters. (Parameter 'instructions')"))
@@ -91,9 +91,9 @@ describe('prescriptionError', () => {
     expect(t('item cannot be null.')).toBe('Faltan los datos del medicamento.');
     expect(t("item cannot be null. (Parameter 'item')")).toBe('Faltan los datos del medicamento.');
     expect(t('Request body cannot contain the null character (U+0000).'))
-      .toBe('La receta contiene un carácter inválido. Revisá los textos e intentá de nuevo.');
+      .toBe('La receta contiene un carácter inválido. Revisa los textos e inténtalo de nuevo.');
     expect(t("Request body cannot contain the null character (U+0000). (Parameter 'body')"))
-      .toBe('La receta contiene un carácter inválido. Revisá los textos e intentá de nuevo.');
+      .toBe('La receta contiene un carácter inválido. Revisa los textos e inténtalo de nuevo.');
     expect(t('Text values cannot contain the null character (U+0000).')).toBe('Un texto de la receta contiene un carácter inválido.');
     expect(t("items[1].Text values cannot contain the null character (U+0000). (Parameter 'items[1]')"))
       .toBe('Un texto del medicamento 2 contiene un carácter inválido.');

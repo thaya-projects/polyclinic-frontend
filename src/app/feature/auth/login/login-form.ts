@@ -12,7 +12,6 @@ import { emailValidator, fieldErrorMessage, fieldInputClass, isFieldInvalid } fr
 export class LoginForm {
   private fb = inject(FormBuilder);
 
-  // El LoginPage controla el estado de loading (mock por ahora, real en T14).
   loading = input(false);
 
   submitted = output<LoginDto>();

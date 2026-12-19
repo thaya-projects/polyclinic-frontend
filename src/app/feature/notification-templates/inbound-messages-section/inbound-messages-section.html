@@ -2,7 +2,7 @@
   <app-inbound-messages-filters [(search)]="search" [(values)]="filterValues" [(dateFrom)]="dateFrom" [(dateTo)]="dateTo" />
 
   @if (listError()) {
-    <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+    <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
       <i class="ti ti-alert-circle"></i>
       {{ listError() }}
     </div>

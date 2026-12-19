@@ -1,66 +1,74 @@
-<aside class="relative flex h-screen flex-col bg-sidebar transition-[width] duration-200 ease-out" [class]="widthClass()">
-  <button type="button"
-    class="absolute top-10.5 -right-3 z-40 flex h-6 w-6 items-center justify-center rounded-full border border-white/25 bg-sidebar text-xs text-sidebar-fg-muted shadow-md transition-all hover:bg-sidebar-hover hover:text-sidebar-fg hover:scale-105"
-    (click)="toggleCollapsed()"
-    [attr.aria-label]="collapsed() ? 'Expandir menú' : 'Colapsar menú'">
-    <i class="ti" [class.ti-chevron-right]="collapsed()" [class.ti-chevron-left]="!collapsed()"></i>
+<aside id="app-sidebar" [attr.data-collapsed]="collapsed()" [attr.data-open]="drawer.open()"
+  [attr.role]="mobile() ? 'dialog' : null" [attr.aria-modal]="mobile() && drawer.open() ? 'true' : null"
+  [attr.aria-label]="mobile() ? 'Menú principal' : null" [attr.inert]="mobile() && !drawer.open() ? '' : null"
+  class="group/sidebar relative z-30 flex h-dvh [view-transition-name:sidebar] w-60 min-w-60 flex-col bg-sidebar text-sidebar-fg transition-[width,min-width,box-shadow] duration-300 ease-out-expo motion-reduce:transition-none data-[collapsed=true]:w-19 data-[collapsed=true]:min-w-19 max-lg:h-svh max-lg:w-full max-lg:min-w-0 max-lg:data-[open=true]:shadow-[8px_0_32px_rgb(0_0_0/0.28)]">
+  <button type="button" (click)="toggleCollapsed()"
+    [attr.aria-label]="collapsed() ? 'Expandir menú' : 'Colapsar menú'" [attr.aria-expanded]="!collapsed()"
+    class="absolute top-6 -right-3 z-40 flex max-lg:hidden size-6 items-center justify-center rounded-full border border-white/20 bg-sidebar text-xs text-sidebar-fg-muted shadow-[0_2px_6px_rgb(0_0_0/0.25)] transition-colors hover:bg-brand hover:text-white focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none">
+    <i class="ti ti-chevron-left transition-transform duration-300 ease-out-expo group-data-[collapsed=true]/sidebar:rotate-180 motion-reduce:transition-none" aria-hidden="true"></i>
   </button>
 
-  <div [class]="headerClass()">
-    <div class="flex min-w-0 items-center gap-2.5 overflow-hidden">
-      <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white">
-        <i class="ti ti-heart-rate-monitor text-brand"></i>
-      </div>
-      @if (!collapsed()) {
-        <span class="overflow-hidden text-ellipsis whitespace-nowrap text-[0.95rem] font-bold text-sidebar-fg">MedConnect</span>
-      }
+  <div class="flex h-18 shrink-0 items-center gap-3 overflow-hidden px-5.5">
+    <div class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white shadow-[0_1px_2px_rgb(0_0_0/0.2)]">
+      <i class="ti ti-heart-rate-monitor text-brand" aria-hidden="true"></i>
     </div>
+    <span class="truncate text-[0.95rem] font-bold tracking-tight sidebar-label">MedConnect</span>
+    <button data-drawer-autofocus type="button" (click)="drawer.close()" aria-label="Cerrar menú"
+      class="ml-auto flex size-9 shrink-0 items-center justify-center rounded-lg text-xl text-sidebar-fg-muted transition-colors hover:bg-sidebar-hover hover:text-sidebar-fg focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none lg:hidden">
+      <i class="ti ti-x" aria-hidden="true"></i>
+    </button>
   </div>
 
-  <nav [class]="navClass()">
+  <nav aria-label="Principal" class="flex flex-1 flex-col gap-0.5 *:shrink-0 overflow-x-hidden overflow-y-auto px-3 pb-3">
     @for (item of navItems(); track item.label) {
-      @if (item.kind === 'leaf') {
+      @if (item.kind === 'section') {
+        <div class="mt-4 mb-1 h-5 px-4">
+          <p class="truncate text-xs font-medium text-sidebar-fg-muted sidebar-label">{{ item.label }}</p>
+          <div class="-mt-2.5 h-px bg-white/12 opacity-0 transition-opacity duration-200 group-data-[collapsed=true]/sidebar:opacity-100" aria-hidden="true"></div>
+        </div>
+      } @else if (item.kind === 'leaf') {
         @if (item.comingSoon) {
-          <span [class]="navDisabledClass()" [title]="collapsed() ? item.label + ' — Próximamente' : 'Próximamente'">
-            <i [class]="'ti ti-' + item.icon"></i>
-            @if (!collapsed()) {
-              <span class="min-w-0 flex-1">{{ item.label }}</span>
-              <span class="ml-auto rounded bg-white/10 px-1.5 py-0.5 text-[0.62rem] font-bold uppercase tracking-wide text-sidebar-fg-muted">Pronto</span>
-            }
+          <span [title]="collapsed() ? item.label + ': próximamente' : 'Próximamente'"
+            class="flex h-10 cursor-default items-center gap-3 rounded-lg px-4 text-sm font-medium text-sidebar-fg-muted opacity-60">
+            <i [class]="'ti ti-' + item.icon + ' shrink-0 text-xl'" aria-hidden="true"></i>
+            <span class="flex min-w-0 flex-1 items-center gap-2 sidebar-label">
+              <span class="truncate">{{ item.label }}</span>
+              <span class="ml-auto rounded-md bg-white/10 px-1.5 py-0.5 text-[0.7rem] font-medium">Pronto</span>
+            </span>
           </span>
         } @else {
-          <a [routerLink]="item.route" routerLinkActive="bg-sidebar-active text-white"
-             [routerLinkActiveOptions]="{ exact: item.route === '/' }" [class]="navLinkClass()"
-             [title]="collapsed() ? item.label : null">
-            <i [class]="'ti ti-' + item.icon"></i>
-            @if (!collapsed()) { <span class="min-w-0 flex-1">{{ item.label }}</span> }
+          <a [routerLink]="item.route" routerLinkActive="" ariaCurrentWhenActive="page"
+            [routerLinkActiveOptions]="{ exact: item.route === '/' }" [title]="collapsed() ? item.label : ''"
+            class="group/link relative flex h-10 items-center gap-3 rounded-lg px-4 text-sm font-medium text-sidebar-fg-muted no-underline transition-[background-color,color,box-shadow] duration-200 hover:bg-sidebar-hover hover:text-sidebar-fg focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none aria-[current=page]:bg-sidebar-active aria-[current=page]:text-sidebar-active-fg aria-[current=page]:shadow-[0_1px_3px_rgb(0_0_0/0.18)]">
+            <i [class]="'ti ti-' + item.icon + ' shrink-0 text-xl'" aria-hidden="true"></i>
+            <span class="truncate sidebar-label">{{ item.label }}</span>
           </a>
         }
       } @else {
-        <div class="relative"
-          (mouseenter)="onGroupMouseEnter($event, item)"
-          (mouseleave)="onGroupMouseLeave()">
-          <button type="button" [class]="groupHeaderClass()" (click)="onGroupHeaderClick($event, item)"
-            [title]="collapsed() ? item.label : null">
-            <i [class]="'ti ti-' + item.icon"></i>
-            @if (!collapsed()) {
-              <span class="min-w-0 flex-1">{{ item.label }}</span>
-              <i class="ti ti-chevron-down text-xs transition-transform" [class.rotate-180]="isExpanded(item.label)"></i>
-            }
+        <div class="relative" (mouseenter)="onGroupMouseEnter($event, item)" (mouseleave)="onGroupMouseLeave()">
+          <button type="button" (click)="onGroupHeaderClick($event, item)" [title]="collapsed() ? item.label : ''"
+            [attr.aria-expanded]="isExpanded(item.label)"
+            class="flex h-10 w-full items-center gap-3 rounded-lg px-4 text-left text-sm font-medium text-sidebar-fg-muted transition-colors hover:bg-sidebar-hover hover:text-sidebar-fg focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none">
+            <i [class]="'ti ti-' + item.icon + ' shrink-0 text-xl'" aria-hidden="true"></i>
+            <span class="flex min-w-0 flex-1 items-center sidebar-label">
+              <span class="truncate">{{ item.label }}</span>
+              <i class="ti ti-chevron-down ml-auto text-xs transition-transform duration-200 motion-reduce:transition-none" [class.rotate-180]="isExpanded(item.label)" aria-hidden="true"></i>
+            </span>
           </button>
           @if (!collapsed() && isExpanded(item.label)) {
-            <div class="mb-1 flex flex-col gap-[0.1rem] pl-3.5">
+            <div class="mb-1 flex animate-reveal-down flex-col gap-0.5 pl-4 motion-reduce:animate-none">
               @for (child of item.children; track child.label) {
                 @if (child.comingSoon) {
-                  <span [class]="navDisabledChildClass" title="Próximamente">
-                    <i [class]="'ti ti-' + child.icon"></i>
-                    <span class="min-w-0 flex-1">{{ child.label }}</span>
-                    <span class="ml-auto rounded bg-white/10 px-1.5 py-0.5 text-[0.62rem] font-bold uppercase tracking-wide text-sidebar-fg-muted">Pronto</span>
+                  <span title="Próximamente" class="flex h-9 cursor-default items-center gap-3 rounded-lg px-3 text-[0.82rem] font-medium text-sidebar-fg-muted opacity-60">
+                    <i [class]="'ti ti-' + child.icon + ' shrink-0'" aria-hidden="true"></i>
+                    <span class="truncate">{{ child.label }}</span>
+                    <span class="ml-auto rounded-md bg-white/10 px-1.5 py-0.5 text-[0.7rem] font-medium">Pronto</span>
                   </span>
                 } @else {
-                  <a [routerLink]="child.route" routerLinkActive="bg-sidebar-active text-white" [class]="navLinkChildClass">
-                    <i [class]="'ti ti-' + child.icon"></i>
-                    <span class="min-w-0 flex-1">{{ child.label }}</span>
+                  <a [routerLink]="child.route" routerLinkActive="" ariaCurrentWhenActive="page"
+                    class="flex h-9 items-center gap-3 rounded-lg px-3 text-[0.82rem] font-medium text-sidebar-fg-muted no-underline transition-colors hover:bg-sidebar-hover hover:text-sidebar-fg focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none aria-[current=page]:bg-sidebar-active aria-[current=page]:text-sidebar-active-fg">
+                    <i [class]="'ti ti-' + child.icon + ' shrink-0'" aria-hidden="true"></i>
+                    <span class="truncate">{{ child.label }}</span>
                   </a>
                 }
               }
@@ -71,34 +79,42 @@
     }
   </nav>
 
-  <div [class]="footerClass()">
-    <button type="button" [class]="footerBtnClass()" (click)="theme.toggle()"
-      [title]="collapsed() ? (theme.dark() ? 'Modo claro' : 'Modo oscuro') : null">
-      <i [class]="'ti ti-' + (theme.dark() ? 'sun' : 'moon')"></i>
-      @if (!collapsed()) { <span class="min-w-0 flex-1">{{ theme.dark() ? 'Modo claro' : 'Modo oscuro' }}</span> }
+  <div class="flex shrink-0 flex-col gap-0.5 border-t border-white/10 p-3">
+    @if (userName()) {
+      <div class="mb-1 flex h-12 items-center gap-3 overflow-hidden px-2" [title]="collapsed() ? userName() : ''">
+        <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/12 text-xs font-semibold tracking-wide" aria-hidden="true">{{ initials() }}</span>
+        <span class="flex min-w-0 flex-col sidebar-label">
+          <span class="truncate text-sm font-medium">{{ userName() }}</span>
+          <span class="truncate text-xs text-sidebar-fg-muted">{{ userContext() }}</span>
+        </span>
+      </div>
+    }
+    <button type="button" (click)="theme.toggle()" [title]="collapsed() ? (theme.dark() ? 'Modo claro' : 'Modo oscuro') : ''"
+      class="flex h-10 w-full items-center gap-3 rounded-lg px-4 text-left text-sm font-medium text-sidebar-fg-muted transition-colors hover:bg-sidebar-hover hover:text-sidebar-fg focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none">
+      <i [class]="'ti ti-' + (theme.dark() ? 'sun' : 'moon') + ' shrink-0 text-xl'" aria-hidden="true"></i>
+      <span class="truncate sidebar-label">{{ theme.dark() ? 'Modo claro' : 'Modo oscuro' }}</span>
     </button>
-    <button type="button" [class]="logoutBtnClass()" (click)="logout()"
-      [title]="collapsed() ? 'Cerrar sesión' : null">
-      <i class="ti ti-logout"></i>
-      @if (!collapsed()) { <span class="min-w-0 flex-1">Cerrar sesión</span> }
+    <button type="button" (click)="logout()" [title]="collapsed() ? 'Cerrar sesión' : ''"
+      class="flex h-10 w-full items-center gap-3 rounded-lg px-4 text-left text-sm font-medium text-sidebar-fg-muted transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none">
+      <i class="ti ti-logout shrink-0 text-xl" aria-hidden="true"></i>
+      <span class="truncate sidebar-label">Cerrar sesión</span>
     </button>
   </div>
 </aside>
 
 @if (openFlyout(); as fo) {
-  <div class="fixed z-2000 flex min-w-52.5 flex-col gap-[0.1rem] rounded-lg border border-border bg-surface p-2 shadow-xl animate-flyout-in"
-    [style.top.px]="fo.top" [style.left.px]="fo.left"
-    (mouseenter)="cancelClose()" (mouseleave)="scheduleClose()">
-    <div class="px-2.5 pb-2 pt-1 text-[0.68rem] font-bold uppercase tracking-wide text-fg-subtle">{{ fo.item.label }}</div>
+  <div [style.top.px]="fo.top" [style.left.px]="fo.left" (mouseenter)="cancelClose()" (mouseleave)="scheduleClose()"
+    class="fixed z-2000 flex min-w-52 animate-flyout-in flex-col gap-0.5 rounded-xl border border-border bg-surface p-2 shadow-[0_8px_24px_rgb(3_34_70/0.14)] motion-reduce:animate-none">
+    <p class="px-2.5 pt-1 pb-2 text-xs font-medium text-muted">{{ fo.item.label }}</p>
     @for (child of fo.item.children; track child.label) {
       @if (child.comingSoon) {
-        <span [class]="flyoutDisabledClass" title="Próximamente">
+        <span title="Próximamente" class="flex cursor-default items-center justify-between gap-2 rounded-md px-2.5 py-2 text-[0.82rem] font-medium text-muted opacity-50">
           {{ child.label }}
-          <span class="rounded bg-card-accent px-1.5 py-0.5 text-[0.62rem] font-bold uppercase tracking-wide text-fg-subtle">Pronto</span>
+          <span class="rounded-md bg-surface-alt px-1.5 py-0.5 text-[0.7rem] font-medium">Pronto</span>
         </span>
       } @else {
-        <a [routerLink]="child.route" routerLinkActive="bg-card-accent text-fg" [class]="flyoutLinkClass"
-           (click)="openFlyout.set(null)">
+        <a [routerLink]="child.route" routerLinkActive="" ariaCurrentWhenActive="page" (click)="openFlyout.set(null)"
+          class="flex items-center justify-between gap-2 rounded-md px-2.5 py-2 text-[0.82rem] font-medium text-muted no-underline transition-colors hover:bg-surface-alt hover:text-fg aria-[current=page]:bg-brand-soft aria-[current=page]:text-brand-fg">
           {{ child.label }}
         </a>
       }

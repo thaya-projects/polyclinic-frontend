@@ -1,19 +1,19 @@
 <section class="flex flex-col gap-4 rounded-xl border border-border bg-surface p-4" data-testid="measurements-section">
-  <h3 class="text-lg font-semibold text-navy">Signos vitales</h3>
+  <h3 class="text-lg font-semibold text-fg">Signos vitales</h3>
 
   @if (error()) {
-    <div role="alert" class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600" data-testid="measurements-error">
+    <div role="alert" class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger" data-testid="measurements-error">
       <i class="ti ti-alert-circle"></i>
       {{ error() }}
     </div>
   }
 
   @if (loadError()) {
-    <div role="alert" class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600" data-testid="measurements-load-error">
+    <div role="alert" class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger" data-testid="measurements-load-error">
       <span class="flex items-center gap-2"><i class="ti ti-alert-circle"></i>{{ loadError() }}</span>
       @if (loadRetryable()) {
         <button type="button" (click)="retry.emit()" data-testid="measurements-retry"
-          class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 transition-colors hover:border-red-400">
+          class="rounded-lg border border-danger-line px-3 py-1.5 text-xs font-medium text-danger transition-colors hover:border-danger">
           Reintentar
         </button>
       }
@@ -30,7 +30,7 @@
             <span class="text-xs font-medium tracking-wide text-muted uppercase" data-testid="measurement-item-type">{{ typeLabel(m.type) }}</span>
             <span class="text-xs text-muted">{{ formatDate(m.measured_at) }}</span>
           </div>
-          <p class="text-base font-semibold text-text tabular-nums" data-testid="measurement-item-value">
+          <p class="text-base font-semibold text-fg tabular-nums" data-testid="measurement-item-value">
             {{ formatValue(m.value) }} <span class="text-sm font-normal text-muted">{{ m.unit }}</span>
           </p>
           @if (m.note) {
@@ -49,10 +49,10 @@
   @if (editable()) {
     <div class="flex flex-col gap-3 border-t border-border pt-4">
       @if (typesError(); as typesErr) {
-        <div role="alert" class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-600" data-testid="measurements-types-error">
-          <span>{{ typesErr }} Podés registrar un tipo con "Otro…".</span>
+        <div role="alert" class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-xs text-danger" data-testid="measurements-types-error">
+          <span>{{ typesErr }} Puedes registrar un tipo con "Otro…".</span>
           <button type="button" (click)="retryTypes.emit()" data-testid="measurements-types-retry"
-            class="rounded-lg border border-red-200 px-3 py-1.5 font-medium text-red-600 transition-colors hover:border-red-400">
+            class="rounded-lg border border-danger-line px-3 py-1.5 font-medium text-danger transition-colors hover:border-danger">
             Reintentar
           </button>
         </div>

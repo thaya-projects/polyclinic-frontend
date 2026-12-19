@@ -33,9 +33,8 @@ export const routes: Routes = [
   },
   {
     path: 'superadmin/login',
-    loadComponent: () =>
-      import('./feature/auth/superadmin-login/superadmin-login-page').then(m => m.SuperAdminLoginPage),
-    canActivate: [guestGuard],
+    redirectTo: '/login',
+    pathMatch: 'full',
   },
   {
     path: '',
@@ -222,6 +221,23 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./feature/prescriptions/patient-prescriptions-page/patient-prescriptions-page')
             .then(m => m.PatientPrescriptionsPage),
+        canActivate: [authGuard, clinicGuard],
+      },
+      {
+        // Radiografías del paciente (reorden de ficha): primer feature de subida de archivos.
+        // Se llega desde la ficha ("Radiografías").
+        path: 'patients/:patientId/attachments',
+        loadComponent: () =>
+          import('./feature/patients/patient-attachments-page/patient-attachments-page')
+            .then(m => m.PatientAttachmentsPage),
+        canActivate: [authGuard, clinicGuard],
+      },
+      {
+        // Facturas del paciente (reorden de ficha): mismo cuerpo que /invoices, paciente fijo.
+        // Se llega desde la ficha ("Facturas").
+        path: 'patients/:patientId/invoices',
+        loadComponent: () =>
+          import('./feature/patients/patient-invoices-page/patient-invoices-page').then(m => m.PatientInvoicesPage),
         canActivate: [authGuard, clinicGuard],
       },
       {

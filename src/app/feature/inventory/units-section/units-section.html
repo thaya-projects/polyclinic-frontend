@@ -9,14 +9,14 @@
   </div>
 
   @if (listError()) {
-    <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+    <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
       <i class="ti ti-alert-circle"></i>
       {{ listError() }}
     </div>
   }
 
   @if (statusError()) {
-    <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+    <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
       <i class="ti ti-alert-circle"></i>
       {{ statusError() }}
     </div>
@@ -30,11 +30,11 @@
   } @else {
     <app-data-table [columns]="columns" [rows]="rows()" emptyMessage="Todavía no hay unidades de medida cargadas.">
       <ng-template appDataTableCell="code" let-row>
-        <code class="rounded bg-icon-soft px-1.5 py-0.5 text-xs text-muted">{{ row.code || '—' }}</code>
+        <code class="rounded bg-brand-soft px-1.5 py-0.5 text-xs text-muted">{{ row.code || '—' }}</code>
       </ng-template>
 
       <ng-template appDataTableCell="name" let-row>
-        <span class="font-semibold text-text">{{ row.name }}</span>
+        <span class="font-semibold text-fg">{{ row.name }}</span>
       </ng-template>
 
       <ng-template appDataTableCell="is_active" let-row>
@@ -44,12 +44,12 @@
       <ng-template appDataTableCell="actions" let-row>
         <div class="flex items-center justify-end gap-2">
           <button type="button" (click)="openEditModal(row)"
-            class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-navy transition-colors hover:border-brand hover:text-brand">
+            class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg">
             Editar
           </button>
           <button type="button" (click)="onToggleActive(row)"
-            class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-navy transition-colors"
-            [class]="row.is_active ? 'hover:border-red-400 hover:text-red-500' : 'hover:border-brand hover:text-brand'">
+            class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-fg transition-colors"
+            [class]="row.is_active ? 'hover:border-danger hover:text-danger' : 'hover:border-brand hover:text-brand-fg'">
             {{ row.is_active ? 'Desactivar' : 'Activar' }}
           </button>
         </div>
@@ -60,7 +60,7 @@
 
 <app-modal [open]="modalMode() !== 'none'" [title]="modalMode() === 'create' ? 'Nueva unidad' : 'Editar unidad'" (closed)="closeModal()">
   @if (actionError()) {
-    <div class="mb-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+    <div class="mb-4 flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
       <i class="ti ti-alert-circle"></i>
       {{ actionError() }}
     </div>
@@ -71,7 +71,7 @@
 
   <div modalFooter class="flex items-center justify-end gap-3 border-t border-border px-6 py-4">
     <button type="button" (click)="closeModal()" [disabled]="saving()"
-      class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-navy transition-colors hover:border-brand hover:text-brand disabled:opacity-50">
+      class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg disabled:opacity-50">
       Cancelar
     </button>
     <button type="button" (click)="submitForm()" [disabled]="saving()"

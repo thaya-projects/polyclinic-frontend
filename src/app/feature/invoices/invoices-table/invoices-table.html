@@ -1,9 +1,9 @@
 <app-data-table [columns]="columns" [rows]="rows()" emptyMessage="No se encontraron facturas.">
   <ng-template appDataTableCell="invoice_number" let-row>
     @if (row.invoice_number) {
-      <span class="font-semibold text-text">{{ row.invoice_number }}</span>
+      <span class="font-medium text-fg tabular-nums">{{ row.invoice_number }}</span>
     } @else {
-      <span class="text-xs text-muted italic">Sin emitir</span>
+      <span class="text-muted">Sin número</span>
     }
   </ng-template>
 
@@ -16,17 +16,17 @@
   </ng-template>
 
   <ng-template appDataTableCell="total" let-row>
-    <span class="font-semibold text-text">{{ formatAmount(row.total, row.currency) }}</span>
+    <span class="font-medium tabular-nums" [class]="row.status === 'voided' ? 'text-muted line-through' : 'text-fg'">{{ formatAmount(row.total, row.currency) }}</span>
   </ng-template>
 
   <ng-template appDataTableCell="issued_at" let-row>
-    <span class="text-muted">{{ formatDate(row.issued_at) }}</span>
+    <span class="text-muted tabular-nums">{{ formatDate(row.issued_at) }}</span>
   </ng-template>
 
   <ng-template appDataTableCell="actions" let-row>
     <div class="flex justify-end">
-      <button type="button" (click)="view.emit(row)"
-        class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-navy transition-colors hover:border-brand hover:text-brand">
+      <button type="button" (click)="view.emit(row)" [attr.aria-label]="'Ver factura ' + (row.invoice_number || 'sin número')"
+        class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg focus-visible:ring-3 focus-visible:ring-brand/30 focus-visible:outline-none">
         Ver
       </button>
     </div>

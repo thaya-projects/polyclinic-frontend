@@ -1,6 +1,6 @@
 <app-data-table [columns]="columns" [rows]="rows()" emptyMessage="Todavía no hay contactos.">
   <ng-template appDataTableCell="full_name" let-row>
-    <span class="font-semibold text-text">{{ row.full_name }}</span>
+    <span class="font-semibold text-fg">{{ row.full_name }}</span>
   </ng-template>
 
   <ng-template appDataTableCell="relationship" let-row>
@@ -23,16 +23,16 @@
     <div class="flex items-center justify-end gap-2">
       @if (!row.is_primary) {
         <button type="button" (click)="setPrimary.emit(row)"
-          class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-navy transition-colors hover:border-brand hover:text-brand">
+          class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg">
           Marcar principal
         </button>
       }
       <button type="button" (click)="edit.emit(row)"
-        class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-navy transition-colors hover:border-brand hover:text-brand">
+        class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg">
         Editar
       </button>
       <button type="button" (click)="remove.emit(row)"
-        class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-navy transition-colors hover:border-red-400 hover:text-red-500">
+        class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:border-danger hover:text-danger">
         Eliminar
       </button>
     </div>

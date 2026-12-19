@@ -1,5 +1,5 @@
 @if (error()) {
-  <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+  <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
     <i class="ti ti-alert-circle"></i>
     {{ error() }}
   </div>
@@ -14,11 +14,11 @@
 
     <div class="mb-5 grid grid-cols-2 gap-3">
       <div class="rounded-lg bg-bg px-3 py-2">
-        <p class="text-2xl font-bold text-navy">{{ s.active_count }}</p>
+        <p class="text-2xl font-bold text-fg">{{ s.active_count }}</p>
         <p class="text-xs text-muted">Activas</p>
       </div>
       <div class="rounded-lg bg-bg px-3 py-2">
-        <p class="text-2xl font-bold text-navy">{{ s.suspended_count }}</p>
+        <p class="text-2xl font-bold text-fg">{{ s.suspended_count }}</p>
         <p class="text-xs text-muted">Suspendidas</p>
       </div>
     </div>
@@ -30,8 +30,8 @@
       <div class="flex flex-col gap-2">
         @for (c of s.by_country; track c.country_code) {
           <div class="flex items-center justify-between text-sm">
-            <span class="text-text">{{ countryLabel(c.country_code) }}</span>
-            <span class="font-semibold text-navy">{{ c.count }}</span>
+            <span class="text-fg">{{ countryLabel(c.country_code) }}</span>
+            <span class="font-semibold text-fg">{{ c.count }}</span>
           </div>
         }
       </div>

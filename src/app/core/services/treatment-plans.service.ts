@@ -2,7 +2,9 @@ import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { Observable, switchMap, tap } from 'rxjs';
 import { TreatmentPlansApi } from './treatment-plans-api';
-import { TreatmentPlan, TreatmentPlanDto, TreatmentPlanStatusChangeDto } from '../models/treatment-plan.model';
+import {
+  TreatmentPlan, TreatmentPlanDto, TreatmentPlanProgress, TreatmentPlanStatusChangeDto,
+} from '../models/treatment-plan.model';
 import { treatmentPlansListErrorMessage } from '../../shared/utils/treatment-plans-error.util';
 
 @Injectable({ providedIn: 'root' })
@@ -59,6 +61,12 @@ export class TreatmentPlansService {
   // PATCH /tenants/treatment-plans/:id
   update(id: string, dto: TreatmentPlanDto): Observable<TreatmentPlan> {
     return this.api.update(id, dto).pipe(tap(plan => this.upsertLocal(plan)));
+  }
+
+  // GET /tenants/treatment-plans/:id/progress — pasa directo (no tiene
+  // cache propio: se pide cada vez que se abre el detalle).
+  getProgress(id: string): Observable<TreatmentPlanProgress> {
+    return this.api.getProgress(id);
   }
 
   private upsertLocal(plan: TreatmentPlan): void {

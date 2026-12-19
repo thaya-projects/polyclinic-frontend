@@ -8,8 +8,8 @@ function backendText(err: HttpErrorResponse): string | null {
 }
 
 function baseUnitsMessage(err: HttpErrorResponse): string | null {
-  if (err.status === 401) return 'Tu sesión expiró. Iniciá sesión de nuevo.';
-  if (err.status === 403) return 'No tenés permiso para gestionar el catálogo de unidades de medida.';
+  if (err.status === 401) return 'Tu sesión expiró. Inicia sesión de nuevo.';
+  if (err.status === 403) return 'No tienes permiso para gestionar el catálogo de unidades de medida.';
   if (err.status === 404) return 'La unidad de medida ya no existe.';
   if (err.status === 0) return 'No se pudo conectar con el servidor.';
   return null;

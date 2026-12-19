@@ -9,7 +9,7 @@
         }
       </select>
       @if (isInvalid(form.controls.service_id)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.service_id) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.service_id) }}</span>
       }
     </label>
 
@@ -17,7 +17,7 @@
       <span class="text-xs font-medium text-muted">Descripción</span>
       <input type="text" formControlName="description" [class]="inputClass(form.controls.description)" />
       @if (isInvalid(form.controls.description)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.description) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.description) }}</span>
       }
     </label>
 
@@ -25,7 +25,7 @@
       <span class="text-xs font-medium text-muted">Cantidad</span>
       <input type="number" min="1" formControlName="quantity" [class]="inputClass(form.controls.quantity)" />
       @if (isInvalid(form.controls.quantity)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.quantity) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.quantity) }}</span>
       }
     </label>
 
@@ -33,7 +33,7 @@
       <span class="text-xs font-medium text-muted">Precio unitario</span>
       <input type="number" min="0" step="0.01" formControlName="unit_price" [class]="inputClass(form.controls.unit_price)" />
       @if (isInvalid(form.controls.unit_price)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.unit_price) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.unit_price) }}</span>
       }
     </label>
 
@@ -42,7 +42,7 @@
         <span class="text-xs font-medium text-muted">Pieza (FDI)</span>
         <input type="number" formControlName="tooth_fdi" placeholder="Ej. 36" [class]="inputClass(form.controls.tooth_fdi)" />
         @if (isInvalid(form.controls.tooth_fdi)) {
-          <span class="text-xs text-red-500">{{ errorMessage(form.controls.tooth_fdi) }}</span>
+          <span class="text-xs text-danger">{{ errorMessage(form.controls.tooth_fdi) }}</span>
         }
       </label>
 
@@ -50,7 +50,7 @@
         <span class="text-xs font-medium text-muted">Caras</span>
         <div class="flex flex-wrap gap-3">
           @for (opt of surfaceOptions; track opt.value) {
-            <label class="flex items-center gap-1.5 text-sm text-text">
+            <label class="flex items-center gap-1.5 text-sm text-fg">
               <input type="checkbox" [checked]="isSurfaceChecked(opt.value)"
                 (change)="toggleSurface(opt.value, $any($event.target).checked)" />
               {{ opt.label }}
@@ -58,7 +58,7 @@
           }
         </div>
         @if (isInvalid(form.controls.surfaces)) {
-          <span class="text-xs text-red-500">{{ errorMessage(form.controls.surfaces) }}</span>
+          <span class="text-xs text-danger">{{ errorMessage(form.controls.surfaces) }}</span>
         }
       </div>
     }
@@ -66,7 +66,7 @@
 
   <div>
     <button type="button" (click)="add()"
-      class="flex h-10 items-center justify-center gap-2 rounded-xl border border-dashed border-brand px-4 text-sm font-medium text-brand transition-colors hover:bg-brand/5">
+      class="flex h-10 items-center justify-center gap-2 rounded-xl border border-dashed border-brand px-4 text-sm font-medium text-brand-fg transition-colors hover:bg-brand/5">
       <i class="ti ti-plus"></i>
       Agregar item
     </button>

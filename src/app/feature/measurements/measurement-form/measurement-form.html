@@ -1,7 +1,7 @@
 <form [formGroup]="form" (ngSubmit)="submit()" (focusin)="refreshDefaultDate()" class="flex flex-col gap-3"
   data-testid="measurement-form" novalidate>
   @if (showRequiredError()) {
-    <span role="alert" class="text-xs text-red-500" data-testid="measurement-required-error">{{ requiredMessage }}</span>
+    <span role="alert" class="text-xs text-danger" data-testid="measurement-required-error">{{ requiredMessage }}</span>
   }
 
   <div class="grid grid-cols-1 gap-3" [class.sm:grid-cols-2]="!compact()" [class.sm:grid-cols-4]="compact()">
@@ -12,14 +12,14 @@
         aria-required="true" [attr.aria-invalid]="showError(form.controls.type)"
         [attr.aria-describedby]="describedBy(form.controls.type, 'type')"
         [class]="inputClass(form.controls.type)">
-        <option value="">Elegí un tipo…</option>
+        <option value="">Elige un tipo…</option>
         @for (t of types(); track t.type) {
           <option [value]="t.type">{{ label(t.type) }}</option>
         }
         <option [value]="other">Otro…</option>
       </select>
       @if (showError(form.controls.type)) {
-        <span role="alert" [id]="fieldId('type-error')" class="text-xs text-red-500" data-testid="measurement-type-error">{{ typeErrorText() }}</span>
+        <span role="alert" [id]="fieldId('type-error')" class="text-xs text-danger" data-testid="measurement-type-error">{{ typeErrorText() }}</span>
       }
     </div>
 
@@ -32,7 +32,7 @@
           [attr.aria-describedby]="describedBy(form.controls.custom_type, 'custom-type')"
           [class]="inputClass(form.controls.custom_type)" />
         @if (showError(form.controls.custom_type)) {
-          <span role="alert" [id]="fieldId('custom-type-error')" class="text-xs text-red-500" data-testid="measurement-custom-type-error">{{ customTypeErrorText() }}</span>
+          <span role="alert" [id]="fieldId('custom-type-error')" class="text-xs text-danger" data-testid="measurement-custom-type-error">{{ customTypeErrorText() }}</span>
         }
       </div>
     }
@@ -47,7 +47,7 @@
         [attr.min]="definition()?.min ?? null" [attr.max]="definition()?.max ?? null"
         [class]="inputClass(form.controls.value)" />
       @if (showError(form.controls.value)) {
-        <span role="alert" [id]="fieldId('value-error')" class="text-xs text-red-500" data-testid="measurement-value-error">{{ valueErrorText() }}</span>
+        <span role="alert" [id]="fieldId('value-error')" class="text-xs text-danger" data-testid="measurement-value-error">{{ valueErrorText() }}</span>
       } @else if (rangeText(); as range) {
         <span [id]="fieldId('range')" class="text-xs text-muted" data-testid="measurement-range">{{ range }}</span>
       }
@@ -63,7 +63,7 @@
         [placeholder]="isOther() ? 'ej: cm' : ''"
         [class]="inputClass(form.controls.unit, unitReadonly() ? 'bg-surface-alt/40 text-muted' : '')" />
       @if (showError(form.controls.unit)) {
-        <span role="alert" [id]="fieldId('unit-error')" class="text-xs text-red-500" data-testid="measurement-unit-error">
+        <span role="alert" [id]="fieldId('unit-error')" class="text-xs text-danger" data-testid="measurement-unit-error">
           {{ unitErrorText() }}
         </span>
       }
@@ -78,7 +78,7 @@
         [attr.aria-describedby]="describedBy(form.controls.measured_at, 'measured-at', fieldId('offset'))"
         [class]="inputClass(form.controls.measured_at)" />
       @if (showError(form.controls.measured_at)) {
-        <span role="alert" [id]="fieldId('measured-at-error')" class="text-xs text-red-500" data-testid="measurement-measured-at-error">{{ measuredAtErrorText() }}</span>
+        <span role="alert" [id]="fieldId('measured-at-error')" class="text-xs text-danger" data-testid="measurement-measured-at-error">{{ measuredAtErrorText() }}</span>
       } @else {
         <span [id]="fieldId('offset')" class="text-xs text-muted" data-testid="measurement-offset">{{ offsetHint() }}</span>
       }
@@ -89,24 +89,24 @@
   <div class="flex flex-col gap-1.5">
     <div class="flex items-center justify-between">
       <label class="text-xs font-medium tracking-wide text-muted uppercase" [for]="fieldId('note')">Nota (opcional)</label>
-      <span class="text-xs" [class]="noteLength() > noteLimit ? 'text-red-500' : 'text-muted'" data-testid="measurement-note-counter">
+      <span class="text-xs" [class]="noteLength() > noteLimit ? 'text-danger' : 'text-muted'" data-testid="measurement-note-counter">
         {{ noteLength() }}/{{ noteLimit }}
       </span>
     </div>
     <textarea [id]="fieldId('note')" rows="2" formControlName="note" data-testid="measurement-note"
       [readOnly]="busy()" [attr.maxlength]="noteLimit"
       [attr.aria-invalid]="showError(form.controls.note)" [attr.aria-describedby]="describedBy(form.controls.note, 'note')"
-      class="w-full rounded-xl border bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-muted focus:ring-3 focus:outline-none"
-      [class]="showError(form.controls.note) ? 'border-red-400 focus:border-red-400 focus:ring-red-400/18' : 'border-border focus:border-brand focus:ring-brand/18'"></textarea>
+      class="w-full rounded-xl border bg-surface px-3.5 py-2.5 text-sm text-fg placeholder:text-muted focus:ring-3 focus:outline-none"
+      [class]="showError(form.controls.note) ? 'border-danger focus:border-danger focus:ring-danger/18' : 'border-border focus:border-brand focus:ring-brand/18'"></textarea>
     @if (showError(form.controls.note)) {
-      <span role="alert" [id]="fieldId('note-error')" class="text-xs text-red-500" data-testid="measurement-note-error">{{ noteErrorText() }}</span>
+      <span role="alert" [id]="fieldId('note-error')" class="text-xs text-danger" data-testid="measurement-note-error">{{ noteErrorText() }}</span>
     }
   </div>
 
   @if (showSubmit()) {
     <div class="flex justify-end gap-3">
       <button type="button" data-testid="btn-reset-measurement" (click)="reset()" [disabled]="busy()"
-        class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-navy transition-colors hover:border-brand hover:text-brand disabled:opacity-50">
+        class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg disabled:opacity-50">
         Limpiar
       </button>
       <button type="submit" data-testid="btn-add-measurement" [disabled]="busy()"

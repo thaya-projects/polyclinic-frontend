@@ -50,6 +50,8 @@ const FIELD_LABELS: Record<string, string> = {
   ends_at: 'Fin',
   duration_minutes: 'Duración',
   tooth_fdi: 'Pieza (FDI)',
+  study_type: 'Tipo de estudio',
+  taken_at: 'Fecha del estudio',
   cie10_code: 'Código CIE-10',
   timezone: 'Zona horaria',
   license_number: 'Matrícula',
@@ -184,6 +186,7 @@ const ENTITIES: Record<string, { label: string; gender: Gender; field: string | 
   DentalCondition: { label: 'condición dental', gender: 'f', field: 'condition_id' },
   ReminderRule: { label: 'regla de recordatorio', gender: 'f', field: null },
   PatientContact: { label: 'contacto', gender: 'm', field: null },
+  Attachment: { label: 'adjunto', gender: 'm', field: null },
 };
 
 // "A service with code …" (DuplicateCode) → "un servicio".
@@ -230,24 +233,24 @@ interface KnownMessage {
 const KNOWN_MESSAGES: KnownMessage[] = [
   // --- Texto inválido -----------------------------------------------------------------------
   { pattern: /^Request body cannot contain the null character/i,
-    message: () => 'Uno de los textos tiene un carácter no permitido (carácter nulo). Borralo y volvé a escribirlo.' },
+    message: () => 'Uno de los textos tiene un carácter no permitido (carácter nulo). Bórralo y vuelve a escribirlo.' },
   { pattern: /^Text values cannot contain the null character/i,
-    message: () => 'Uno de los textos tiene un carácter no permitido (carácter nulo). Borralo y volvé a escribirlo.' },
+    message: () => 'Uno de los textos tiene un carácter no permitido (carácter nulo). Bórralo y vuelve a escribirlo.' },
   { pattern: /^([\w.[\]]+) cannot contain the null character/i,
-    message: () => 'El texto tiene un carácter no permitido (carácter nulo). Borralo y volvé a escribirlo.',
+    message: () => 'El texto tiene un carácter no permitido (carácter nulo). Bórralo y vuelve a escribirlo.',
     field: m => m[1] },
 
   // --- Formatos ----------------------------------------------------------------------------
   { pattern: /^Timezone '(.+)' is not a recognized IANA time zone id/i,
     message: m => `"${m[1]}" no es una zona horaria válida (ej. America/La_Paz).`, field: 'timezone' },
   { pattern: /^Timezone '.+' does not match the tenant's branches timezone '(.+?)'/i,
-    message: m => `Todas las sucursales de la clínica deben usar la misma zona horaria: elegí ${m[1]}.`,
+    message: m => `Todas las sucursales de la clínica deben usar la misma zona horaria: elige ${m[1]}.`,
     field: 'timezone' },
   { pattern: /^(\w+) must contain only lowercase letters, digits and underscores/i,
-    message: () => 'Usá solo minúsculas, números y guion bajo, sin espacios ni acentos (ej. medicina_general).',
+    message: () => 'Usa solo minúsculas, números y guion bajo, sin espacios ni acentos (ej. medicina_general).',
     field: m => m[1] },
   { pattern: /^(\w+) must contain only lowercase letters, digits and hyphens/i,
-    message: () => 'Usá solo minúsculas, números y guiones, sin guion al inicio ni al final (ej. mi-clinica).',
+    message: () => 'Usa solo minúsculas, números y guiones, sin guion al inicio ni al final (ej. mi-clinica).',
     field: m => m[1] },
   { pattern: /^CurrencyCode must be a 3-letter ISO 4217 code/i,
     message: () => 'La moneda debe ser un código de 3 letras (ej. BOB, USD).', field: 'currency' },
@@ -255,21 +258,21 @@ const KNOWN_MESSAGES: KnownMessage[] = [
     message: () => 'El país debe ser un código de 2 letras (ej. BO, AR).', field: 'country_code' },
   { pattern: /^Color must be a hex value/i,
     message: () => 'El color debe tener el formato #RRGGBB (ej. #E53935).', field: 'default_color' },
-  { pattern: /^Color is required/i, message: () => 'Elegí un color.', field: 'default_color' },
+  { pattern: /^Color is required/i, message: () => 'Elige un color.', field: 'default_color' },
   { pattern: /^Email format is invalid/i,
-    message: () => 'Ingresá un correo válido (ej. nombre@dominio.com).', field: 'email' },
+    message: () => 'Ingresa un correo válido (ej. nombre@dominio.com).', field: 'email' },
   { pattern: /^Email is required\.?$/i, message: () => 'El correo es obligatorio.', field: 'email' },
   { pattern: /^A patient with document '([^:']+):(.+?)' already exists/i,
     message: m => `Ya existe un paciente con el documento ${m[1]} ${m[2]}.`, field: 'document_number' },
   { pattern: /^DocumentType is required when DocumentNumber is provided/i,
-    message: () => 'Elegí el tipo de documento: es obligatorio cuando cargás un número de documento.',
+    message: () => 'Elige el tipo de documento: es obligatorio cuando cargas un número de documento.',
     field: 'document_type' },
 
   // --- Fechas y horarios ---------------------------------------------------------------------
   { pattern: /^EndsAt must be greater than StartsAt/i,
     message: () => 'La hora de fin debe ser posterior a la de inicio.', field: 'ends_at' },
   { pattern: /^EndsAt is required when ServiceId is not provided/i,
-    message: () => 'Indicá la hora de fin o elegí un servicio (su duración calcula el fin).', field: 'ends_at' },
+    message: () => 'Indica la hora de fin o elige un servicio (su duración calcula el fin).', field: 'ends_at' },
   { pattern: /^ends_at must be strictly greater than starts_at/i,
     message: () => 'La fecha y hora de fin deben ser posteriores a las de inicio.', field: 'ends_at' },
   { pattern: /^end_time must be strictly greater than start_time/i,
@@ -288,9 +291,9 @@ const KNOWN_MESSAGES: KnownMessage[] = [
   { pattern: /^(\w+) cannot be earlier than 1900-01-01/i,
     message: () => 'La fecha no puede ser anterior a 1900.', field: m => m[1] },
   { pattern: /^(\w+) must be an ISO 8601 date-time/i,
-    message: () => 'Ingresá fecha y hora (no solo la fecha).', field: m => m[1] },
+    message: () => 'Ingresa fecha y hora (no solo la fecha).', field: m => m[1] },
   { pattern: /^(\w+) is not a valid date-time/i,
-    message: () => 'Ingresá una fecha y hora válidas.', field: m => m[1] },
+    message: () => 'Ingresa una fecha y hora válidas.', field: m => m[1] },
   { pattern: /^from cannot be later than to/i,
     message: () => 'La fecha "desde" no puede ser posterior a la fecha "hasta".', field: 'from' },
   { pattern: /^The requested date range .* exceeds the maximum of (\d+) days/i,
@@ -298,7 +301,7 @@ const KNOWN_MESSAGES: KnownMessage[] = [
 
   // --- Citas ---------------------------------------------------------------------------------
   { pattern: /^Professional '.*' already has an appointment overlapping/i,
-    message: () => 'El profesional ya tiene una cita que se superpone con ese horario. Elegí otro horario.',
+    message: () => 'El profesional ya tiene una cita que se superpone con ese horario. Elige otro horario.',
     field: 'starts_at' },
   { pattern: /^Room '.*' does not belong to branch '.*'/i,
     message: () => 'El consultorio elegido no pertenece a la sucursal seleccionada.', field: 'room_id' },
@@ -307,11 +310,11 @@ const KNOWN_MESSAGES: KnownMessage[] = [
       + `${APPOINTMENT_STATUS[m[2].toLowerCase()] ?? m[2]}.`,
     field: 'to_status' },
   { pattern: /^CancelledReason is required when ToStatus is Cancelled/i,
-    message: () => 'Indicá el motivo de la cancelación.', field: 'cancelled_reason' },
+    message: () => 'Indica el motivo de la cancelación.', field: 'cancelled_reason' },
 
   // --- Facturación ---------------------------------------------------------------------------
   { pattern: /^Invoice '.*' cannot be issued because it has no items/i,
-    message: () => 'La factura no tiene ítems: agregá al menos uno antes de emitirla.' },
+    message: () => 'La factura no tiene ítems: agrega al menos uno antes de emitirla.' },
   { pattern: /^Invoice '.*' cannot be issued because it is in status '(\w+)'/i,
     message: m => `La factura está ${INVOICE_STATUS[m[1].toLowerCase()] ?? m[1]}: solo se pueden emitir facturas en borrador.` },
   { pattern: /^Invoice '.*' cannot be edited because it is in status '(\w+)'/i,
@@ -324,7 +327,7 @@ const KNOWN_MESSAGES: KnownMessage[] = [
   { pattern: /^Payment of ([\d.,]+) exceeds the remaining balance of ([\d.,]+)/i,
     message: m => `El monto (${m[1]}) supera el saldo pendiente de la factura (${m[2]}).`, field: 'amount' },
   { pattern: /^Description is required when treatment_plan_item_id is not provided/i,
-    message: () => 'Ingresá una descripción (o elegí un ítem del plan que la tenga).', field: 'description' },
+    message: () => 'Ingresa una descripción (o elige un ítem del plan que la tenga).', field: 'description' },
   { pattern: /^No fiscal document provider is configured for country code '(.+)'/i,
     message: m => `No hay un proveedor de facturación fiscal configurado para el país de la clínica (${m[1]}).` },
 
@@ -332,12 +335,12 @@ const KNOWN_MESSAGES: KnownMessage[] = [
   { pattern: /^Email is required when CreateLoginAccount is true/i,
     message: () => 'Para crear una cuenta de acceso, el correo es obligatorio.', field: 'email' },
   { pattern: /^Cannot combine CreateLoginAccount with an existing UserId/i,
-    message: () => 'No podés vincular un usuario existente y crear una cuenta nueva a la vez: elegí una sola opción.',
+    message: () => 'No puedes vincular un usuario existente y crear una cuenta nueva a la vez: elige una sola opción.',
     field: 'user_id' },
   { pattern: /^The following specialties are not visible to the current tenant/i,
     message: () => 'Una de las especialidades elegidas no existe o no pertenece a esta clínica.', field: 'specialty_ids' },
   { pattern: /^The following specialties are inactive and cannot be assigned/i,
-    message: () => 'Una de las especialidades elegidas está desactivada: activala o elegí otra.', field: 'specialty_ids' },
+    message: () => 'Una de las especialidades elegidas está desactivada: actívala o elige otra.', field: 'specialty_ids' },
   { pattern: /^App user '.*' does not belong to the current tenant/i,
     message: () => 'El usuario elegido no pertenece a esta clínica.', field: 'user_id' },
   { pattern: /^App user '.*' is already linked to another professional/i,
@@ -387,7 +390,7 @@ const KNOWN_MESSAGES: KnownMessage[] = [
   { pattern: /^(?:Dental condition|Specialty) with id '.*' is global and cannot be modified/i,
     message: () => 'Es un registro global del sistema: no se puede modificar desde la clínica.' },
   { pattern: /^NotificationTemplate '.*' does not match the reminder rule's channel/i,
-    message: () => 'La plantilla elegida es de otro canal: elegí una plantilla del mismo canal que la regla.',
+    message: () => 'La plantilla elegida es de otro canal: elige una plantilla del mismo canal que la regla.',
     field: 'template_id' },
   { pattern: /^Invalid reminder rule event_type '(.*)'/i,
     message: m => `"${m[1]}" no es un evento válido para un recordatorio.`, field: 'event_type' },
@@ -400,7 +403,7 @@ const KNOWN_MESSAGES: KnownMessage[] = [
 
   // --- Moneda (Material/Stock/Expense) --------------------------------------------------------
   { pattern: /^Currency '(.+)' is not allowed; use '(.+)' or '(.+)'\.?$/i,
-    message: m => `La moneda "${m[1]}" no está permitida: usá ${m[2]} o ${m[3]}.`, field: 'currency' },
+    message: m => `La moneda "${m[1]}" no está permitida: usa ${m[2]} o ${m[3]}.`, field: 'currency' },
 
   // --- Stock ---------------------------------------------------------------------------------
   { pattern: /^Material '.*' does not have enough stock in branch/i,
@@ -417,6 +420,10 @@ const KNOWN_MESSAGES: KnownMessage[] = [
   { pattern: /^SizeBytes must be greater than zero/i, message: () => 'El archivo está vacío.' },
   { pattern: /^SizeBytes cannot exceed (\d+) bytes/i,
     message: m => `El archivo supera el máximo de ${Math.round(+m[1] / (1024 * 1024))} MB.` },
+  { pattern: /^tooth_fdi\/study_type only apply when category is 'radiografia'/i,
+    message: () => 'Pieza (FDI) y tipo de estudio solo aplican a la categoría "radiografía".', field: 'category' },
+  { pattern: /^content_type '.*' is not allowed for category 'radiografia'/i,
+    message: () => 'Para radiografías solo se aceptan imágenes, PDF o DICOM.', field: 'category' },
 
   // --- Suscripciones -------------------------------------------------------------------------
   { pattern: /^Cannot (.+?) a subscription with status '(\w+)'/i,
@@ -424,7 +431,7 @@ const KNOWN_MESSAGES: KnownMessage[] = [
 
   // --- Genéricos con sujeto ------------------------------------------------------------------
   { pattern: /^The resource was modified by another request/i,
-    message: () => 'Otro usuario modificó este registro mientras lo editabas. Recargá e intentá de nuevo.' },
+    message: () => 'Otro usuario modificó este registro mientras lo editabas. Recarga e inténtalo de nuevo.' },
   // NotFoundException: "Specialty with id '…' was not found." → nombra lo que no existe y marca su campo.
   { pattern: /^(\w+(?: \w+)?) with id '.*' was not found/i,
     message: m => {
@@ -438,8 +445,8 @@ const KNOWN_MESSAGES: KnownMessage[] = [
 // Patrones genéricos de los mensajes en inglés: el texto no nombra el campo, lo agrega
 // serverErrorText con la etiqueta (o queda debajo del input).
 const MESSAGE_TRANSLATIONS: [RegExp, string][] = [
-  [/E\.164|international format/i, 'Ingresá el número con código de país (ej. +591 71234567).'],
-  [/email format is invalid/i, 'Ingresá un correo válido (ej. nombre@dominio.com).'],
+  [/E\.164|international format/i, 'Ingresa el número con código de país (ej. +591 71234567).'],
+  [/email format is invalid/i, 'Ingresa un correo válido (ej. nombre@dominio.com).'],
   [/is required|cannot be empty|must not be empty|is missing|cannot be null/i, 'Este campo es obligatorio.'],
   [/cannot be in the future/i, 'La fecha no puede ser futura.'],
   [/cannot be in the past/i, 'La fecha no puede ser pasada.'],
@@ -449,7 +456,7 @@ const MESSAGE_TRANSLATIONS: [RegExp, string][] = [
   [/(is not a valid|invalid) (id|guid)/i, 'El valor seleccionado no es válido.'],
   [/does not exist|not found/i, 'El valor seleccionado no existe.'],
   [/already exists|duplicate|unique constraint/i, 'Ya existe un registro con esos mismos datos.'],
-  [/must be one of/i, 'Elegí una de las opciones de la lista.'],
+  [/must be one of/i, 'Elige una de las opciones de la lista.'],
   [/(format|is) (is )?invalid|is not valid|invalid/i, 'El formato no es válido.'],
 ];
 
@@ -536,11 +543,11 @@ const NUMERIC_FIELD = /(quantity|amount|price|cost|stock|minutes|days|tax|versio
 // motivo sale del tipo del campo.
 function conversionMessage(field: string | null): string {
   if (!field) return 'Uno de los datos no tiene el formato esperado.';
-  if (field.endsWith('_id') || field.endsWith('_ids')) return 'El valor seleccionado no es válido: elegilo de la lista.';
-  if (ENUM_FIELDS.has(field)) return 'Elegí una de las opciones de la lista.';
-  if (/_time$/.test(field)) return 'Ingresá una hora válida (HH:MM).';
-  if (/(_at|date|^from$|^to$)/.test(field)) return 'Ingresá una fecha válida.';
-  if (NUMERIC_FIELD.test(field)) return 'Ingresá un número válido.';
+  if (field.endsWith('_id') || field.endsWith('_ids')) return 'El valor seleccionado no es válido: elígelo de la lista.';
+  if (ENUM_FIELDS.has(field)) return 'Elige una de las opciones de la lista.';
+  if (/_time$/.test(field)) return 'Ingresa una hora válida (HH:MM).';
+  if (/(_at|date|^from$|^to$)/.test(field)) return 'Ingresa una fecha válida.';
+  if (NUMERIC_FIELD.test(field)) return 'Ingresa un número válido.';
   return 'El valor no tiene el formato esperado.';
 }
 

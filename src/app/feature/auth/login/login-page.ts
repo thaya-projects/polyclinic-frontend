@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { LoginForm } from './login-form';
 import { LoginDto } from '../../../core/models/auth.model';
 import { AuthService } from '../../../core/services/auth.service';
-import { clinicLoginErrorMessage } from '../../../shared/utils/http-error.util';
+import { loginErrorMessage } from '../../../shared/utils/http-error.util';
 import { homeRouteForUser } from '../../../core/constants/role-routes.const';
 
 @Component({
@@ -19,9 +19,7 @@ export class LoginPage {
   loading = signal(false);
   errorMessage = signal<string | null>(null);
 
-  // POST /auth/login. Todo usuario de clínica (cualquier role.code, o sin
-  // roles) aterriza en /appointments — la agenda es el único home de
-  // clínica, no hay un dashboard distinto por rol.
+  // POST /auth/login sirve a clínicas y superadmins; homeRouteForUser decide el destino.
   onSubmit(credentials: LoginDto): void {
     this.loading.set(true);
     this.errorMessage.set(null);
@@ -33,7 +31,7 @@ export class LoginPage {
       },
       error: err => {
         this.loading.set(false);
-        this.errorMessage.set(clinicLoginErrorMessage(err));
+        this.errorMessage.set(loginErrorMessage(err));
       },
     });
   }

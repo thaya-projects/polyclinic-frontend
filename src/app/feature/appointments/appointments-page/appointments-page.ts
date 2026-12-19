@@ -16,6 +16,7 @@ import { CurrentUserService } from '../../../core/services/current-user.service'
 import { Appointment, AppointmentDto } from '../../../core/models/appointment.model';
 import { ScheduleBlock } from '../../../core/models/schedule.model';
 import { PageTitleService } from '../../../core/services/page-title.service';
+import { startOfWeek } from '../calendar-view/week.util';
 import { appointmentSaveErrorMessage } from '../../../shared/utils/appointments-error.util';
 import { AppointmentPrefill, toDateOnly } from '../appointment-form/appointment-form.util';
 
@@ -118,8 +119,7 @@ export class AppointmentsPage {
   }
 
   private rangeFor(viewMode: 'day' | 'week', referenceDate: Date): { from: string; to: string } {
-    const start = new Date(referenceDate);
-    if (viewMode === 'week') start.setDate(start.getDate() - start.getDay());
+    const start = viewMode === 'week' ? startOfWeek(referenceDate) : new Date(referenceDate);
     start.setHours(0, 0, 0, 0);
 
     const end = new Date(start);

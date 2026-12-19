@@ -32,7 +32,7 @@ describe('encounterError', () => {
   it('422 con detail conocido → traducido', () => {
     const err = httpErr(422, { title: 'Unprocessable Entity', detail: 'version is required.' });
     expect(encounterError(err)).toEqual({
-      kind: 'validation', message: 'Falta la versión del encuentro. Recargá la página e intentá de nuevo.',
+      kind: 'validation', message: 'Falta la versión del encuentro. Recarga la página e inténtalo de nuevo.',
     });
   });
 
@@ -115,7 +115,7 @@ describe('translateEncounterBackendMessage: diagnósticos y CIE-10 (textos de Po
     ["description is required when cie10_code is not provided. (Parameter 'description')", DIAGNOSIS_REQUIRED_MESSAGE],
     ["description cannot exceed 1000 characters. (Parameter 'description')",
       'La descripción del diagnóstico no puede superar los 1000 caracteres.'],
-    ["q must have at least 2 characters. (Parameter 'q')", 'Escribí al menos 2 caracteres para buscar.'],
+    ["q must have at least 2 characters. (Parameter 'q')", 'Escribe al menos 2 caracteres para buscar.'],
     ["q cannot exceed 100 characters. (Parameter 'q')", 'La búsqueda no puede superar los 100 caracteres.'],
     ["Only the user linked to the encounter's professional can add diagnoses to encounter 'e1'.", DIAGNOSIS_FORBIDDEN_MESSAGE],
     ["Cannot add diagnoses to an encounter with status 'signed'.", 'No se puede agregar diagnósticos a un encuentro firmado.'],

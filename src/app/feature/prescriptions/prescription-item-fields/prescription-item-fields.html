@@ -3,7 +3,7 @@
     <!-- Medicamento (obligatorio) -->
     <div class="flex flex-col gap-1.5 sm:col-span-2">
       <label class="text-xs font-medium tracking-wide text-muted uppercase" [for]="fieldId('medication')">
-        Medicamento <span aria-hidden="true" class="text-red-500">*</span>
+        Medicamento <span aria-hidden="true" class="text-danger">*</span>
       </label>
       <input [id]="fieldId('medication')" type="text" formControlName="medication" data-testid="item-medication"
         [attr.maxlength]="limits.medication" [readOnly]="busy()" placeholder="ej: Amoxicilina"
@@ -11,7 +11,7 @@
         [attr.aria-describedby]="describedBy('medication')"
         [class]="inputClass('medication')" />
       @if (showError('medication')) {
-        <span role="alert" [id]="fieldId('medication-error')" class="text-xs text-red-500" data-testid="item-medication-error">{{ errorText('medication') }}</span>
+        <span role="alert" [id]="fieldId('medication-error')" class="text-xs text-danger" data-testid="item-medication-error">{{ errorText('medication') }}</span>
       }
     </div>
 
@@ -23,7 +23,7 @@
           [attr.aria-invalid]="showError(field.name)" [attr.aria-describedby]="describedBy(field.name)"
           [class]="inputClass(field.name)" />
         @if (showError(field.name)) {
-          <span role="alert" [id]="fieldId(field.name + '-error')" class="text-xs text-red-500" [attr.data-testid]="'item-' + field.name + '-error'">{{ errorText(field.name) }}</span>
+          <span role="alert" [id]="fieldId(field.name + '-error')" class="text-xs text-danger" [attr.data-testid]="'item-' + field.name + '-error'">{{ errorText(field.name) }}</span>
         }
       </div>
     }
@@ -35,10 +35,10 @@
     <textarea [id]="fieldId('instructions')" rows="2" formControlName="instructions" data-testid="item-instructions"
       [attr.maxlength]="limits.instructions" [readOnly]="busy()"
       [attr.aria-invalid]="showError('instructions')" [attr.aria-describedby]="describedBy('instructions')"
-      class="w-full rounded-xl border bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-muted focus:ring-3 focus:outline-none"
-      [class]="showError('instructions') ? 'border-red-400 focus:border-red-400 focus:ring-red-400/18' : 'border-border focus:border-brand focus:ring-brand/18'"></textarea>
+      class="w-full rounded-xl border bg-surface px-3.5 py-2.5 text-sm text-fg placeholder:text-muted focus:ring-3 focus:outline-none"
+      [class]="showError('instructions') ? 'border-danger focus:border-danger focus:ring-danger/18' : 'border-border focus:border-brand focus:ring-brand/18'"></textarea>
     @if (showError('instructions')) {
-      <span role="alert" [id]="fieldId('instructions-error')" class="text-xs text-red-500" data-testid="item-instructions-error">{{ errorText('instructions') }}</span>
+      <span role="alert" [id]="fieldId('instructions-error')" class="text-xs text-danger" data-testid="item-instructions-error">{{ errorText('instructions') }}</span>
     }
   </div>
 </div>

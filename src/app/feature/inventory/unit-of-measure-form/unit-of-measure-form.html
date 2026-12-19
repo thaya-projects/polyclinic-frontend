@@ -4,7 +4,7 @@
       <span class="text-xs font-medium text-muted">Nombre</span>
       <input type="text" formControlName="name" placeholder="Mililitros" [class]="inputClass(form.controls.name)" />
       @if (isInvalid(form.controls.name)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.name) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.name) }}</span>
       }
     </label>
 
@@ -12,9 +12,9 @@
       <span class="text-xs font-medium text-muted">Código</span>
       <input type="text" formControlName="code" placeholder="ml, caja, unidad..." [class]="inputClass(form.controls.code)" />
       @if (isInvalid(form.controls.code)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.code) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.code) }}</span>
       } @else {
-        <span class="text-xs text-muted">Se sugiere según el nombre (ej. "Quintales" → qq); podés cambiarlo.</span>
+        <span class="text-xs text-muted">Se sugiere según el nombre (ej. "Quintales" → qq); puedes cambiarlo.</span>
       }
     </label>
   </div>

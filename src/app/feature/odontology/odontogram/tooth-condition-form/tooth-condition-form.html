@@ -4,7 +4,7 @@
   </p>
 
   @if (!isEdit() && fdiError()) {
-    <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-600" role="alert"
+    <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-3 py-2 text-xs text-danger" role="alert"
       data-testid="fdi-error">
       <i class="ti ti-alert-circle"></i>
       {{ fdiError() }}
@@ -17,7 +17,7 @@
     <div role="radiogroup" aria-labelledby="tooth-condition-condition" data-testid="condition-select"
       class="flex flex-col gap-2 rounded-xl border p-2"
       [class.border-border]="!isInvalid(form.controls.condition_id)"
-      [class.border-red-400]="isInvalid(form.controls.condition_id)">
+      [class.border-danger]="isInvalid(form.controls.condition_id)">
       @for (group of conditionGroups(); track group.label) {
         <div class="flex flex-col gap-1" [attr.data-testid]="'condition-group-' + group.label">
           <span class="px-1 text-[10px] font-semibold tracking-wide text-muted uppercase">{{ group.label }}</span>
@@ -28,13 +28,13 @@
                 [attr.data-testid]="'condition-option-' + c.id"
                 class="flex min-w-0 items-center gap-2 rounded-lg border px-2 py-1.5 text-left text-xs transition-colors"
                 [class]="selected
-                  ? 'border-brand bg-icon-soft font-semibold text-navy'
-                  : 'border-transparent text-text hover:bg-icon-soft/60'">
+                  ? 'border-brand bg-brand-soft font-semibold text-fg'
+                  : 'border-transparent text-fg hover:bg-brand-soft/60'">
                 <span class="h-3.5 w-3.5 shrink-0 rounded-full border border-black/10" data-testid="condition-swatch"
                   [style.background-color]="c.default_color ?? 'transparent'"></span>
                 <span class="truncate">{{ c.name }}</span>
                 @if (selected) {
-                  <i class="ti ti-check ml-auto text-brand"></i>
+                  <i class="ti ti-check ml-auto text-brand-fg"></i>
                 }
               </button>
             }
@@ -45,7 +45,7 @@
       }
     </div>
     @if (isInvalid(form.controls.condition_id)) {
-      <span class="text-xs text-red-500">{{ errorMessage(form.controls.condition_id) }}</span>
+      <span class="text-xs text-danger">{{ errorMessage(form.controls.condition_id) }}</span>
     }
   </div>
 
@@ -59,7 +59,7 @@
         }
       </select>
       @if (isInvalid(form.controls.surface)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.surface) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.surface) }}</span>
       }
     </div>
     <div class="flex flex-col gap-1.5">
@@ -71,7 +71,7 @@
         }
       </select>
       @if (isInvalid(form.controls.state)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.state) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.state) }}</span>
       }
     </div>
   </div>
@@ -80,16 +80,16 @@
     <label class="text-xs font-medium tracking-wide text-muted uppercase" for="tooth-condition-note">Nota</label>
     <textarea id="tooth-condition-note" formControlName="note" rows="2" placeholder="Opcional" data-testid="note-input"
       [attr.maxlength]="noteMaxLength"
-      class="rounded-xl border border-border bg-surface px-3.5 py-2 text-sm text-text placeholder:text-muted focus:border-brand focus:ring-3 focus:ring-brand/18 focus:outline-none"></textarea>
+      class="rounded-xl border border-border bg-surface px-3.5 py-2 text-sm text-fg placeholder:text-muted focus:border-brand focus:ring-3 focus:ring-brand/18 focus:outline-none"></textarea>
     @if (isInvalid(form.controls.note)) {
-      <span class="text-xs text-red-500">{{ errorMessage(form.controls.note) }}</span>
+      <span class="text-xs text-danger">{{ errorMessage(form.controls.note) }}</span>
     }
   </div>
 
   <div class="flex items-center justify-end gap-2">
     @if (isEdit()) {
       <button type="button" (click)="cancel()" [disabled]="saving()" data-testid="tooth-condition-cancel"
-        class="flex h-9 items-center justify-center rounded-xl border border-border px-3 text-xs font-medium text-navy transition-colors hover:border-brand hover:text-brand disabled:opacity-50">
+        class="flex h-9 items-center justify-center rounded-xl border border-border px-3 text-xs font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg disabled:opacity-50">
         Cancelar
       </button>
     }

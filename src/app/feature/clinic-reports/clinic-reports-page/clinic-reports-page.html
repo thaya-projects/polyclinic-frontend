@@ -1,23 +1,23 @@
 <div class="flex flex-col gap-6">
   <div>
-    <h2 class="text-2xl font-bold text-navy">Reportes</h2>
+    <h2 class="text-2xl font-bold text-fg">Reportes</h2>
     <p class="mt-1 text-sm text-muted">Resumen operativo de la clínica y auditoría de acciones sensibles.</p>
   </div>
 
   <div class="flex gap-2 border-b border-border">
     <button type="button" (click)="setTab('summary')"
       class="border-b-2 px-1 pb-3 text-sm font-medium transition-colors"
-      [class]="activeTab() === 'summary' ? 'border-brand text-brand' : 'border-transparent text-muted hover:text-text'">
+      [class]="activeTab() === 'summary' ? 'border-brand text-brand-fg' : 'border-transparent text-muted hover:text-fg'">
       Resumen
     </button>
     <button type="button" (click)="setTab('financial')"
       class="border-b-2 px-1 pb-3 text-sm font-medium transition-colors"
-      [class]="activeTab() === 'financial' ? 'border-brand text-brand' : 'border-transparent text-muted hover:text-text'">
+      [class]="activeTab() === 'financial' ? 'border-brand text-brand-fg' : 'border-transparent text-muted hover:text-fg'">
       Financiero
     </button>
     <button type="button" (click)="setTab('audit')"
       class="border-b-2 px-1 pb-3 text-sm font-medium transition-colors"
-      [class]="activeTab() === 'audit' ? 'border-brand text-brand' : 'border-transparent text-muted hover:text-text'">
+      [class]="activeTab() === 'audit' ? 'border-brand text-brand-fg' : 'border-transparent text-muted hover:text-fg'">
       Auditoría
     </button>
   </div>

@@ -9,9 +9,9 @@
           <header class="flex flex-wrap items-start justify-between gap-2">
             <div class="flex flex-col gap-0.5">
               @if (headingLevel() === 3) {
-                <h3 [id]="headingId(p)" class="text-base font-semibold text-navy" data-testid="prescription-title">{{ title(p) }}</h3>
+                <h3 [id]="headingId(p)" class="text-base font-semibold text-fg" data-testid="prescription-title">{{ title(p) }}</h3>
               } @else {
-                <h4 [id]="headingId(p)" class="text-base font-semibold text-navy" data-testid="prescription-title">{{ title(p) }}</h4>
+                <h4 [id]="headingId(p)" class="text-base font-semibold text-fg" data-testid="prescription-title">{{ title(p) }}</h4>
               }
               <p class="text-xs text-muted">
                 @if (professionalNames()[p.professional_id]; as name) {
@@ -28,7 +28,7 @@
               @if (showEncounterLink() && p.encounter_id) {
                 <a [routerLink]="['/encounters', p.encounter_id]" data-testid="prescription-encounter-link"
                   [attr.aria-label]="'Ver el encuentro de la ' + title(p).toLowerCase()"
-                  class="inline-flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-navy transition-colors hover:border-brand hover:text-brand">
+                  class="inline-flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg">
                   <i class="ti ti-notes" aria-hidden="true"></i>
                   Ver encuentro
                 </a>
@@ -40,7 +40,7 @@
                   [attr.aria-controls]="openPrescriptionId() === p.id ? 'prescription-' + p.id + '-item-form' : null"
                   [attr.aria-describedby]="describedBy(p.id)"
                   [attr.aria-label]="'Agregar medicamento a la ' + title(p).toLowerCase()"
-                  class="inline-flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-navy transition-colors hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-border disabled:hover:text-navy">
+                  class="inline-flex items-center gap-1 rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-border disabled:hover:text-fg">
                   <i class="ti ti-pill" aria-hidden="true"></i>
                   Agregar medicamento
                 </button>
@@ -52,13 +52,13 @@
             <p [id]="'prescription-' + p.id + '-add-reason'" class="text-xs text-muted" data-testid="add-item-reason">{{ why }}</p>
           }
           @if (hint(p.id); as note) {
-            <p [id]="'prescription-' + p.id + '-add-hint'" class="flex items-center gap-1 text-xs text-amber-700" data-testid="add-item-hint">
+            <p [id]="'prescription-' + p.id + '-add-hint'" class="flex items-center gap-1 text-xs text-warning" data-testid="add-item-hint">
               <i class="ti ti-clock-exclamation" aria-hidden="true"></i>{{ note }}
             </p>
           }
 
           @if (p.notes) {
-            <p class="text-sm whitespace-pre-line text-text" data-testid="prescription-notes-text">{{ p.notes }}</p>
+            <p class="text-sm whitespace-pre-line text-fg" data-testid="prescription-notes-text">{{ p.notes }}</p>
           }
 
           @if (p.items.length === 0) {
@@ -77,11 +77,11 @@
                 <tbody>
                   @for (item of p.items; track item.id) {
                     <tr class="border-b border-border last:border-b-0 align-top" data-testid="prescription-item-row">
-                      <th scope="row" class="px-2 py-2 font-semibold text-text" data-testid="prescription-item-medication">{{ item.medication }}</th>
-                      <td class="px-2 py-2 text-text">{{ cell($any(item), 'presentation') }}</td>
-                      <td class="px-2 py-2 text-text">{{ cell($any(item), 'dose') }}</td>
-                      <td class="px-2 py-2 text-text">{{ cell($any(item), 'frequency') }}</td>
-                      <td class="px-2 py-2 text-text">{{ cell($any(item), 'duration') }}</td>
+                      <th scope="row" class="px-2 py-2 font-semibold text-fg" data-testid="prescription-item-medication">{{ item.medication }}</th>
+                      <td class="px-2 py-2 text-fg">{{ cell($any(item), 'presentation') }}</td>
+                      <td class="px-2 py-2 text-fg">{{ cell($any(item), 'dose') }}</td>
+                      <td class="px-2 py-2 text-fg">{{ cell($any(item), 'frequency') }}</td>
+                      <td class="px-2 py-2 text-fg">{{ cell($any(item), 'duration') }}</td>
                       <td class="px-2 py-2 whitespace-pre-line text-muted">{{ cell($any(item), 'instructions') }}</td>
                     </tr>
                   }
@@ -92,7 +92,7 @@
 
           @if (itemError(); as err) {
             @if (err.prescriptionId === p.id && err !== fieldItemError()) {
-              <div role="alert" [id]="itemErrorId(p.id)" tabindex="-1" class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600" data-testid="item-error">
+              <div role="alert" [id]="itemErrorId(p.id)" tabindex="-1" class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger" data-testid="item-error">
                 <i class="ti ti-alert-circle" aria-hidden="true"></i>
                 {{ err.message }}
               </div>

@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import {
+  CompleteTreatmentPlanItemDto,
   TreatmentPlanItem,
   TreatmentPlanItemDto,
   TreatmentPlanItemStatusChangeDto,
@@ -34,5 +35,10 @@ export class TreatmentPlanItemsApi {
   // se manda done_by (lo estampa el backend).
   changeStatus(planId: string, itemId: string, dto: TreatmentPlanItemStatusChangeDto): Observable<TreatmentPlanItem> {
     return this.http.post<TreatmentPlanItem>(`${this.base}/${planId}/items/${itemId}/status`, dto);
+  }
+
+  // POST .../items/:itemId/complete — distinto del /status genérico (done_by estricto).
+  complete(planId: string, itemId: string, dto: CompleteTreatmentPlanItemDto): Observable<TreatmentPlanItem> {
+    return this.http.post<TreatmentPlanItem>(`${this.base}/${planId}/items/${itemId}/complete`, dto);
   }
 }

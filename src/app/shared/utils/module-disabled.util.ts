@@ -21,7 +21,7 @@ const MODULE_DISABLED_TEXT = [
 ];
 
 export const ODONTOGRAM_DISABLED_MESSAGE =
-  'El módulo de Odontología no está habilitado para tu clínica. Pedile al administrador de la plataforma que lo active.';
+  'El módulo de Odontología no está habilitado para tu clínica. Pídele al administrador de la plataforma que lo active.';
 
 function str(value: unknown): string {
   return typeof value === 'string' ? value : '';

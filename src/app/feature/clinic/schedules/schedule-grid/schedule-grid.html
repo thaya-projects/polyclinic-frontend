@@ -2,9 +2,9 @@
   @for (day of weekdayLabels; track day; let dayIndex = $index) {
     <div class="rounded-xl border border-border bg-surface p-4">
       <div class="mb-3 flex items-center justify-between">
-        <h4 class="text-sm font-semibold text-navy">{{ day }}</h4>
+        <h4 class="text-sm font-semibold text-fg">{{ day }}</h4>
         <button type="button" (click)="addBlock(dayIndex)"
-          class="inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-xs font-medium text-muted transition-colors hover:border-brand hover:text-brand">
+          class="inline-flex items-center gap-1 rounded-lg border border-border px-2 py-1 text-xs font-medium text-muted transition-colors hover:border-brand hover:text-brand-fg">
           <i class="ti ti-plus"></i>
           Bloque
         </button>
@@ -40,12 +40,12 @@
           <span class="pt-2 text-xs text-muted">min</span>
 
           <button type="button" (click)="removeAt(rowIndex(row))"
-            class="h-10 rounded-lg border border-red-200 px-2 text-xs text-red-600 transition-colors hover:border-red-400">
+            class="h-10 rounded-lg border border-danger-line px-2 text-xs text-danger transition-colors hover:border-danger">
             <i class="ti ti-trash"></i>
           </button>
 
           @if (row.error) {
-            <span class="w-full text-xs text-red-500">{{ row.error }}</span>
+            <span class="w-full text-xs text-danger">{{ row.error }}</span>
           }
         </div>
       }

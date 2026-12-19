@@ -2,7 +2,7 @@
   <app-audit-log-filters [entities]="entities" [(from)]="from" [(to)]="to" [(entity)]="entity" />
 
   @if (error()) {
-    <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+    <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
       <i class="ti ti-alert-circle"></i>
       {{ error() }}
     </div>
@@ -23,29 +23,29 @@
       <div class="grid grid-cols-2 gap-4">
         <div>
           <p class="text-xs text-muted">Fecha</p>
-          <p class="text-sm text-text">{{ formatDate(entry.created_at) }}</p>
+          <p class="text-sm text-fg">{{ formatDate(entry.created_at) }}</p>
         </div>
         <div>
           <p class="text-xs text-muted">Actor</p>
-          <p class="text-sm text-text">{{ resolveActorName(entry) }}</p>
+          <p class="text-sm text-fg">{{ resolveActorName(entry) }}</p>
         </div>
         <div>
           <p class="text-xs text-muted">Acción</p>
-          <p class="text-sm text-text">{{ entry.action }}</p>
+          <p class="text-sm text-fg">{{ entry.action }}</p>
         </div>
         <div>
           <p class="text-xs text-muted">Entidad</p>
-          <p class="text-sm text-text">{{ entry.entity }} @if (entry.entity_id) { ({{ entry.entity_id }}) }</p>
+          <p class="text-sm text-fg">{{ entry.entity }} @if (entry.entity_id) { ({{ entry.entity_id }}) }</p>
         </div>
         <div>
           <p class="text-xs text-muted">IP</p>
-          <p class="text-sm text-text">{{ entry.ip || '—' }}</p>
+          <p class="text-sm text-fg">{{ entry.ip || '—' }}</p>
         </div>
       </div>
 
       <div>
         <p class="mb-1 text-xs text-muted">Payload</p>
-        <pre class="overflow-x-auto rounded-xl border border-border bg-bg p-3 text-xs text-text">{{ payloadJson() }}</pre>
+        <pre class="overflow-x-auto rounded-xl border border-border bg-bg p-3 text-xs text-fg">{{ payloadJson() }}</pre>
       </div>
     </div>
   }

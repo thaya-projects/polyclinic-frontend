@@ -50,7 +50,7 @@ export class SubscriptionAdminPage {
   // Validación visible del input de días (antes el botón solo quedaba deshabilitado sin decir por qué).
   readonly extendDaysError = computed(() => {
     const days = Number(this.extendDays());
-    return Number.isInteger(days) && days >= 1 ? null : 'Ingresá una cantidad entera de días, mayor a 0.';
+    return Number.isInteger(days) && days >= 1 ? null : 'Ingresa una cantidad entera de días, mayor a 0.';
   });
 
   constructor() {

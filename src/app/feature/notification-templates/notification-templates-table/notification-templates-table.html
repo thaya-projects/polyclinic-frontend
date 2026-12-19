@@ -1,6 +1,6 @@
 <app-data-table [columns]="columns" [rows]="rows()" emptyMessage="Todavía no hay plantillas.">
   <ng-template appDataTableCell="channel" let-row>
-    <span class="font-semibold text-text">{{ channelLabel(row.channel) }}</span>
+    <span class="font-semibold text-fg">{{ channelLabel(row.channel) }}</span>
   </ng-template>
 
   <ng-template appDataTableCell="code" let-row>
@@ -30,7 +30,7 @@
   <ng-template appDataTableCell="actions" let-row>
     <div class="flex justify-end">
       <button type="button" (click)="view.emit(row)"
-        class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-navy transition-colors hover:border-brand hover:text-brand">
+        class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg">
         {{ row.tenant_id === null ? 'Ver' : 'Editar' }}
       </button>
     </div>

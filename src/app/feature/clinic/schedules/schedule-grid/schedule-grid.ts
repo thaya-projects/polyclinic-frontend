@@ -22,8 +22,8 @@ function toMinutes(time: string): number {
 
 // Reglas de un bloque: sucursal elegida, horas cargadas, fin > inicio, 0 < slot <= duración.
 function rowError(r: BlockRow): string | null {
-  if (!r.branchId) return 'Elegí la sucursal del bloque.';
-  if (!r.startTime || !r.endTime) return 'Completá la hora inicio y la hora fin.';
+  if (!r.branchId) return 'Elige la sucursal del bloque.';
+  if (!r.startTime || !r.endTime) return 'Completa la hora inicio y la hora fin.';
   if (r.endTime <= r.startTime) return 'La hora fin debe ser mayor que la hora inicio.';
   if (!Number.isInteger(r.slotMinutes) || r.slotMinutes <= 0) return 'Los minutos por turno deben ser un entero mayor a 0.';
   const blockMinutes = toMinutes(r.endTime) - toMinutes(r.startTime);
@@ -137,7 +137,7 @@ export class ScheduleGrid {
 
   // Borde rojo en los inputs del bloque con error (el motivo va debajo de la fila).
   rowClass(row: BlockRow, size: string): string {
-    const border = row.error ? 'border-red-400' : 'border-border';
+    const border = row.error ? 'border-danger' : 'border-border';
     return `${size} rounded-lg border ${border} bg-surface text-xs`;
   }
 }

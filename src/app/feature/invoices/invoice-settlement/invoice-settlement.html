@@ -1,0 +1,40 @@
+<div class="flex flex-col gap-3">
+  <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+    <div>
+      <p class="text-xs text-muted">Total</p>
+      <p class="text-3xl leading-tight font-semibold tracking-tight tabular-nums"
+        [class]="voided() ? 'text-muted line-through' : 'text-fg'">
+        {{ amount(total()) }}
+      </p>
+    </div>
+
+    @if (collectable()) {
+      @if (balance() > 0) {
+        <p class="text-sm text-warning tabular-nums">
+          Faltan cobrar <span class="font-semibold">{{ amount(balance()) }}</span>
+        </p>
+      } @else {
+        <p class="flex items-center gap-1.5 text-sm font-medium text-success">
+          <i class="ti ti-circle-check" aria-hidden="true"></i>
+          Cobrada por completo
+        </p>
+      }
+    }
+  </div>
+
+  @if (collectable()) {
+    <div class="h-2.5 overflow-hidden rounded-full bg-warning-soft" role="progressbar"
+      aria-label="Porcentaje cobrado" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="paidPercent()">
+      <div class="h-full rounded-full bg-brand transition-[width] duration-700 ease-out motion-reduce:transition-none"
+        [style.width.%]="paidPercent()"></div>
+    </div>
+    <div class="flex justify-between text-xs text-muted tabular-nums">
+      <span>Cobrado {{ amount(paid()) }}</span>
+      <span>{{ paidPercent() }}%</span>
+    </div>
+  } @else if (voided()) {
+    <p class="text-sm text-muted">La factura está anulada y no admite pagos.</p>
+  } @else {
+    <p class="text-sm text-muted">Emite la factura para empezar a registrar pagos.</p>
+  }
+</div>

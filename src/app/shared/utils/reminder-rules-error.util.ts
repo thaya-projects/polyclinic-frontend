@@ -2,7 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { specificErrorMessage, validationErrorMessage } from './http-error.util';
 
 function baseRulesMessage(err: HttpErrorResponse): string | null {
-  if (err.status === 401) return 'Tu sesión expiró. Iniciá sesión de nuevo.';
+  if (err.status === 401) return 'Tu sesión expiró. Inicia sesión de nuevo.';
   if (err.status === 404) return 'La regla ya no existe.';
   if (err.status === 0) return 'No se pudo conectar con el servidor.';
   return null;

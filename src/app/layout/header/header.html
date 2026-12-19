@@ -1,3 +1,17 @@
-<header class="flex items-center min-h-15 px-6 py-3.5 bg-topbar border-b border-border">
-  <h1 class="text-base font-bold text-topbar-fg">{{ pageTitle.title() }}</h1>
+<header class="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-border bg-surface/85 px-4 backdrop-blur-sm sm:px-8 lg:px-14">
+  <div class="flex min-w-0 items-center gap-2">
+    <button type="button" [id]="triggerId" (click)="drawer.show()" aria-label="Abrir menú" aria-controls="app-sidebar"
+      [attr.aria-expanded]="drawer.open()"
+      class="-ml-2 flex size-10 shrink-0 items-center justify-center rounded-lg text-xl text-fg transition-colors hover:bg-surface-alt focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none active:scale-95 lg:hidden">
+      <i class="ti ti-menu-2" aria-hidden="true"></i>
+    </button>
+    <p class="flex min-w-0 items-center gap-2 text-sm font-medium text-fg">
+      <i class="ti ti-building-hospital shrink-0 text-brand-fg max-sm:hidden" aria-hidden="true"></i>
+      <span class="truncate">{{ context() }}</span>
+    </p>
+  </div>
+  <p class="hidden shrink-0 items-center gap-2 text-sm text-muted sm:flex">
+    <i class="ti ti-calendar shrink-0" aria-hidden="true"></i>
+    {{ today() }}
+  </p>
 </header>

@@ -29,7 +29,7 @@ const TEETH_LOAD_ERROR_MESSAGE = 'No se pudieron cargar las condiciones marcadas
 const CATALOG_LOAD_ERROR_MESSAGE = 'No se pudo cargar el catálogo de condiciones dentales.';
 
 const NO_CLINICAL_RECORD_MESSAGE =
-  'No se pudo obtener la historia clínica del paciente. Completala desde la ficha del paciente e intentá de nuevo.';
+  'No se pudo obtener la historia clínica del paciente. Complétala desde la ficha del paciente e inténtalo de nuevo.';
 
 // Fase 6 T5: Odontología > Odontograma. Solo conoce ODONTOGRAM_REPOSITORY (mock o HTTP).
 //   /patients/:patientId/odontogram[?encounter_id=] → odontograma current del paciente.

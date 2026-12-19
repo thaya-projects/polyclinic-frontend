@@ -5,15 +5,15 @@
     <div class="grid flex-1 grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-3">
       <div>
         <p class="text-xs text-muted">Paciente</p>
-        <p class="text-sm font-semibold text-text">{{ patientName() || '—' }}</p>
+        <p class="text-sm font-semibold text-fg">{{ patientName() || '—' }}</p>
       </div>
       <div>
         <p class="text-xs text-muted">Profesional</p>
-        <p class="text-sm text-text">{{ professionalName() || '—' }}</p>
+        <p class="text-sm text-fg">{{ professionalName() || '—' }}</p>
       </div>
       <div>
         <p class="text-xs text-muted">Fecha de atención</p>
-        <p class="text-sm text-text">{{ formatDate(encounter().encounter_date) }}</p>
+        <p class="text-sm text-fg">{{ formatDate(encounter().encounter_date) }}</p>
       </div>
     </div>
     <app-encounter-status-badge data-testid="status-badge" [status]="encounter().status" />
@@ -22,21 +22,21 @@
   <!-- Firma / anulación -->
   @if (encounter().signed_at) {
     <div data-testid="signed-info"
-      class="flex items-center gap-2 rounded-xl border border-border bg-chip-ok-bg/40 px-4 py-3 text-sm text-text">
-      <i class="ti ti-signature text-chip-ok-fg"></i>
+      class="flex items-center gap-2 rounded-xl border border-border bg-success-soft/40 px-4 py-3 text-sm text-fg">
+      <i class="ti ti-signature text-success"></i>
       Firmado el {{ formatDate(encounter().signed_at) }}
       @if (signedByName()) { por <span class="font-semibold">{{ signedByName() }}</span> }
     </div>
   }
   @if (encounter().status === 'voided') {
     <div data-testid="voided-info"
-      class="flex flex-col gap-1 rounded-xl border border-red-200 bg-chip-danger-bg/40 px-4 py-3 text-sm text-text">
+      class="flex flex-col gap-1 rounded-xl border border-danger-line bg-danger-soft/40 px-4 py-3 text-sm text-fg">
       <span class="flex items-center gap-2">
-        <i class="ti ti-ban text-chip-danger-fg"></i>
+        <i class="ti ti-ban text-danger"></i>
         Anulado el {{ formatDate(encounter().voided_at) }}
         @if (voidedByName()) { por <span class="font-semibold">{{ voidedByName() }}</span> }
       </span>
-      <span class="pl-6 text-muted">Motivo: <span class="whitespace-pre-line text-text">{{ encounter().void_reason || '—' }}</span></span>
+      <span class="pl-6 text-muted">Motivo: <span class="whitespace-pre-line text-fg">{{ encounter().void_reason || '—' }}</span></span>
     </div>
   }
 
@@ -57,7 +57,7 @@
     <div class="flex flex-col gap-1.5">
       <div class="flex items-center justify-between">
         <label class="text-xs font-medium tracking-wide text-muted uppercase" for="enc-chief-complaint">Motivo de consulta</label>
-        <span class="text-xs" [class]="count('chief_complaint') > limits.chief_complaint ? 'text-red-500' : 'text-muted'"
+        <span class="text-xs" [class]="count('chief_complaint') > limits.chief_complaint ? 'text-danger' : 'text-muted'"
           data-testid="counter-chief_complaint">
           {{ count('chief_complaint') }}/{{ limits.chief_complaint }}
         </span>
@@ -66,14 +66,14 @@
         [readOnly]="fieldsLocked()" [attr.maxlength]="limits.chief_complaint"
         placeholder="Motivo principal de la consulta" [class]="textareaClass('chief_complaint')"></textarea>
       @if (isInvalid(form.controls.chief_complaint)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.chief_complaint) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.chief_complaint) }}</span>
       }
     </div>
 
     <div class="flex flex-col gap-1.5">
       <div class="flex items-center justify-between">
         <label class="text-xs font-medium tracking-wide text-muted uppercase" for="enc-anamnesis">Anamnesis</label>
-        <span class="text-xs" [class]="count('anamnesis') > limits.anamnesis ? 'text-red-500' : 'text-muted'"
+        <span class="text-xs" [class]="count('anamnesis') > limits.anamnesis ? 'text-danger' : 'text-muted'"
           data-testid="counter-anamnesis">
           {{ count('anamnesis') }}/{{ limits.anamnesis }}
         </span>
@@ -82,14 +82,14 @@
         [readOnly]="fieldsLocked()" [attr.maxlength]="limits.anamnesis"
         placeholder="Historia de la enfermedad actual, antecedentes relevantes..." [class]="textareaClass('anamnesis')"></textarea>
       @if (isInvalid(form.controls.anamnesis)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.anamnesis) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.anamnesis) }}</span>
       }
     </div>
 
     <div class="flex flex-col gap-1.5">
       <div class="flex items-center justify-between">
         <label class="text-xs font-medium tracking-wide text-muted uppercase" for="enc-exam">Examen físico</label>
-        <span class="text-xs" [class]="count('exam') > limits.exam ? 'text-red-500' : 'text-muted'"
+        <span class="text-xs" [class]="count('exam') > limits.exam ? 'text-danger' : 'text-muted'"
           data-testid="counter-exam">
           {{ count('exam') }}/{{ limits.exam }}
         </span>
@@ -98,7 +98,7 @@
         [readOnly]="fieldsLocked()" [attr.maxlength]="limits.exam"
         placeholder="Hallazgos del examen físico" [class]="textareaClass('exam')"></textarea>
       @if (isInvalid(form.controls.exam)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.exam) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.exam) }}</span>
       }
     </div>
 
@@ -108,7 +108,7 @@
         <div>
           @if (canVoid()) {
             <button type="button" data-testid="btn-void" (click)="requestVoid()" [disabled]="actionsDisabled()"
-              class="flex h-10 items-center justify-center gap-2 rounded-xl border border-red-200 px-4 text-sm font-medium text-red-600 transition-colors hover:border-red-400 disabled:opacity-50">
+              class="flex h-10 items-center justify-center gap-2 rounded-xl border border-danger-line px-4 text-sm font-medium text-danger transition-colors hover:border-danger disabled:opacity-50">
               <i class="ti ti-ban"></i>
               {{ voidLabel() }}
             </button>
@@ -120,13 +120,13 @@
               <span class="text-xs text-muted">Hay cambios sin guardar.</span>
             }
             <button type="submit" data-testid="btn-save" [disabled]="actionsDisabled() || !dirty()"
-              class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-navy transition-colors hover:border-brand hover:text-brand disabled:opacity-50">
+              class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg disabled:opacity-50">
               {{ saving() ? 'Guardando...' : 'Guardar' }}
             </button>
           }
           @if (canSign()) {
             <button type="button" data-testid="btn-sign" (click)="requestSign()" [disabled]="actionsDisabled() || dirty()"
-              [title]="dirty() ? 'Guardá los cambios antes de firmar' : ''"
+              [title]="dirty() ? 'Guarda los cambios antes de firmar' : ''"
               class="flex h-10 items-center justify-center gap-2 rounded-xl bg-brand px-5 text-sm font-medium text-white transition-colors hover:bg-brand-dark disabled:opacity-60">
               <i class="ti ti-signature"></i>
               {{ signing() ? 'Firmando...' : 'Firmar' }}

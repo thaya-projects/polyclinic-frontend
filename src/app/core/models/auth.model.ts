@@ -6,13 +6,6 @@ export interface LoginDto {
   password: string;
 }
 
-// POST /auth/superadmin/login (T19) — sin tenant_slug, un super admin no
-// pertenece a ningún tenant.
-export interface SuperAdminLoginDto {
-  email: string;
-  password: string;
-}
-
 // Un usuario de clínica puede tener más de un rol (ej. admin + profesional).
 export interface SessionRole {
   code: SessionRoleCode;

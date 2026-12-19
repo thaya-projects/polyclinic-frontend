@@ -9,8 +9,8 @@ function problemDetail(err: HttpErrorResponse): string | null {
 }
 
 function baseProfessionalsMessage(err: HttpErrorResponse): string | null {
-  if (err.status === 401) return 'Tu sesión expiró. Iniciá sesión de nuevo.';
-  if (err.status === 403) return 'No tenés permisos para gestionar profesionales de esta clínica.';
+  if (err.status === 401) return 'Tu sesión expiró. Inicia sesión de nuevo.';
+  if (err.status === 403) return 'No tienes permisos para gestionar profesionales de esta clínica.';
   if (err.status === 404) return 'El profesional ya no existe.';
   if (err.status === 0) return 'No se pudo conectar con el servidor.';
   return null;

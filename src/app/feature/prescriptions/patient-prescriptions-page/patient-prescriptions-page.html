@@ -1,7 +1,7 @@
 <div class="flex flex-col gap-6">
   <div class="flex flex-wrap items-center justify-between gap-4">
     <div>
-      <h2 class="mt-1 text-2xl font-bold text-navy">Recetas</h2>
+      <h2 class="mt-1 text-2xl font-bold text-fg">Recetas</h2>
       @if (patientName()) {
         <p class="mt-1 text-sm text-muted" data-testid="patient-name">{{ patientName() }}</p>
       }
@@ -29,10 +29,10 @@
       Cargando…
     </div>
   } @else if (accessView() === 'error') {
-    <div role="alert" class="flex flex-col items-center justify-center gap-3 rounded-xl border border-red-200 bg-red-50 py-10 text-sm text-red-600" data-testid="access-error">
+    <div role="alert" class="flex flex-col items-center justify-center gap-3 rounded-xl border border-danger-line bg-danger-soft py-10 text-sm text-danger" data-testid="access-error">
       <span class="flex items-center gap-2"><i class="ti ti-alert-circle" aria-hidden="true"></i>{{ lookups.professionalsError() }}</span>
       <button type="button" (click)="lookups.loadProfessionals()" data-testid="access-retry"
-        class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 transition-colors hover:border-red-400">
+        class="rounded-lg border border-danger-line px-3 py-1.5 text-xs font-medium text-danger transition-colors hover:border-danger">
         Reintentar
       </button>
     </div>
@@ -42,17 +42,17 @@
       {{ accessDeniedMessage }}
     </div>
   } @else if (patientMissing()) {
-    <div role="alert" class="flex items-center justify-center gap-2 rounded-xl border border-red-200 bg-red-50 py-14 text-sm text-red-600" data-testid="patient-not-found">
+    <div role="alert" class="flex items-center justify-center gap-2 rounded-xl border border-danger-line bg-danger-soft py-14 text-sm text-danger" data-testid="patient-not-found">
       <i class="ti ti-alert-circle" aria-hidden="true"></i>
       {{ patientNotFoundMessage }}
     </div>
   } @else {
     @if (store.loadError(); as error) {
-      <div role="alert" class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600" data-testid="list-error">
+      <div role="alert" class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger" data-testid="list-error">
         <span class="flex items-center gap-2"><i class="ti ti-alert-circle" aria-hidden="true"></i>{{ error }}</span>
         @if (store.loadRetryable()) {
           <button type="button" (click)="store.load()" data-testid="list-retry"
-            class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 transition-colors hover:border-red-400">
+            class="rounded-lg border border-danger-line px-3 py-1.5 text-xs font-medium text-danger transition-colors hover:border-danger">
             Reintentar
           </button>
         }
@@ -88,7 +88,7 @@
 <!-- Alta de receta suelta -->
 <app-modal [open]="createOpen()" title="Nueva receta suelta" size="xl" (closed)="closeCreate()">
   @if (store.actionError()) {
-    <div role="alert" class="mb-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600" data-testid="create-error">
+    <div role="alert" class="mb-4 flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger" data-testid="create-error">
       <i class="ti ti-alert-circle" aria-hidden="true"></i>
       {{ store.actionError() }}
     </div>
@@ -105,7 +105,7 @@
 
   <div modalFooter class="flex items-center justify-end gap-3 border-t border-border px-6 py-4">
     <button type="button" (click)="closeCreate()" [disabled]="store.busy()"
-      class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-navy transition-colors hover:border-brand hover:text-brand disabled:opacity-50">
+      class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg disabled:opacity-50">
       Cancelar
     </button>
     <button type="button" (click)="submitCreate()" [disabled]="store.busy()" data-testid="btn-save-prescription"

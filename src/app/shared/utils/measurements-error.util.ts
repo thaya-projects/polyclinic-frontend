@@ -27,14 +27,14 @@ export const MEASUREMENT_FORBIDDEN_MESSAGE = 'Solo los profesionales activos pue
 export const MEASUREMENT_ENCOUNTER_FORBIDDEN_MESSAGE =
   'Solo el profesional del encuentro puede registrar signos vitales en él.';
 export const MEASUREMENT_INACTIVE_PROFESSIONAL_MESSAGE =
-  'Tu profesional está desactivado: no podés registrar signos vitales.';
+  'Tu profesional está desactivado: no puedes registrar signos vitales.';
 export const MEASUREMENT_CONFLICT_MESSAGE =
   'El encuentro ya fue firmado o anulado: no se pueden registrar signos vitales en él. Se recargaron los datos.';
-export const MEASUREMENT_VALIDATION_MESSAGE = 'Revisá la medición: tipo, valor, unidad, fecha y nota.';
+export const MEASUREMENT_VALIDATION_MESSAGE = 'Revisa la medición: tipo, valor, unidad, fecha y nota.';
 export const MEASUREMENT_RESOURCE_NOT_FOUND_MESSAGE = 'No se encontró el recurso solicitado.';
 export const MEASUREMENTS_LOAD_ERROR_MESSAGE = 'No se pudieron cargar los signos vitales.';
 export const MEASUREMENT_TYPES_LOAD_ERROR_MESSAGE = 'No se pudo cargar el catálogo de tipos de medición.';
-export const MEASUREMENT_REQUIRED_MESSAGE = 'Elegí un tipo e ingresá un valor.';
+export const MEASUREMENT_REQUIRED_MESSAGE = 'Elige un tipo e ingresa un valor.';
 export const MEASUREMENT_TYPE_FORMAT_MESSAGE =
   'El código del tipo debe empezar con una letra minúscula y tener entre 2 y 50 caracteres (minúsculas, números y guion bajo).';
 
@@ -72,7 +72,7 @@ export function measurementMessages(locale = 'es'): KnownMessage[] {
       translate: m => `${measurementTypeLabel(m[1])}: la unidad debe ser ${m[2]}.` },
     // Tipo libre sin unidad.
     { pattern: /^unit is required for custom measurement types\.?$/i,
-      translate: () => 'Indicá la unidad: es obligatoria para los tipos que no están en el catálogo.' },
+      translate: () => 'Indica la unidad: es obligatoria para los tipos que no están en el catálogo.' },
     // ClinicalMeasurement.ValidateValue: rango del catálogo (con la unidad), decimales y magnitud.
     { pattern: new RegExp(`^value for type '(\\w+)' must be between ${NUMBER} and ${NUMBER}(?: (.+?))?\\.?$`, 'i'),
       translate: m => `${measurementTypeLabel(m[1])}: el valor debe estar entre `

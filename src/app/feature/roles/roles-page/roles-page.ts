@@ -41,7 +41,7 @@ export class RolesPage {
     const err = this.deleteError();
     if (err) return err;
     const role = this.roleToDelete();
-    return role ? `¿Seguro que querés eliminar el rol "${role.name}"? Esta acción no se puede deshacer.` : '';
+    return role ? `¿Seguro que quieres eliminar el rol "${role.name}"? Esta acción no se puede deshacer.` : '';
   });
 
   constructor() {

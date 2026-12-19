@@ -97,6 +97,16 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Client,
   },
   {
+    // Reorden de ficha: facturas de un paciente — ruta con parámetro, mismo criterio.
+    path: 'patients/:patientId/invoices',
+    renderMode: RenderMode.Client,
+  },
+  {
+    // Reorden de ficha: radiografías de un paciente — ruta con parámetro, mismo criterio.
+    path: 'patients/:patientId/attachments',
+    renderMode: RenderMode.Client,
+  },
+  {
     path: 'services',
     renderMode: RenderMode.Client,
   },

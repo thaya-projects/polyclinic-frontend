@@ -4,8 +4,8 @@ import { specificErrorMessage, validationErrorMessage } from './http-error.util'
 // T7: mensajes específicos para los códigos que puede devolver
 // /tenants/patients. Nada de "Ocurrió un error inesperado" sin explicación.
 function basePatientsMessage(err: HttpErrorResponse): string | null {
-  if (err.status === 401) return 'Tu sesión expiró. Iniciá sesión de nuevo.';
-  if (err.status === 403) return 'No tenés permisos para gestionar pacientes de esta clínica.';
+  if (err.status === 401) return 'Tu sesión expiró. Inicia sesión de nuevo.';
+  if (err.status === 403) return 'No tienes permisos para gestionar pacientes de esta clínica.';
   if (err.status === 404) return 'El paciente ya no existe.';
   if (err.status === 0) return 'No se pudo conectar con el servidor.';
   return null;

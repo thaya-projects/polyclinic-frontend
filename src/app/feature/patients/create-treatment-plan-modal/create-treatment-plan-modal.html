@@ -1,0 +1,11 @@
+<div class="flex justify-end">
+  <button type="button" (click)="openCreate()"
+    class="flex h-9 items-center justify-center gap-2 rounded-xl bg-brand px-4 text-xs font-medium text-white transition-colors hover:bg-brand-dark">
+    <i class="ti ti-plus"></i>
+    Nuevo plan
+  </button>
+</div>
+
+<app-modal [open]="creating()" title="Nuevo plan de tratamiento" size="lg" (closed)="closeCreate()">
+  <app-treatment-plan-form #createPlanForm [saving]="saving()" [saveError]="actionError()" (submitted)="onCreate($event)" (cancelled)="closeCreate()" />
+</app-modal>

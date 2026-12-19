@@ -1,27 +1,27 @@
 <div class="flex flex-col gap-6">
   <div>
-    <a [routerLink]="['/superadmin/tenants']" class="text-xs text-muted hover:text-brand">← Tenants</a>
-    <h2 class="mt-1 text-2xl font-bold text-navy">Módulos del tenant</h2>
+    <a [routerLink]="['/superadmin/tenants']" class="text-xs text-muted hover:text-brand-fg">← Tenants</a>
+    <h2 class="mt-1 text-2xl font-bold text-fg">Módulos del tenant</h2>
     <p class="mt-1 text-sm text-muted">
-      Override manual de los módulos que este tenant tiene activos. Si elegís "Usar plan", la clínica
+      Override manual de los módulos que este tenant tiene activos. Si eliges "Usar plan", la clínica
       hereda lo que dice su plan comercial.
     </p>
   </div>
 
   @if (loadError()) {
-    <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+    <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
       <i class="ti ti-alert-circle"></i>
       {{ loadError() }}
     </div>
   }
   @if (saveError()) {
-    <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+    <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
       <i class="ti ti-alert-circle"></i>
       {{ saveError() }}
     </div>
   }
   @if (saved()) {
-    <div class="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+    <div class="flex items-center gap-2 rounded-xl border border-success-line bg-success-soft px-4 py-3 text-sm text-success">
       <i class="ti ti-check"></i>
       Cambios guardados.
     </div>
@@ -46,7 +46,7 @@
       <tbody>
         @for (key of moduleKeys; track key) {
           <tr class="border-t border-border">
-            <td class="py-2 font-mono text-text">{{ key }}</td>
+            <td class="py-2 font-mono text-fg">{{ key }}</td>
             <td class="py-2">
               <label class="cursor-pointer">
                 <input type="radio" [name]="'mod-' + key" [checked]="stateOf(key) === 'plan'"

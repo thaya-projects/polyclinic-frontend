@@ -5,7 +5,7 @@ import { AuthStore } from '../services/auth-store.service';
 // Rutas de superadmin (ej. /superadmin/tenants): exigen is_superadmin === true.
 // Se asume compuesto después de authGuard, que ya garantiza sesión
 // verificada — igual queda correcto si se usa solo (sin sesión, user() es
-// null y cae al /superadmin/login).
+// null y cae al /login).
 export const superadminGuard: CanActivateFn = () => {
   const store = inject(AuthStore);
   const router = inject(Router);
@@ -13,7 +13,6 @@ export const superadminGuard: CanActivateFn = () => {
   const user = store.user();
   if (user?.is_superadmin) return true;
 
-  // Logueado pero no es superadmin: a su home de clínica, no a un login
-  // (ya tiene sesión). Sin sesión: al login de superadmin.
-  return router.parseUrl(user ? '/appointments' : '/superadmin/login');
+  // Logueado pero no es superadmin: a su home de clínica. Sin sesión: al login.
+  return router.parseUrl(user ? '/appointments' : '/login');
 };

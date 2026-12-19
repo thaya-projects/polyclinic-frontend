@@ -5,7 +5,7 @@ import { specificErrorMessage, validationErrorMessage } from './http-error.util'
 // /tenants/treatment-plans/:id/items(...) y .../items/:itemId/status
 // (401/404/400/422 según el ticket).
 function baseTreatmentPlanItemsMessage(err: HttpErrorResponse): string | null {
-  if (err.status === 401) return 'Tu sesión expiró. Iniciá sesión de nuevo.';
+  if (err.status === 401) return 'Tu sesión expiró. Inicia sesión de nuevo.';
   if (err.status === 404) return 'El plan de tratamiento (o el item) ya no existe.';
   if (err.status === 0) return 'No se pudo conectar con el servidor.';
   return null;

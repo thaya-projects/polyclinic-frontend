@@ -93,7 +93,7 @@ export class TreatmentPlanItemForm {
   errorMessage(control: AbstractControl | null): string {
     const errors = control?.errors;
     if (errors && typeof errors['server'] !== 'string') {
-      if (errors['descriptionOrService']) return 'Ingresá una descripción o elegí un servicio.';
+      if (errors['descriptionOrService']) return 'Ingresa una descripción o elige un servicio.';
       if (errors['toothFdi']) return FDI_ERROR_MESSAGE;
       if (errors['integer']) return 'La cantidad debe ser un número entero.';
       if (errors['min'] && control === this.form.controls.quantity) return 'La cantidad debe ser al menos 1.';

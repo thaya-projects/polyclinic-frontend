@@ -1,6 +1,6 @@
 <div class="flex flex-col gap-6">
   <div>
-    <h2 class="text-2xl font-bold text-navy">
+    <h2 class="text-2xl font-bold text-fg">
       @if (fullName()) {
         Hola, {{ fullName() }}
       } @else {
@@ -13,18 +13,18 @@
   <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
     <a routerLink="/superadmin/tenants"
       class="flex items-center gap-3 rounded-xl border border-border bg-surface p-4 no-underline transition-colors hover:border-brand">
-      <i class="ti ti-building-hospital text-xl text-brand"></i>
-      <span class="text-sm font-medium text-navy">Clínicas</span>
+      <i class="ti ti-building-hospital text-xl text-brand-fg"></i>
+      <span class="text-sm font-medium text-fg">Clínicas</span>
     </a>
     <a routerLink="/superadmin/plans"
       class="flex items-center gap-3 rounded-xl border border-border bg-surface p-4 no-underline transition-colors hover:border-brand">
-      <i class="ti ti-package text-xl text-brand"></i>
-      <span class="text-sm font-medium text-navy">Planes</span>
+      <i class="ti ti-package text-xl text-brand-fg"></i>
+      <span class="text-sm font-medium text-fg">Planes</span>
     </a>
     <a routerLink="/superadmin/reports"
       class="flex items-center gap-3 rounded-xl border border-border bg-surface p-4 no-underline transition-colors hover:border-brand">
-      <i class="ti ti-report-analytics text-xl text-brand"></i>
-      <span class="text-sm font-medium text-navy">Reportes</span>
+      <i class="ti ti-report-analytics text-xl text-brand-fg"></i>
+      <span class="text-sm font-medium text-fg">Reportes</span>
     </a>
   </div>
 

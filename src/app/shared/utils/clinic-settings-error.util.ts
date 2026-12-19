@@ -11,8 +11,8 @@ export function clinicSettingsErrorMessage(err: unknown, fallback: string, notFo
   // El motivo concreto del backend (regla de negocio o campo) antes que el texto por status.
   const specific = specificErrorMessage(err);
   if (specific) return specific;
-  if (err.status === 401) return 'Tu sesión expiró. Iniciá sesión de nuevo.';
-  if (err.status === 403) return 'No tenés permisos para realizar esta acción en esta clínica.';
+  if (err.status === 401) return 'Tu sesión expiró. Inicia sesión de nuevo.';
+  if (err.status === 403) return 'No tienes permisos para realizar esta acción en esta clínica.';
   if (err.status === 404) return notFound;
   if (err.status === 0) return 'No se pudo conectar con el servidor.';
   if (err.status === 400 || err.status === 422) return validationErrorMessage(err) ?? fallback;

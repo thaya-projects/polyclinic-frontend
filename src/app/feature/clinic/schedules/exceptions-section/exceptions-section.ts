@@ -84,7 +84,7 @@ export class ExceptionsSection {
 
   endsAtClass(): string {
     return this.showEndBeforeStart() && !isFieldInvalid(this.form.controls.ends_at)
-      ? `${INPUT_BASE_CLASS} border-red-400 focus:border-red-400 focus:ring-red-400/18`
+      ? `${INPUT_BASE_CLASS} border-danger focus:border-danger focus:ring-danger/18`
       : fieldInputClass(this.form.controls.ends_at);
   }
 

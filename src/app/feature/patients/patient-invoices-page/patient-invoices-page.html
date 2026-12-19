@@ -1,0 +1,7 @@
+<div class="flex flex-col gap-6">
+  <h2 class="text-2xl font-bold text-fg">Facturas</h2>
+
+  <app-patient-ficha-tabs [patientId]="patientId()" activeQuickAction="invoices" (contentTabClick)="goToFicha()" />
+
+  <app-invoices-section [lockedPatientId]="patientId()" />
+</div>

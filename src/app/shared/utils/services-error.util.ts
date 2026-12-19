@@ -12,7 +12,7 @@ function backendText(err: HttpErrorResponse): string | null {
 // /tenants/service-categories y /tenants/services (401/404 según el
 // ticket, más 422 para los errores de validación del criterio de aceptación).
 function baseServicesMessage(err: HttpErrorResponse): string | null {
-  if (err.status === 401) return 'Tu sesión expiró. Iniciá sesión de nuevo.';
+  if (err.status === 401) return 'Tu sesión expiró. Inicia sesión de nuevo.';
   if (err.status === 404) return 'El servicio ya no existe.';
   if (err.status === 0) return 'No se pudo conectar con el servidor.';
   return null;

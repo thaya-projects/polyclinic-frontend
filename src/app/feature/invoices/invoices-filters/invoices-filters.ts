@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, model } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, model } from '@angular/core';
 import { ListFilters } from '../../../shared/components/list-filters/list-filters';
 import { ListFilterConfig } from '../../../shared/components/list-filters/list-filter.model';
 import { INVOICE_STATUSES, INVOICE_STATUS_LABELS, INVOICE_STATUS_TONES } from '../../../core/constants/invoice-status.const';
@@ -20,6 +20,11 @@ export class InvoicesFilters {
   private patientsSvc = inject(PatientsService);
   private patients = this.patientsSvc.getAll();
 
+  // Se oculta desde la ficha del paciente (Facturas ya viene con el
+  // paciente fijo — mismo criterio que hideProfessionalFilter en
+  // calendar-toolbar para la Agenda del profesional).
+  hidePatientFilter = input(false);
+
   search = model('');
   values = model<Record<string, string>>({});
   dateFrom = model('');
@@ -33,7 +38,7 @@ export class InvoicesFilters {
   );
 
   readonly filterConfigs = computed<ListFilterConfig[]>(() => [
-    { key: 'patient_id', label: 'Paciente', options: this.patientOptions() },
+    ...(this.hidePatientFilter() ? [] : [{ key: 'patient_id', label: 'Paciente', options: this.patientOptions() }]),
     { key: 'status', label: 'Estado', options: STATUS_OPTIONS },
   ]);
 

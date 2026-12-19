@@ -1,13 +1,15 @@
 import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { Observable, switchMap, tap } from 'rxjs';
+import { Observable, forkJoin, map, of, switchMap, tap } from 'rxjs';
 import { InvoicesApi } from './invoices-api';
+import { InvoiceItemsApi } from './invoice-items-api';
 import { Invoice, InvoiceDto, InvoicesQuery } from '../models/invoice.model';
 import { invoicesListErrorMessage } from '../../shared/utils/invoices-error.util';
 
 @Injectable({ providedIn: 'root' })
 export class InvoicesService {
   private api = inject(InvoicesApi);
+  private itemsApi = inject(InvoiceItemsApi);
   private platformId = inject(PLATFORM_ID);
 
   private readonly records = signal<Invoice[]>([]);
@@ -75,6 +77,31 @@ export class InvoicesService {
     return this.api.void(id).pipe(
       switchMap(() => this.api.getById(id)),
       tap(invoice => this.upsertLocal(invoice)),
+    );
+  }
+
+  // No hay ningún campo server-side que marque un treatment_plan_item como
+  // ya facturado — se arma acá, cruzando los items de todas las facturas no
+  // anuladas del paciente. Aparte del cache de getAll()/records (que guarda
+  // la última query de la pantalla de Facturas): un fetch propio, sin tocar
+  // ese estado.
+  getBilledTreatmentPlanItemIds(patientId: string): Observable<Set<string>> {
+    return this.api.getAll({ patient_id: patientId }).pipe(
+      switchMap(invoices => {
+        const relevant = invoices.filter(i => i.status !== 'voided');
+        if (relevant.length === 0) return of(new Set<string>());
+        return forkJoin(relevant.map(i => this.itemsApi.getForInvoice(i.id))).pipe(
+          map(itemLists => {
+            const ids = new Set<string>();
+            for (const items of itemLists) {
+              for (const item of items) {
+                if (item.treatment_plan_item_id) ids.add(item.treatment_plan_item_id);
+              }
+            }
+            return ids;
+          }),
+        );
+      }),
     );
   }
 

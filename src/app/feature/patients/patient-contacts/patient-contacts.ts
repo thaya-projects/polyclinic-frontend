@@ -37,7 +37,7 @@ export class PatientContacts {
     const err = this.removeError();
     if (err) return err;
     const contact = this.contactToRemove();
-    return contact ? `¿Seguro que querés eliminar a "${contact.full_name}" de los contactos?` : '';
+    return contact ? `¿Seguro que quieres eliminar a "${contact.full_name}" de los contactos?` : '';
   });
 
   constructor() {

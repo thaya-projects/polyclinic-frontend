@@ -1,11 +1,17 @@
-<div class="flex h-screen overflow-hidden">
-  <app-sidebar />
+<div class="flex h-dvh overflow-hidden">
+  <div appNavDrawerScroller
+    class="nav-drawer-scroller lg:contents max-lg:fixed max-lg:inset-0 max-lg:z-50 max-lg:grid max-lg:grid-cols-[min(18rem,85dvw)_100%] max-lg:snap-x max-lg:snap-mandatory max-lg:overflow-x-scroll max-lg:overscroll-none max-lg:[scrollbar-width:none] max-lg:data-[state=closed]:pointer-events-none max-lg:not-data-ready:invisible motion-safe:scroll-smooth">
+    <app-sidebar class="max-lg:snap-start" />
+    <div data-drawer-spacer aria-hidden="true" class="relative snap-end lg:hidden">
+      <div class="pointer-events-auto absolute top-14 bottom-0 left-0 w-4 touch-pan-x"></div>
+    </div>
+  </div>
 
-  <div class="flex flex-1 flex-col min-w-0">
+  <div class="flex min-w-0 flex-1 flex-col" [attr.inert]="drawer.open() && !drawer.isDesktop() ? '' : null">
     <app-impersonation-banner />
     <app-header />
-    <main class="flex-1 overflow-y-auto bg-bg">
-      <div class="px-14 py-10">
+    <main #main tabindex="-1" class="flex-1 overflow-y-auto bg-bg focus:outline-none">
+      <div class="px-4 py-6 [view-transition-name:page] sm:px-8 sm:py-8 lg:px-14 lg:py-10">
         <router-outlet />
       </div>
     </main>

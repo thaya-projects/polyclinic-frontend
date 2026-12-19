@@ -5,7 +5,7 @@ import { specificErrorMessage, validationErrorMessage } from './http-error.util'
 // /tenants/invoices(...) — 401/403 (feature invoicing apagado)/404/422
 // según el ticket.
 function baseInvoicesMessage(err: HttpErrorResponse): string | null {
-  if (err.status === 401) return 'Tu sesión expiró. Iniciá sesión de nuevo.';
+  if (err.status === 401) return 'Tu sesión expiró. Inicia sesión de nuevo.';
   if (err.status === 403) return 'La facturación no está habilitada para esta clínica.';
   if (err.status === 404) return 'La factura ya no existe.';
   if (err.status === 0) return 'No se pudo conectar con el servidor.';

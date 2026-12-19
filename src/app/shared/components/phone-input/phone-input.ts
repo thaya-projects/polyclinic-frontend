@@ -76,7 +76,7 @@ export class PhoneInput implements ControlValueAccessor {
 
   private borderClass(): string {
     return this.invalid()
-      ? `${INPUT_BASE_CLASS} border-red-400 focus:border-red-400 focus:ring-red-400/18`
+      ? `${INPUT_BASE_CLASS} border-danger focus:border-danger focus:ring-danger/18`
       : `${INPUT_BASE_CLASS} border-border focus:border-brand focus:ring-brand/18`;
   }
 

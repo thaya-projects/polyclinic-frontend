@@ -224,8 +224,8 @@ describe('EncounterDiagnoses', () => {
   });
 
   it('error al listar: Reintentar solo si es reintentable', async () => {
-    await render({ loadError: 'No tenés acceso', loadRetryable: false });
-    expect(q('diagnoses-load-error')?.textContent).toContain('No tenés acceso');
+    await render({ loadError: 'No tienes acceso', loadRetryable: false });
+    expect(q('diagnoses-load-error')?.textContent).toContain('No tienes acceso');
     expect(q('diagnoses-retry')).toBeNull();
 
     fixture.componentRef.setInput('loadRetryable', true);

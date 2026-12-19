@@ -41,3 +41,10 @@ export interface TreatmentPlanItemStatusChangeDto {
   status: TreatmentPlanItemStatus;
   appointment_id: string | null;
 }
+
+// Body de POST .../items/:itemId/complete — acción dedicada para marcar un
+// item como realizado (done_by más estricto que el /status genérico).
+export interface CompleteTreatmentPlanItemDto {
+  appointment_id?: string | null;
+  professional_id?: string | null;
+}
