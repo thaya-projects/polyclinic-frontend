@@ -1,7 +1,7 @@
 <div class="flex flex-col gap-6">
   <div class="flex items-center justify-between gap-4">
     <div>
-      <h2 class="text-2xl font-bold text-navy">Catálogo odontológico</h2>
+      <h2 class="text-2xl font-bold text-fg">Catálogo odontológico</h2>
       <p class="mt-1 text-sm text-muted">Condiciones dentales para el odontograma. Las globales de la plataforma son solo lectura.</p>
     </div>
     @if (!listError()) {
@@ -14,7 +14,7 @@
   </div>
 
   @if (moduleDisabled()) {
-    <div class="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-4 text-sm text-amber-800"
+    <div class="flex items-start gap-3 rounded-xl border border-warning-line bg-warning-soft px-4 py-4 text-sm text-warning"
       role="alert" data-testid="module-disabled">
       <i class="ti ti-lock mt-0.5"></i>
       <div>
@@ -23,16 +23,16 @@
       </div>
     </div>
   } @else if (listError()) {
-    <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600" role="alert">
+    <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger" role="alert">
       <i class="ti ti-alert-circle"></i>
       {{ listError() }}
     </div>
   }
   @if (notice()) {
-    <div class="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-700" role="status">
+    <div class="flex items-center gap-2 rounded-xl border border-warning-line bg-warning-soft px-4 py-3 text-sm text-warning" role="status">
       <i class="ti ti-info-circle"></i>
       <span class="flex-1">{{ notice() }}</span>
-      <button type="button" (click)="dismissNotice()" aria-label="Cerrar aviso" class="text-amber-700 hover:text-amber-900">
+      <button type="button" (click)="dismissNotice()" aria-label="Cerrar aviso" class="text-warning hover:text-warning-strong">
         <i class="ti ti-x"></i>
       </button>
     </div>
@@ -51,7 +51,7 @@
 <!-- Nueva condición -->
 <app-modal [open]="modalMode() === 'create'" title="Nueva condición dental" size="lg" (closed)="closeModal()">
   @if (actionError()) {
-    <div class="mb-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600" role="alert">
+    <div class="mb-4 flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger" role="alert">
       <i class="ti ti-alert-circle"></i>
       {{ actionError() }}
     </div>
@@ -60,7 +60,7 @@
 
   <div modalFooter class="flex items-center justify-end gap-3 border-t border-border px-6 py-4">
     <button type="button" (click)="closeModal()" [disabled]="saving()"
-      class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-navy transition-colors hover:border-brand hover:text-brand disabled:opacity-50">
+      class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg disabled:opacity-50">
       Cancelar
     </button>
     <button type="button" (click)="createForm.submit()" [disabled]="saving()" data-testid="create-submit"
@@ -74,7 +74,7 @@
 @if (selectedCondition(); as condition) {
   <app-modal [open]="modalMode() === 'edit'" title="Editar condición dental" size="lg" (closed)="closeModal()">
     @if (actionError()) {
-      <div class="mb-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600" role="alert">
+      <div class="mb-4 flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger" role="alert">
         <i class="ti ti-alert-circle"></i>
         {{ actionError() }}
       </div>
@@ -83,7 +83,7 @@
 
     <div modalFooter class="flex items-center justify-end gap-3 border-t border-border px-6 py-4">
       <button type="button" (click)="closeModal()" [disabled]="saving()"
-        class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-navy transition-colors hover:border-brand hover:text-brand disabled:opacity-50">
+        class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg disabled:opacity-50">
         Cancelar
       </button>
       <button type="button" (click)="editForm.submit()" [disabled]="saving()" data-testid="edit-submit"

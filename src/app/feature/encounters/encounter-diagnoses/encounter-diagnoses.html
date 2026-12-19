@@ -1,8 +1,8 @@
 <section class="flex flex-col gap-4 rounded-xl border border-border bg-surface p-4" data-testid="diagnoses-section">
-  <h3 class="text-lg font-semibold text-navy">Diagnósticos</h3>
+  <h3 class="text-lg font-semibold text-fg">Diagnósticos</h3>
 
   @if (error()) {
-    <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600" data-testid="diagnoses-error">
+    <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger" data-testid="diagnoses-error">
       <i class="ti ti-alert-circle"></i>
       {{ error() }}
     </div>
@@ -10,11 +10,11 @@
 
   <!-- Listado -->
   @if (loadError()) {
-    <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600" data-testid="diagnoses-load-error">
+    <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger" data-testid="diagnoses-load-error">
       <span class="flex items-center gap-2"><i class="ti ti-alert-circle"></i>{{ loadError() }}</span>
       @if (loadRetryable()) {
         <button type="button" (click)="retry.emit()" data-testid="diagnoses-retry"
-          class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 transition-colors hover:border-red-400">
+          class="rounded-lg border border-danger-line px-3 py-1.5 text-xs font-medium text-danger transition-colors hover:border-danger">
           Reintentar
         </button>
       }
@@ -28,7 +28,7 @@
       @for (d of diagnoses(); track d.id) {
         <li class="flex items-start justify-between gap-3 py-2.5" data-testid="diagnosis-item">
           <div class="flex min-w-0 flex-col gap-0.5">
-            <p class="text-sm text-text">
+            <p class="text-sm text-fg">
               @if (d.cie10_code) {
                 <span class="mr-1 font-semibold" data-testid="diagnosis-code">{{ d.cie10_code }}</span>
               }
@@ -41,7 +41,7 @@
             @if (editable()) {
               <button type="button" data-testid="btn-delete-diagnosis" (click)="askRemove(d)"
                 [disabled]="busy()" [attr.aria-label]="'Eliminar diagnóstico ' + d.description"
-                class="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted transition-colors hover:border-red-400 hover:text-red-500 disabled:opacity-50">
+                class="flex h-8 w-8 items-center justify-center rounded-lg border border-border text-muted transition-colors hover:border-danger hover:text-danger disabled:opacity-50">
                 <i class="ti" [class.ti-trash]="deletingId() !== d.id" [class.ti-loader-2]="deletingId() === d.id"
                   [class.animate-spin]="deletingId() === d.id"></i>
               </button>
@@ -58,11 +58,11 @@
       <div class="flex flex-col gap-1.5">
         <span class="text-xs font-medium tracking-wide text-muted uppercase">Código CIE-10 (opcional)</span>
         @if (selected(); as entry) {
-          <div class="flex items-center justify-between gap-2 rounded-xl border border-border bg-surface-alt/40 px-3.5 py-2.5 text-sm text-text" data-testid="cie10-selected">
+          <div class="flex items-center justify-between gap-2 rounded-xl border border-border bg-surface-alt/40 px-3.5 py-2.5 text-sm text-fg" data-testid="cie10-selected">
             <span><span class="font-semibold">{{ entry.code }}</span> — {{ entry.description }}</span>
             <button type="button" data-testid="btn-clear-cie10" (click)="clearCode()" [disabled]="busy()"
               aria-label="Quitar código CIE-10"
-              class="flex h-7 w-7 items-center justify-center rounded-lg text-muted transition-colors hover:text-red-500 disabled:opacity-50">
+              class="flex h-7 w-7 items-center justify-center rounded-lg text-muted transition-colors hover:text-danger disabled:opacity-50">
               <i class="ti ti-x"></i>
             </button>
           </div>
@@ -76,24 +76,24 @@
           <label class="text-xs font-medium tracking-wide text-muted uppercase" for="diagnosis-description">
             Descripción{{ selected() ? ' (opcional)' : '' }}
           </label>
-          <span class="text-xs" [class]="descriptionLength() > limit ? 'text-red-500' : 'text-muted'" data-testid="diagnosis-counter">
+          <span class="text-xs" [class]="descriptionLength() > limit ? 'text-danger' : 'text-muted'" data-testid="diagnosis-counter">
             {{ descriptionLength() }}/{{ limit }}
           </span>
         </div>
         <textarea id="diagnosis-description" rows="2" formControlName="description" data-testid="diagnosis-description-input"
           [readOnly]="busy()" [attr.maxlength]="limit"
-          [placeholder]="selected() ? 'Si la dejás vacía se usa la del CIE-10' : 'Descripción del diagnóstico'"
-          class="w-full rounded-xl border bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-muted focus:ring-3 focus:outline-none"
-          [class]="isInvalid(form.controls.description) || showRequiredError() ? 'border-red-400 focus:border-red-400 focus:ring-red-400/18' : 'border-border focus:border-brand focus:ring-brand/18'"></textarea>
+          [placeholder]="selected() ? 'Si la dejas vacía se usa la del CIE-10' : 'Descripción del diagnóstico'"
+          class="w-full rounded-xl border bg-surface px-3.5 py-2.5 text-sm text-fg placeholder:text-muted focus:ring-3 focus:outline-none"
+          [class]="isInvalid(form.controls.description) || showRequiredError() ? 'border-danger focus:border-danger focus:ring-danger/18' : 'border-border focus:border-brand focus:ring-brand/18'"></textarea>
         @if (isInvalid(form.controls.description)) {
-          <span class="text-xs text-red-500">{{ errorMessage(form.controls.description) }}</span>
+          <span class="text-xs text-danger">{{ errorMessage(form.controls.description) }}</span>
         } @else if (showRequiredError()) {
-          <span class="text-xs text-red-500" data-testid="diagnosis-required-error">{{ requiredMessage }}</span>
+          <span class="text-xs text-danger" data-testid="diagnosis-required-error">{{ requiredMessage }}</span>
         }
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <label class="flex items-center gap-2 text-sm text-text">
+        <label class="flex items-center gap-2 text-sm text-fg">
           <input type="checkbox" formControlName="is_definitive" data-testid="diagnosis-definitive"
             class="h-4 w-4 rounded border-border accent-brand" />
           Diagnóstico definitivo

@@ -14,13 +14,13 @@ export interface ModuleDisabledRouteData {
   imports: [RouterLink],
   template: `
     <div class="flex flex-col gap-6">
-      <h2 class="text-2xl font-bold text-navy">{{ data.moduleTitle }}</h2>
-      <div class="flex flex-col items-center gap-3 rounded-xl border border-amber-200 bg-amber-50 px-6 py-14 text-center text-amber-800"
+      <h2 class="text-2xl font-bold text-fg">{{ data.moduleTitle }}</h2>
+      <div class="flex flex-col items-center gap-3 rounded-xl border border-warning-line bg-warning-soft px-6 py-14 text-center text-warning"
         role="alert" data-testid="module-disabled">
         <i class="ti ti-lock text-3xl"></i>
         <p class="text-base font-semibold">Módulo no habilitado</p>
         <p class="max-w-md text-sm">{{ data.message }}</p>
-        <a routerLink="/" class="mt-2 text-sm font-medium text-brand hover:text-brand-dark">Volver al inicio</a>
+        <a routerLink="/" class="mt-2 text-sm font-medium text-brand-fg hover:text-brand-dark">Volver al inicio</a>
       </div>
     </div>
   `,

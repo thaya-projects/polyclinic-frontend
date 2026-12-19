@@ -1,0 +1,43 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4">
+  <label class="flex flex-col gap-1.5">
+    <span class="text-xs font-medium text-muted">Archivo</span>
+    <input #fileInput type="file" accept="image/*,application/pdf" (change)="onFileSelected(fileInput)"
+      class="text-sm text-fg file:mr-3 file:rounded-lg file:border-0 file:bg-brand file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-white" />
+    @if (fileError()) {
+      <span class="text-xs text-danger">{{ fileError() }}</span>
+    } @else if (file()) {
+      <span class="text-xs text-muted">{{ file()?.name }}</span>
+    }
+  </label>
+
+  <label class="flex flex-col gap-1.5">
+    <span class="text-xs font-medium text-muted">Tipo de estudio</span>
+    <select formControlName="study_type" [class]="inputClass(form.controls.study_type)">
+      <option value="">Sin especificar</option>
+      @for (t of studyTypes; track t.value) {
+        <option [value]="t.value">{{ t.label }}</option>
+      }
+    </select>
+    @if (isInvalid(form.controls.study_type)) {
+      <span class="text-xs text-danger">{{ errorMessage(form.controls.study_type) }}</span>
+    }
+  </label>
+
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <label class="flex flex-col gap-1.5">
+      <span class="text-xs font-medium text-muted">Pieza (FDI, opcional)</span>
+      <input type="number" formControlName="tooth_fdi" placeholder="ej: 11" [class]="inputClass(form.controls.tooth_fdi)" />
+      @if (isInvalid(form.controls.tooth_fdi)) {
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.tooth_fdi) }}</span>
+      }
+    </label>
+
+    <label class="flex flex-col gap-1.5">
+      <span class="text-xs font-medium text-muted">Fecha del estudio (opcional)</span>
+      <input type="date" formControlName="taken_at" [class]="inputClass(form.controls.taken_at)" />
+      @if (isInvalid(form.controls.taken_at)) {
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.taken_at) }}</span>
+      }
+    </label>
+  </div>
+</form>

@@ -14,7 +14,7 @@ export const INVOICE_STATUS_LABELS: Record<InvoiceStatus, string> = {
 
 export const INVOICE_STATUS_TONES: Record<InvoiceStatus, StatusChipTone> = {
   draft: 'neutral',
-  issued: 'wait',
+  issued: 'info',
   paid: 'ok',
   partial: 'wait',
   voided: 'danger',

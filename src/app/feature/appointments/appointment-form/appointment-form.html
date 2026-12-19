@@ -3,13 +3,13 @@
     <label class="flex flex-col gap-1.5">
       <span class="text-xs font-medium text-muted">Sucursal</span>
       <select formControlName="branch_id" [class]="inputClass(form.controls.branch_id)">
-        <option value="">Seleccioná una sucursal</option>
+        <option value="">Selecciona una sucursal</option>
         @for (b of branches(); track b.id) {
           <option [value]="b.id">{{ b.name }}</option>
         }
       </select>
       @if (isInvalid(form.controls.branch_id)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.branch_id) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.branch_id) }}</span>
       }
     </label>
 
@@ -22,33 +22,33 @@
         }
       </select>
       @if (isInvalid(form.controls.room_id)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.room_id) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.room_id) }}</span>
       }
     </label>
 
     <label class="flex flex-col gap-1.5">
       <span class="text-xs font-medium text-muted">Paciente</span>
       <select formControlName="patient_id" [class]="inputClass(form.controls.patient_id)">
-        <option value="">Seleccioná un paciente</option>
+        <option value="">Selecciona un paciente</option>
         @for (p of patients(); track p.id) {
           <option [value]="p.id">{{ patientLabel(p) }}</option>
         }
       </select>
       @if (isInvalid(form.controls.patient_id)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.patient_id) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.patient_id) }}</span>
       }
     </label>
 
     <label class="flex flex-col gap-1.5">
       <span class="text-xs font-medium text-muted">Profesional</span>
       <select formControlName="professional_id" [class]="inputClass(form.controls.professional_id)">
-        <option value="">Seleccioná un profesional</option>
+        <option value="">Selecciona un profesional</option>
         @for (p of professionals(); track p.id) {
           <option [value]="p.id">{{ p.full_name }}</option>
         }
       </select>
       @if (isInvalid(form.controls.professional_id)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.professional_id) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.professional_id) }}</span>
       }
     </label>
 
@@ -61,7 +61,7 @@
         }
       </select>
       @if (isInvalid(form.controls.service_id)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.service_id) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.service_id) }}</span>
       }
     </label>
 
@@ -69,7 +69,7 @@
       <span class="text-xs font-medium text-muted">Fecha</span>
       <input type="date" formControlName="date" [class]="inputClass(form.controls.date)" />
       @if (isInvalid(form.controls.date)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.date) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.date) }}</span>
       }
     </label>
 
@@ -86,7 +86,7 @@
           class="mt-1.5" [class]="inputClass(form.controls.durationCustomMinutes)" />
       }
       @if (isInvalid(form.controls.durationCustomMinutes)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.durationCustomMinutes) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.durationCustomMinutes) }}</span>
       }
     </label>
   </div>
@@ -103,7 +103,7 @@
       (selected)="onSlotSelected($event)"
       (slotsReady)="onSlotsReady($event)" />
     @if (isInvalid(form.controls.starts_at)) {
-      <span class="text-xs text-red-500">Elegí un horario de la lista.</span>
+      <span class="text-xs text-danger">Elige un horario de la lista.</span>
     } @else if (endsAtPreview()) {
       <span class="text-xs text-muted">Termina a las {{ endsAtPreview() | date: 'HH:mm' }}.</span>
     }
@@ -118,18 +118,18 @@
     <span class="text-xs font-medium text-muted">Motivo</span>
     <input type="text" formControlName="reason" [class]="inputClass(form.controls.reason)" />
     @if (isInvalid(form.controls.reason)) {
-      <span class="text-xs text-red-500">{{ errorMessage(form.controls.reason) }}</span>
+      <span class="text-xs text-danger">{{ errorMessage(form.controls.reason) }}</span>
     }
   </label>
 
   <label class="flex flex-col gap-1.5">
     <span class="text-xs font-medium text-muted">Notas</span>
     <textarea formControlName="notes" rows="2"
-      class="rounded-xl border bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-muted focus:ring-3 focus:outline-none"
+      class="rounded-xl border bg-surface px-3.5 py-2.5 text-sm text-fg placeholder:text-muted focus:ring-3 focus:outline-none"
       [class.border-border]="!isInvalid(form.controls.notes)"
-      [class.border-red-400]="isInvalid(form.controls.notes)"></textarea>
+      [class.border-danger]="isInvalid(form.controls.notes)"></textarea>
     @if (isInvalid(form.controls.notes)) {
-      <span class="text-xs text-red-500">{{ errorMessage(form.controls.notes) }}</span>
+      <span class="text-xs text-danger">{{ errorMessage(form.controls.notes) }}</span>
     }
   </label>
 </form>

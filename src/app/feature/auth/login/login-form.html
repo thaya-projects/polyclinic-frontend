@@ -1,10 +1,10 @@
 <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4">
   <label class="flex flex-col gap-1.5">
     <span class="text-xs font-medium text-muted">Correo</span>
-    <input type="email" formControlName="email" placeholder="tu@clinica.com" autocomplete="email"
+    <input type="email" formControlName="email" placeholder="nombre@correo.com" autocomplete="username" inputmode="email" spellcheck="false"
       [class]="inputClass(form.controls.email)" />
     @if (isInvalid(form.controls.email)) {
-      <span class="text-xs text-red-500">{{ errorMessage(form.controls.email) }}</span>
+      <span class="text-xs text-danger">{{ errorMessage(form.controls.email) }}</span>
     }
   </label>
 
@@ -15,19 +15,19 @@
         autocomplete="current-password" class="w-full pr-11!" [class]="inputClass(form.controls.password)" />
       <button type="button" (click)="showPassword.set(!showPassword())"
         [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
-        class="absolute top-1/2 right-3.5 -translate-y-1/2 text-muted transition-colors hover:text-brand">
-        <i class="ti" [class.ti-eye]="!showPassword()" [class.ti-eye-off]="showPassword()"></i>
+        class="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted transition-colors hover:text-brand-fg focus-visible:ring-3 focus-visible:ring-brand/30 focus-visible:outline-none">
+        <i class="ti" [class.ti-eye]="!showPassword()" [class.ti-eye-off]="showPassword()" aria-hidden="true"></i>
       </button>
     </div>
     @if (isInvalid(form.controls.password)) {
-      <span class="text-xs text-red-500">{{ errorMessage(form.controls.password) }}</span>
+      <span class="text-xs text-danger">{{ errorMessage(form.controls.password) }}</span>
     }
   </label>
 
   <button type="submit" [disabled]="loading()"
-    class="mt-2 flex h-12 items-center justify-center gap-2 rounded-xl bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-70">
+    class="mt-2 flex h-12 items-center justify-center gap-2 rounded-xl bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-dark focus-visible:ring-3 focus-visible:ring-brand/30 focus-visible:ring-offset-2 focus-visible:ring-offset-bg focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-70">
     @if (loading()) {
-      <i class="ti ti-loader-2 animate-spin"></i>
+      <i class="ti ti-loader-2 animate-spin" aria-hidden="true"></i>
       Ingresando...
     } @else {
       Ingresar

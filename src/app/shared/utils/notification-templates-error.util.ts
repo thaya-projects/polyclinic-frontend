@@ -5,7 +5,7 @@ import { specificErrorMessage, validationErrorMessage } from './http-error.util'
 // /tenants/notification-templates — 401/404/409 (unique tenant_id+
 // channel+code)/422.
 function baseTemplatesMessage(err: HttpErrorResponse): string | null {
-  if (err.status === 401) return 'Tu sesión expiró. Iniciá sesión de nuevo.';
+  if (err.status === 401) return 'Tu sesión expiró. Inicia sesión de nuevo.';
   if (err.status === 404) return 'La plantilla ya no existe.';
   if (err.status === 0) return 'No se pudo conectar con el servidor.';
   return null;

@@ -5,15 +5,15 @@
 
   <ng-template appDataTableCell="name" let-row>
     <div class="flex items-center gap-3">
-      <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-icon-soft text-brand">
+      <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand-fg">
         <i class="ti ti-package"></i>
       </div>
-      <span class="font-semibold text-text">{{ row.name }}</span>
+      <span class="font-semibold text-fg">{{ row.name }}</span>
     </div>
   </ng-template>
 
   <ng-template appDataTableCell="price" let-row>
-    <span class="font-mono text-sm text-text">{{ formatPrice(row.price_month, row.currency) }}</span>
+    <span class="font-mono text-sm text-fg">{{ formatPrice(row.price_month, row.currency) }}</span>
   </ng-template>
 
   <ng-template appDataTableCell="limits" let-row>
@@ -38,7 +38,7 @@
 
   <ng-template appDataTableCell="actions" let-row>
     <button type="button" (click)="edit.emit(row)"
-      class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-navy transition-colors hover:border-brand hover:text-brand">
+      class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg">
       Editar
     </button>
   </ng-template>

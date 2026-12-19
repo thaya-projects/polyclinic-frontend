@@ -10,7 +10,7 @@
       (input)="onInput($any($event.target).value)" (keydown)="onKeydown($event)"
       (focus)="onFocus()" (blur)="close()"
       placeholder="Buscar CIE-10 por código o descripción (ej: J06, migraña)"
-      class="h-11 w-full rounded-xl border border-border bg-surface pr-3.5 pl-10 text-sm text-text placeholder:text-muted focus:border-brand focus:ring-3 focus:ring-brand/18 focus:outline-none disabled:opacity-60" />
+      class="h-11 w-full rounded-xl border border-border bg-surface pr-3.5 pl-10 text-sm text-fg placeholder:text-muted focus:border-brand focus:ring-3 focus:ring-brand/18 focus:outline-none disabled:opacity-60" />
   </div>
 
   <span class="sr-only" aria-live="polite" role="status" data-testid="cie10-status">{{ statusText() }}</span>
@@ -21,10 +21,10 @@
       data-testid="cie10-popup" (mousedown)="$event.preventDefault()">
       @switch (state()) {
         @case ('short') {
-          <p class="px-3.5 py-2.5 text-xs text-muted" data-testid="cie10-hint">Escribí al menos {{ minChars }} caracteres.</p>
+          <p class="px-3.5 py-2.5 text-xs text-muted" data-testid="cie10-hint">Escribe al menos {{ minChars }} caracteres.</p>
         }
         @case ('error') {
-          <p class="px-3.5 py-2.5 text-xs text-red-500" data-testid="cie10-error">{{ error() }}</p>
+          <p class="px-3.5 py-2.5 text-xs text-danger" data-testid="cie10-error">{{ error() }}</p>
         }
         @default {
           @if (state() === 'loading' && results().length === 0) {
@@ -41,7 +41,7 @@
             <li role="option" [id]="optionId(i)" [attr.aria-selected]="i === activeIndex()"
               data-testid="cie10-option"
               (mousedown)="pick(entry)" (mouseenter)="state() === 'ready' && activeIndex.set(i)"
-              class="cursor-pointer px-3.5 py-2 text-sm text-text"
+              class="cursor-pointer px-3.5 py-2 text-sm text-fg"
               [class.bg-surface-alt]="i === activeIndex()">
               <span class="font-semibold">{{ entry.code }}</span> — {{ entry.description }}
             </li>

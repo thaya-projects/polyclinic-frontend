@@ -297,7 +297,7 @@ function createErrorMessage(err: unknown): string {
     case 'conflict': {
       const detail = (err as { error?: { detail?: unknown } }).error?.detail;
       return (typeof detail === 'string' && translateEncounterBackendMessage(detail))
-        || 'No se pudo crear el encuentro por un conflicto con otro registro. Intentá de nuevo.';
+        || 'No se pudo crear el encuentro por un conflicto con otro registro. Inténtalo de nuevo.';
     }
     default: return message;
   }

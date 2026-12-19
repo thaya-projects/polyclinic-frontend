@@ -1,6 +1,6 @@
 <app-data-table [columns]="columns" [rows]="rows()" emptyMessage="Todavía no hay reglas de recordatorio.">
   <ng-template appDataTableCell="event_type" let-row>
-    <span class="font-semibold text-text">{{ eventTypeLabel(row.event_type) }}</span>
+    <span class="font-semibold text-fg">{{ eventTypeLabel(row.event_type) }}</span>
   </ng-template>
 
   <ng-template appDataTableCell="offset_minutes" let-row>
@@ -22,7 +22,7 @@
   <ng-template appDataTableCell="actions" let-row>
     <div class="flex justify-end">
       <button type="button" (click)="view.emit(row)"
-        class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-navy transition-colors hover:border-brand hover:text-brand">
+        class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg">
         Editar
       </button>
     </div>

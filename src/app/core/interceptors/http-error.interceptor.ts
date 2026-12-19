@@ -25,7 +25,7 @@ export const httpErrorInterceptor: HttpInterceptorFn = (req, next) => {
     catchError((err: unknown) => {
       if (err instanceof HttpErrorResponse && !req.context.get(SKIP_ERROR_TOAST_STATUSES).includes(err.status)) {
         if (err.status === 403) {
-          toast.error('No tenés permisos para realizar esta acción.');
+          toast.error('No tienes permisos para realizar esta acción.');
         } else if (err.status === 404) {
           toast.error(specificErrorMessage(err) ?? 'Recurso no encontrado.');
         } else if (err.status === 422) {

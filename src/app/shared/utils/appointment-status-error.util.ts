@@ -7,7 +7,7 @@ import { specificErrorMessage, validationErrorMessage } from './http-error.util'
 // horario que usa appointmentSaveErrorMessage (alta/edición) — por eso es
 // un util separado, no se reutiliza ese mensaje.
 function baseAppointmentStatusMessage(err: HttpErrorResponse): string | null {
-  if (err.status === 401) return 'Tu sesión expiró. Iniciá sesión de nuevo.';
+  if (err.status === 401) return 'Tu sesión expiró. Inicia sesión de nuevo.';
   if (err.status === 404) return 'La cita ya no existe.';
   if (err.status === 0) return 'No se pudo conectar con el servidor.';
   return null;
@@ -33,7 +33,7 @@ export function appointmentStatusChangeErrorMessage(err: unknown): string {
     const specific = specificErrorMessage(err);
     if (specific) return specific;
     if (err.status === 409) {
-      return 'No se puede reabrir una cita completada o cancelada. Elegí otro estado.';
+      return 'No se puede reabrir una cita completada o cancelada. Elige otro estado.';
     }
     if (err.status === 400 || err.status === 422) {
       return validationErrorMessage(err) ?? 'El motivo de cancelación es obligatorio para cancelar la cita.';

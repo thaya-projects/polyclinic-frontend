@@ -39,11 +39,11 @@ export interface DentalConditionError {
 
 export const DENTAL_CONDITION_DUPLICATE_CODE_MESSAGE = 'El código ya existe en el catálogo de tu clínica.';
 export const DENTAL_CONDITION_GLOBAL_MESSAGE =
-  'Las condiciones globales de la plataforma no se pueden editar. Creá una propia con otro nombre o color.';
+  'Las condiciones globales de la plataforma no se pueden editar. Crea una propia con otro nombre o color.';
 export const DENTAL_CONDITION_FORBIDDEN_MESSAGE =
-  'No tenés permiso para gestionar el catálogo dental (requiere el permiso de administración de la clínica).';
-export const DENTAL_CONDITIONS_LIST_FORBIDDEN_MESSAGE = 'No tenés acceso al catálogo dental de esta clínica.';
-export const SESSION_EXPIRED_MESSAGE = 'Tu sesión expiró. Iniciá sesión de nuevo.';
+  'No tienes permiso para gestionar el catálogo dental (requiere el permiso de administración de la clínica).';
+export const DENTAL_CONDITIONS_LIST_FORBIDDEN_MESSAGE = 'No tienes acceso al catálogo dental de esta clínica.';
+export const SESSION_EXPIRED_MESSAGE = 'Tu sesión expiró. Inicia sesión de nuevo.';
 export const DENTAL_CONDITION_NOT_FOUND_MESSAGE = 'La condición ya no existe. Se actualizó el listado.';
 export const DENTAL_CONDITION_VALIDATION_MESSAGE =
   'No se pudo guardar la condición: el código, el nombre, la categoría o el color no son válidos.';

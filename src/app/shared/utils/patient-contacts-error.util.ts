@@ -4,7 +4,7 @@ import { specificErrorMessage, validationErrorMessage } from './http-error.util'
 // T5: mensajes específicos para los códigos que puede devolver
 // /tenants/patients/:id/contacts (401/404 según el ticket, más 400/422 de validación).
 function baseContactsMessage(err: HttpErrorResponse): string | null {
-  if (err.status === 401) return 'Tu sesión expiró. Iniciá sesión de nuevo.';
+  if (err.status === 401) return 'Tu sesión expiró. Inicia sesión de nuevo.';
   if (err.status === 404) return 'El contacto o el paciente ya no existen.';
   if (err.status === 0) return 'No se pudo conectar con el servidor.';
   return null;

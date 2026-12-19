@@ -5,8 +5,8 @@ export function httpErrorMessage(err: unknown): string {
   if (err instanceof HttpErrorResponse) {
     const specific = knownServerMessage(err) ?? validationErrorMessage(err);
     if (specific) return specific;
-    if (err.status === 403) return 'No tenés permisos de Super Admin para realizar esta acción.';
-    if (err.status === 401) return 'Necesitás iniciar sesión como Super Admin para ver esta información.';
+    if (err.status === 403) return 'No tienes permisos de Super Admin para realizar esta acción.';
+    if (err.status === 401) return 'Necesitas iniciar sesión como Super Admin para ver esta información.';
     if (err.status === 0) return 'No se pudo conectar con el servidor.';
     return backendDetail(err) ?? 'Ocurrió un error inesperado.';
   }
@@ -23,30 +23,16 @@ function backendDetail(err: HttpErrorResponse): string | null {
   return null;
 }
 
-// Mapeo específico para el login de Super Admin (T19): la ficha pide
-// textos exactos distintos de los que usa el resto de la app para 401/403.
 export function loginErrorMessage(err: unknown): string {
   if (err instanceof HttpErrorResponse) {
     if (err.status === 401) return 'Credenciales inválidas.';
-    if (err.status === 403) return 'Usuario inactivo o no autorizado.';
-    if (err.status === 0) return 'No se pudo conectar con el servidor.';
-    return err.error?.message ?? 'Ocurrió un error inesperado. Intentá de nuevo.';
-  }
-  return 'Ocurrió un error inesperado. Intentá de nuevo.';
-}
-
-// Mapeo específico para el login de clínica (T14): 401/403/404/422 tienen
-// textos propios según la ficha, distintos de los de Super Admin.
-export function clinicLoginErrorMessage(err: unknown): string {
-  if (err instanceof HttpErrorResponse) {
-    if (err.status === 401) return 'Credenciales inválidas.';
-    if (err.status === 403) return 'Tu usuario o tu clínica están inactivos.';
+    if (err.status === 403) return 'Tu usuario o tu clínica están inactivos. Pide ayuda a un administrador.';
     if (err.status === 404) return 'Credenciales inválidas.';
     if (err.status === 422) return validationErrorMessage(err) ?? 'El servidor rechazó los datos de acceso.';
     if (err.status === 0) return 'No se pudo conectar con el servidor.';
-    return err.error?.message ?? 'Ocurrió un error inesperado. Intentá de nuevo.';
+    return err.error?.message ?? 'Ocurrió un error inesperado. Inténtalo de nuevo.';
   }
-  return 'Ocurrió un error inesperado. Intentá de nuevo.';
+  return 'Ocurrió un error inesperado. Inténtalo de nuevo.';
 }
 
 // Mensaje legible de un 400/422 de validación: el motivo traducido y, si el backend lo informa,

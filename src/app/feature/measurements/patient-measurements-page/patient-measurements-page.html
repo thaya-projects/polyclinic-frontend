@@ -1,7 +1,7 @@
 <div class="flex flex-col gap-6">
   <div class="flex flex-wrap items-center justify-between gap-4">
     <div>
-      <h2 class="mt-1 text-2xl font-bold text-navy">Signos vitales</h2>
+      <h2 class="mt-1 text-2xl font-bold text-fg">Signos vitales</h2>
       @if (patientName()) {
         <p class="mt-1 text-sm text-muted" data-testid="patient-name">{{ patientName() }}</p>
       }
@@ -29,10 +29,10 @@
       Cargando…
     </div>
   } @else if (accessView() === 'error') {
-    <div role="alert" class="flex flex-col items-center justify-center gap-3 rounded-xl border border-red-200 bg-red-50 py-10 text-sm text-red-600" data-testid="access-error">
+    <div role="alert" class="flex flex-col items-center justify-center gap-3 rounded-xl border border-danger-line bg-danger-soft py-10 text-sm text-danger" data-testid="access-error">
       <span class="flex items-center gap-2"><i class="ti ti-alert-circle"></i>{{ lookups.professionalsError() }}</span>
       <button type="button" (click)="lookups.loadProfessionals()" data-testid="access-retry"
-        class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 transition-colors hover:border-red-400">
+        class="rounded-lg border border-danger-line px-3 py-1.5 text-xs font-medium text-danger transition-colors hover:border-danger">
         Reintentar
       </button>
     </div>
@@ -42,18 +42,18 @@
       {{ accessDeniedMessage }}
     </div>
   } @else if (patientMissing()) {
-    <div role="alert" class="flex items-center justify-center gap-2 rounded-xl border border-red-200 bg-red-50 py-14 text-sm text-red-600" data-testid="patient-not-found">
+    <div role="alert" class="flex items-center justify-center gap-2 rounded-xl border border-danger-line bg-danger-soft py-14 text-sm text-danger" data-testid="patient-not-found">
       <i class="ti ti-alert-circle"></i>
       {{ patientNotFoundMessage }}
     </div>
   } @else {
 
   @if (store.loadError(); as error) {
-    <div role="alert" class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600" data-testid="list-error">
+    <div role="alert" class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger" data-testid="list-error">
       <span class="flex items-center gap-2"><i class="ti ti-alert-circle"></i>{{ error }}</span>
       @if (store.loadRetryable()) {
         <button type="button" (click)="store.load()" data-testid="list-retry"
-          class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 transition-colors hover:border-red-400">
+          class="rounded-lg border border-danger-line px-3 py-1.5 text-xs font-medium text-danger transition-colors hover:border-danger">
           Reintentar
         </button>
       }
@@ -62,7 +62,7 @@
 
   <!-- Filtro por tipo -->
   @if (customFilterError(); as filterError) {
-    <span role="alert" id="filter-custom-type-error" class="text-xs text-red-600" data-testid="filter-custom-type-error">{{ filterError }}</span>
+    <span role="alert" id="filter-custom-type-error" class="text-xs text-danger" data-testid="filter-custom-type-error">{{ filterError }}</span>
   }
   <div class="flex flex-wrap items-center gap-3">
     <select aria-label="Filtrar por tipo" data-testid="filter-type" [value]="selectedFilterOption()"
@@ -81,20 +81,20 @@
           [attr.aria-invalid]="!!customFilterError()" [attr.aria-describedby]="customFilterError() ? 'filter-custom-type-error' : null"
           [class]="selectClass + ' min-w-56'" />
         <button type="submit" data-testid="filter-custom-apply"
-          class="flex h-11 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-navy transition-colors hover:border-brand hover:text-brand">
+          class="flex h-11 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg">
           Filtrar
         </button>
       </form>
     }
     @if (store.typeFilter() || selectedFilterOption()) {
-      <button type="button" (click)="clearTypeFilter()" data-testid="filter-clear" class="text-xs font-medium text-muted underline-offset-2 hover:text-brand hover:underline">
+      <button type="button" (click)="clearTypeFilter()" data-testid="filter-clear" class="text-xs font-medium text-muted underline-offset-2 hover:text-brand-fg hover:underline">
         Limpiar filtro
       </button>
     }
     @if (store.typesError(); as typesError) {
-      <span role="alert" class="flex items-center gap-2 text-xs text-red-600" data-testid="types-error">
+      <span role="alert" class="flex items-center gap-2 text-xs text-danger" data-testid="types-error">
         {{ typesError }}
-        <button type="button" (click)="store.loadTypes()" class="font-medium underline underline-offset-2 hover:text-red-700">Reintentar</button>
+        <button type="button" (click)="store.loadTypes()" class="font-medium underline underline-offset-2 hover:text-danger">Reintentar</button>
       </span>
     }
   </div>
@@ -116,16 +116,16 @@
 <!-- Alta de medición -->
 <app-modal [open]="createOpen()" title="Registrar medición" size="lg" (closed)="closeCreate()">
   @if (store.actionError()) {
-    <div role="alert" class="mb-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600" data-testid="create-error">
+    <div role="alert" class="mb-4 flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger" data-testid="create-error">
       <i class="ti ti-alert-circle"></i>
       {{ store.actionError() }}
     </div>
   }
   @if (createOpen()) {
     @if (store.typesError(); as typesError) {
-      <div role="alert" class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-600" data-testid="create-types-error">
-        <span>{{ typesError }} Podés registrar un tipo con "Otro…".</span>
-        <button type="button" (click)="store.loadTypes()" class="font-medium underline underline-offset-2 hover:text-red-700">Reintentar</button>
+      <div role="alert" class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-xs text-danger" data-testid="create-types-error">
+        <span>{{ typesError }} Puedes registrar un tipo con "Otro…".</span>
+        <button type="button" (click)="store.loadTypes()" class="font-medium underline underline-offset-2 hover:text-danger">Reintentar</button>
       </div>
     }
     <app-measurement-form
@@ -140,7 +140,7 @@
 
   <div modalFooter class="flex items-center justify-end gap-3 border-t border-border px-6 py-4">
     <button type="button" (click)="closeCreate()" [disabled]="store.busy()"
-      class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-navy transition-colors hover:border-brand hover:text-brand disabled:opacity-50">
+      class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg disabled:opacity-50">
       Cancelar
     </button>
     <button type="button" (click)="submitCreate()" [disabled]="store.busy()" data-testid="btn-save-measurement"

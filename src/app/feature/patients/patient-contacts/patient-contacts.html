@@ -8,7 +8,7 @@
   </div>
 
   @if (listError()) {
-    <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+    <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
       <i class="ti ti-alert-circle"></i>
       {{ listError() }}
     </div>
@@ -30,7 +30,7 @@
 
 <app-modal [open]="creating()" title="Nuevo contacto" (closed)="closeCreate()">
   @if (saveError()) {
-    <div class="mb-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+    <div class="mb-4 flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
       <i class="ti ti-alert-circle"></i>
       {{ saveError() }}
     </div>
@@ -42,7 +42,7 @@
 
 <app-modal [open]="editingContact() !== null" title="Editar contacto" (closed)="onCancelEdit()">
   @if (saveError()) {
-    <div class="mb-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+    <div class="mb-4 flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
       <i class="ti ti-alert-circle"></i>
       {{ saveError() }}
     </div>

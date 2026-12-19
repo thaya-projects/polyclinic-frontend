@@ -54,7 +54,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 // encuentran sesión y no repiten el toast ni la redirección.
 function expireSession(tokens: AuthTokenService, session: SessionService, toast: ToastService): void {
   if (!tokens.getAccessToken() && !tokens.getRefreshToken()) return;
-  toast.error('Tu sesión expiró. Iniciá sesión de nuevo.');
+  toast.error('Tu sesión expiró. Inicia sesión de nuevo.');
   session.logout();
 }
 

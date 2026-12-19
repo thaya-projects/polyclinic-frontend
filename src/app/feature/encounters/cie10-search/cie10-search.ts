@@ -49,7 +49,7 @@ export class Cie10Search {
   readonly statusText = computed(() => {
     if (!this.query().trim()) return '';
     switch (this.state()) {
-      case 'short': return `Escribí al menos ${this.minChars} caracteres.`;
+      case 'short': return `Escribe al menos ${this.minChars} caracteres.`;
       case 'loading': return 'Buscando…';
       case 'error': return this.error() ?? '';
       case 'ready': {

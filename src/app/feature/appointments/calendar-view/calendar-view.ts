@@ -1,7 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
-import { Appointment, AppointmentStatus, AppointmentType } from '../../../core/models/appointment.model';
+import { ChangeDetectionStrategy, Component, DestroyRef, PLATFORM_ID, computed, inject, input, output, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Appointment, AppointmentType } from '../../../core/models/appointment.model';
 import { ScheduleBlock } from '../../../core/models/schedule.model';
-import { APPOINTMENT_STATUS_LABELS, APPOINTMENT_STATUS_TONES } from '../../../core/constants/appointment-status.const';
+import { APPOINTMENT_STATUSES, APPOINTMENT_STATUS_LABELS, APPOINTMENT_STATUS_TONES } from '../../../core/constants/appointment-status.const';
+import { CalendarAppointmentCard, APPOINTMENT_CARD_SURFACE, APPOINTMENT_STATUS_ICON } from '../calendar-appointment-card/calendar-appointment-card';
+import { startOfWeek } from './week.util';
 import { StatusChip } from '../../../shared/components/status-chip/status-chip';
 import { computeDayLayout } from './calendar-layout.util';
 
@@ -19,21 +22,7 @@ const APPOINTMENT_TYPE_LABELS: Record<AppointmentType, string> = {
   hybrid: 'Híbrida',
 };
 
-// Color del borde izquierdo de cada tarjeta según el estado — permite leer
-// la agenda de un vistazo sin abrir cada cita.
-const STATUS_ACCENT: Record<AppointmentStatus, string> = {
-  scheduled: 'border-l-brand',
-  confirmed: 'border-l-positive',
-  checked_in: 'border-l-chip-wait-fg',
-  in_progress: 'border-l-chip-wait-fg',
-  completed: 'border-l-fg-subtle',
-  cancelled: 'border-l-chip-danger-fg',
-  no_show: 'border-l-chip-danger-fg',
-};
-
-// Popover flotante (hover): position fixed calculada desde el rect del
-// elemento — el contenedor del calendario tiene overflow-x-auto y recortaría
-// cualquier popover absoluto.
+// position fixed: el overflow-x-auto del calendario recortaría un popover absoluto.
 type HoverCard =
   | { kind: 'appointment'; appt: Appointment; top: number; left: number }
   | { kind: 'day'; day: Date; top: number; left: number };
@@ -45,21 +34,15 @@ const POPOVER_MIN_HEIGHT = 240;
 
 @Component({
   selector: 'app-calendar-view',
-  imports: [StatusChip],
+  imports: [StatusChip, CalendarAppointmentCard],
   templateUrl: './calendar-view.html',
-  styleUrl: './calendar-view.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  // Con position fixed el popover quedaría desfasado al scrollear.
-  host: { '(window:scroll)': 'hideHover()', '(window:resize)': 'hideHover()' },
+  host: { '(window:scroll)': 'closeHover()', '(window:resize)': 'closeHover()' },
 })
 export class CalendarView {
-  // Desacoplado de la fuente de datos (criterio de aceptación T5): recibe
-  // las citas ya filtradas, sin saber si vienen de un mock o de HTTP.
   appointments = input.required<Appointment[]>();
   viewMode = input.required<'day' | 'week'>();
   referenceDate = input.required<Date>();
-  // Si hay un profesional filtrado en el toolbar, se usa su horario laboral real
-  // para bloquear las horas en las que no atiende (vacío = sin filtro, no bloquea nada).
   professionalId = input('');
   scheduleBlocks = input<ScheduleBlock[]>([]);
 
@@ -73,13 +56,12 @@ export class CalendarView {
   readonly popoverWidth = POPOVER_WIDTH;
 
   readonly hoverCard = signal<HoverCard | null>(null);
+  private hoverTimer?: ReturnType<typeof setTimeout>;
 
   readonly days = computed(() => {
     const ref = this.referenceDate();
     if (this.viewMode() === 'day') return [ref];
-
-    const start = new Date(ref);
-    start.setDate(ref.getDate() - ref.getDay());
+    const start = startOfWeek(ref);
     return Array.from({ length: 7 }, (_, i) => {
       const d = new Date(start);
       d.setDate(start.getDate() + i);
@@ -87,10 +69,25 @@ export class CalendarView {
     });
   });
 
-  // Tarjetas posicionadas por hora/duración real (no por fila fija), con carriles
-  // lado a lado para las que se superponen — ver calendar-layout.util.ts.
   readonly dayLayouts = computed(() =>
     this.days().map(day => computeDayLayout(this.appointmentsFor(day), day, this.startHour, this.endHour, this.rowHeight)));
+
+  readonly now = signal(new Date());
+  readonly legend = APPOINTMENT_STATUSES.map(status => ({
+    status, label: APPOINTMENT_STATUS_LABELS[status], icon: APPOINTMENT_STATUS_ICON[status], surface: APPOINTMENT_CARD_SURFACE[status],
+  }));
+  readonly nowTop = computed(() => {
+    const now = this.now();
+    const minutes = (now.getHours() - this.startHour) * 60 + now.getMinutes();
+    if (minutes < 0 || minutes > (this.endHour - this.startHour) * 60) return null;
+    return (minutes * this.rowHeight) / 60;
+  });
+
+  constructor() {
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
+    const timer = setInterval(() => this.now.set(new Date()), 60_000);
+    inject(DestroyRef).onDestroy(() => clearInterval(timer));
+  }
 
   readonly gridTemplate = computed(() => `4rem repeat(${this.days().length}, minmax(0, 1fr))`);
 
@@ -112,8 +109,8 @@ export class CalendarView {
     return `${hour.toString().padStart(2, '0')}:00`;
   }
 
-  dayLabel(day: Date): string {
-    return day.toLocaleDateString('es-ES', { weekday: 'short', day: '2-digit', month: 'short' });
+  weekdayLabel(day: Date): string {
+    return day.toLocaleDateString('es-ES', { weekday: 'short' }).replace('.', '');
   }
 
   longDayLabel(day: Date): string {
@@ -125,14 +122,12 @@ export class CalendarView {
     return `${fmt(appt.starts_at)}–${fmt(appt.ends_at)}`;
   }
 
-  // Lo más útil para identificar la cita de un vistazo: el paciente; si el
-  // backend no lo resolvió, cae al motivo.
   apptTitle(appt: Appointment): string {
     return appt.patient_name || appt.reason || 'Cita';
   }
 
-  accentClass(appt: Appointment): string {
-    return STATUS_ACCENT[appt.status ?? 'scheduled'];
+  cardSurface(appt: Appointment): string {
+    return APPOINTMENT_CARD_SURFACE[appt.status ?? 'scheduled'];
   }
 
   statusLabel(appt: Appointment): string | null {
@@ -152,22 +147,32 @@ export class CalendarView {
   }
 
   showAppointment(event: Event, appt: Appointment): void {
-    const pos = this.positionFor(event.currentTarget as HTMLElement);
-    this.hoverCard.set({ kind: 'appointment', appt, ...pos });
+    this.openHover({ kind: 'appointment', appt, ...this.positionFor(event.currentTarget as HTMLElement) });
   }
 
   showDay(event: Event, day: Date): void {
     if (this.appointmentsFor(day).length === 0) return;
-    const pos = this.positionFor(event.currentTarget as HTMLElement);
-    this.hoverCard.set({ kind: 'day', day, ...pos });
+    this.openHover({ kind: 'day', day, ...this.positionFor(event.currentTarget as HTMLElement) });
   }
 
   hideHover(): void {
+    clearTimeout(this.hoverTimer);
+    this.hoverTimer = setTimeout(() => this.hoverCard.set(null), 80);
+  }
+
+  closeHover(): void {
+    clearTimeout(this.hoverTimer);
     this.hoverCard.set(null);
   }
 
+  private openHover(card: HoverCard): void {
+    clearTimeout(this.hoverTimer);
+    if (this.hoverCard()) this.hoverCard.set(card);
+    else this.hoverTimer = setTimeout(() => this.hoverCard.set(card), 250);
+  }
+
   onSelect(appt: Appointment): void {
-    this.hideHover();
+    this.closeHover();
     this.select.emit(appt);
   }
 
@@ -178,8 +183,7 @@ export class CalendarView {
     return cellEnd <= new Date();
   }
 
-  // Con un profesional filtrado: bloquea las horas fuera de su horario laboral real
-  // (ej. si solo atiende de tarde, bloquea toda la mañana). Sin filtro, no bloquea nada.
+  // Solo con un profesional filtrado se bloquean las horas fuera de su horario.
   isOutsideSchedule(day: Date, hour: number): boolean {
     if (!this.professionalId()) return false;
     const weekday = day.getDay();
@@ -204,8 +208,6 @@ export class CalendarView {
     this.createAt.emit(at);
   }
 
-  // A la derecha del elemento; si no entra, a la izquierda. Verticalmente
-  // alineado al elemento y acotado al viewport.
   private positionFor(el: HTMLElement): { top: number; left: number } {
     const rect = el.getBoundingClientRect();
     const fitsRight = rect.right + POPOVER_GAP + POPOVER_WIDTH <= window.innerWidth - VIEWPORT_MARGIN;

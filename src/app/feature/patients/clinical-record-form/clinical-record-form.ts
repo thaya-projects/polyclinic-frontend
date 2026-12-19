@@ -7,7 +7,7 @@ import { fieldErrorMessage, fieldInputClass, isFieldInvalid } from '../../../sha
 import { applyServerError } from '../../../shared/utils/server-errors.util';
 
 const TEXTAREA_CLASS =
-  'rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-muted focus:border-brand focus:ring-3 focus:ring-brand/18 focus:outline-none';
+  'rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm text-fg placeholder:text-muted focus:border-brand focus:ring-3 focus:ring-brand/18 focus:outline-none';
 
 @Component({
   selector: 'app-clinical-record-form',

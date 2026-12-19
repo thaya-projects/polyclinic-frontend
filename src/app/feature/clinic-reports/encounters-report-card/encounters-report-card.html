@@ -1,6 +1,6 @@
 <div class="flex flex-col gap-2">
   <select [value]="professionalId()" (change)="onProfessionalChange($any($event.target).value)"
-    class="self-end rounded-lg border border-border bg-bg px-2.5 py-1.5 text-xs text-text focus:border-brand focus:outline-none">
+    class="self-end rounded-lg border border-border bg-bg px-2.5 py-1.5 text-xs text-fg focus:border-brand focus:outline-none">
     <option value="">Todos los profesionales</option>
     @for (p of professionals(); track p.id) {
       <option [value]="p.id">{{ p.full_name }}</option>
@@ -8,7 +8,7 @@
   </select>
 
   @if (error()) {
-    <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-600">
+    <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-xs text-danger">
       <i class="ti ti-alert-circle"></i>
       {{ error() }}
     </div>

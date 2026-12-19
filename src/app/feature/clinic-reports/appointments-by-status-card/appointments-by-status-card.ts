@@ -6,9 +6,10 @@ import { APPOINTMENT_STATUSES, APPOINTMENT_STATUS_LABELS, APPOINTMENT_STATUS_TON
 import { StatusChipTone } from '../../../shared/components/status-chip/status-chip';
 
 const TONE_BORDER_CLASS: Record<StatusChipTone, string> = {
-  ok: 'border-l-chip-ok-fg',
-  wait: 'border-l-chip-wait-fg',
-  danger: 'border-l-chip-danger-fg',
+  ok: 'border-l-success',
+  wait: 'border-l-warning',
+  danger: 'border-l-danger',
+  info: 'border-l-brand',
   neutral: 'border-l-border',
 };
 

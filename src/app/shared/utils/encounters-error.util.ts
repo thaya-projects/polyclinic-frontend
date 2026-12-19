@@ -14,7 +14,7 @@ export interface EncounterError {
 export const ENCOUNTER_CONFLICT_MESSAGE =
   'El encuentro ya fue firmado/anulado o fue modificado por otro usuario. Se recargaron los datos.';
 export const ENCOUNTER_DRAFT_CONFLICT_MESSAGE =
-  'La nota fue modificada por otro usuario. Revisá los cambios y volvé a guardar.';
+  'La nota fue modificada por otro usuario. Revisa los cambios y vuelve a guardar.';
 export const ENCOUNTER_FORBIDDEN_MESSAGE = 'Solo el profesional del encuentro puede editar, firmar o anular esta nota.';
 export const ENCOUNTER_NOT_FOUND_MESSAGE = 'Encuentro no encontrado.';
 export const NO_PROFESSIONAL_MESSAGE = 'Solo profesionales pueden crear encuentros.';
@@ -23,7 +23,7 @@ export const PROFESSIONALS_LOAD_ERROR_MESSAGE = 'No se pudieron cargar los profe
 export const PATIENTS_LOAD_ERROR_MESSAGE = 'No se pudieron cargar los pacientes.';
 export const ENCOUNTERS_ACCESS_DENIED_MESSAGE = 'Solo los profesionales pueden ver las notas clínicas.';
 export const ADMIN_VOID_ONLY_MESSAGE =
-  'Solo el profesional del encuentro puede editar o firmar esta nota. Podés anularla administrativamente.';
+  'Solo el profesional del encuentro puede editar o firmar esta nota. Puedes anularla administrativamente.';
 // 422 sin motivo reconocible ni campo: nunca el texto crudo del backend (inglés, con GUIDs).
 export const GENERIC_VALIDATION_MESSAGE = 'El servidor rechazó uno de los datos del encuentro y no informó cuál.';
 
@@ -38,10 +38,10 @@ export const DIAGNOSIS_INACTIVE_PROFESSIONAL_MESSAGE =
 export const DIAGNOSIS_RESOURCE_NOT_FOUND_MESSAGE = 'No se encontró el recurso solicitado.';
 export const DIAGNOSES_NOT_FOUND_MESSAGE = 'No se encontraron los diagnósticos: el encuentro no existe o fue eliminado.';
 export const DIAGNOSIS_VALIDATION_MESSAGE =
-  'Revisá el diagnóstico: indicá una descripción (hasta 1000 caracteres) o un código CIE-10 válido.';
-export const DIAGNOSIS_REQUIRED_MESSAGE = 'Ingresá una descripción o elegí un código CIE-10.';
+  'Revisa el diagnóstico: indica una descripción (hasta 1000 caracteres) o un código CIE-10 válido.';
+export const DIAGNOSIS_REQUIRED_MESSAGE = 'Ingresa una descripción o elige un código CIE-10.';
 export const DIAGNOSES_LOAD_ERROR_MESSAGE = 'No se pudieron cargar los diagnósticos.';
-export const DIAGNOSES_ACCESS_DENIED_MESSAGE = 'No tenés acceso a los diagnósticos de este encuentro.';
+export const DIAGNOSES_ACCESS_DENIED_MESSAGE = 'No tienes acceso a los diagnósticos de este encuentro.';
 export const CIE10_SEARCH_ERROR_MESSAGE = 'No se pudo buscar en el catálogo CIE-10.';
 
 const OPERATION_LABEL: Record<string, string> = {
@@ -89,7 +89,7 @@ const DIAGNOSIS_MESSAGES: KnownMessage[] = [
   { pattern: /^description cannot exceed (\d+) characters\.?$/i,
     translate: m => `La descripción del diagnóstico no puede superar los ${m[1]} caracteres.` },
   { pattern: /^q must have at least (\d+) characters\.?$/i,
-    translate: m => `Escribí al menos ${m[1]} caracteres para buscar.` },
+    translate: m => `Escribe al menos ${m[1]} caracteres para buscar.` },
   { pattern: /^q cannot exceed (\d+) characters\.?$/i,
     translate: m => `La búsqueda no puede superar los ${m[1]} caracteres.` },
   { pattern: /^Only the user linked to the encounter's professional can (add diagnoses to|remove diagnoses from) encounter '.*'\.?$/i,
@@ -106,7 +106,7 @@ const KNOWN_MESSAGES: KnownMessage[] = [
   { pattern: /^reason cannot exceed (\d+) characters\.?$/i,
     translate: m => `El motivo de anulación no puede superar los ${m[1]} caracteres.` },
   { pattern: /^version is required\.?$/i,
-    translate: () => 'Falta la versión del encuentro. Recargá la página e intentá de nuevo.' },
+    translate: () => 'Falta la versión del encuentro. Recarga la página e inténtalo de nuevo.' },
   { pattern: /^Appointment '.*' has status '.*' and cannot be linked to an encounter\.?$/i,
     translate: () => 'La cita fue cancelada o marcada como ausente: no puede asociarse a un encuentro.' },
   { pattern: /^Appointment '.*' does not belong to professional '.*'\.?$/i,
@@ -191,7 +191,7 @@ function translatedBackendMessage(err: HttpErrorResponse, context: KnownMessage[
 export function encounterError(err: unknown, fallback = 'No se pudo completar la operación.'): EncounterError {
   if (!(err instanceof HttpErrorResponse)) return { kind: 'other', message: fallback };
   switch (err.status) {
-    case 401: return { kind: 'unauthorized', message: 'Tu sesión expiró. Iniciá sesión de nuevo.' };
+    case 401: return { kind: 'unauthorized', message: 'Tu sesión expiró. Inicia sesión de nuevo.' };
     case 403: return { kind: 'forbidden', message: ENCOUNTER_FORBIDDEN_MESSAGE };
     case 404: return { kind: 'not_found', message: ENCOUNTER_NOT_FOUND_MESSAGE };
     case 409: return { kind: 'conflict', message: translatedBackendMessage(err) ?? ENCOUNTER_CONFLICT_MESSAGE };

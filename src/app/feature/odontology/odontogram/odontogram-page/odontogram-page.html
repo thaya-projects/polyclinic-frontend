@@ -1,11 +1,11 @@
 <div class="flex flex-col gap-6">
   <div class="flex flex-wrap items-start justify-between gap-4">
     <div>
-      <h2 class="mt-1 text-2xl font-bold text-navy">Odontograma</h2>
+      <h2 class="mt-1 text-2xl font-bold text-fg">Odontograma</h2>
       @if (patientId()) {
         <p class="mt-1 text-sm text-muted" data-testid="patient-name">{{ patient()?.label ?? 'Paciente' }}</p>
       } @else {
-        <p class="mt-1 text-sm text-muted">Elegí un paciente para ver su odontograma actual.</p>
+        <p class="mt-1 text-sm text-muted">Elige un paciente para ver su odontograma actual.</p>
       }
     </div>
     @if (canCreate()) {
@@ -22,11 +22,11 @@
   }
 
   @if (notice()) {
-    <div class="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-700" role="status"
+    <div class="flex items-center gap-2 rounded-xl border border-warning-line bg-warning-soft px-4 py-3 text-sm text-warning" role="status"
       data-testid="notice">
       <i class="ti ti-info-circle"></i>
       <span class="flex-1">{{ notice() }}</span>
-      <button type="button" (click)="dismissNotice()" aria-label="Cerrar aviso" class="text-amber-700 hover:text-amber-900">
+      <button type="button" (click)="dismissNotice()" aria-label="Cerrar aviso" class="text-warning hover:text-warning-strong">
         <i class="ti ti-x"></i>
       </button>
     </div>
@@ -41,7 +41,7 @@
       Cargando odontograma...
     </div>
   } @else if (moduleDisabled()) {
-    <div class="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-4 text-sm text-amber-800"
+    <div class="flex items-start gap-3 rounded-xl border border-warning-line bg-warning-soft px-4 py-4 text-sm text-warning"
       role="alert" data-testid="module-disabled">
       <i class="ti ti-lock mt-0.5"></i>
       <div>
@@ -50,11 +50,11 @@
       </div>
     </div>
   } @else if (loadError()) {
-    <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600" role="alert"
+    <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger" role="alert"
       data-testid="load-error">
       <i class="ti ti-alert-circle"></i>
       <span class="flex-1">{{ loadError() }}</span>
-      <button type="button" (click)="load()" class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium hover:border-red-400">
+      <button type="button" (click)="load()" class="rounded-lg border border-danger-line px-3 py-1.5 text-xs font-medium hover:border-danger">
         Reintentar
       </button>
     </div>
@@ -62,7 +62,7 @@
     <div class="flex flex-col items-center gap-3 rounded-xl border border-dashed border-border bg-surface px-6 py-14 text-center"
       data-testid="empty-state">
       <i class="ti ti-dental text-3xl text-muted"></i>
-      <p class="text-sm font-medium text-navy">Este paciente todavía no tiene odontograma.</p>
+      <p class="text-sm font-medium text-fg">Este paciente todavía no tiene odontograma.</p>
       <button type="button" (click)="openCreate()" data-testid="empty-create"
         class="flex h-10 items-center justify-center gap-2 rounded-xl bg-brand px-5 text-sm font-medium text-white transition-colors hover:bg-brand-dark">
         <i class="ti ti-plus"></i>
@@ -84,11 +84,11 @@
     </div>
 
     @if (teethError()) {
-      <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600" role="alert"
+      <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger" role="alert"
         data-testid="teeth-error">
         <i class="ti ti-alert-circle"></i>
         <span class="flex-1">{{ teethError() }}</span>
-        <button type="button" (click)="reloadMarks()" class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium hover:border-red-400">
+        <button type="button" (click)="reloadMarks()" class="rounded-lg border border-danger-line px-3 py-1.5 text-xs font-medium hover:border-danger">
           Reintentar
         </button>
       </div>
@@ -100,7 +100,7 @@
           [paint]="paint()" (toothSelected)="selectTooth($event)" (faceSelected)="selectFace($event)" />
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-4 text-xs" data-testid="odontogram-legend">
           @for (entry of legend(); track entry.id) {
-            <span class="inline-flex items-center gap-1.5 text-text">
+            <span class="inline-flex items-center gap-1.5 text-fg">
               <span class="h-3 w-3 rounded-full border border-black/10" [style.background-color]="entry.color"></span>
               {{ entry.name }}
               <span class="text-muted tabular-nums">· {{ entry.count }} {{ entry.count === 1 ? 'pieza' : 'piezas' }}</span>
@@ -108,7 +108,7 @@
           } @empty {
             <span class="inline-flex items-center gap-1.5 text-muted">
               <i class="ti ti-info-circle"></i>
-              Sin condiciones marcadas. Elegí una pieza o una cara para empezar.
+              Sin condiciones marcadas. Elige una pieza o una cara para empezar.
             </span>
           }
         </div>
@@ -129,17 +129,17 @@
 <!-- Nuevo odontograma -->
 <app-modal [open]="createOpen()" title="Nuevo odontograma" (closed)="closeCreate()">
   @if (actionError()) {
-    <div class="mb-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600" role="alert"
+    <div class="mb-4 flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger" role="alert"
       data-testid="create-error">
       <i class="ti ti-alert-circle"></i>
       {{ actionError() }}
     </div>
   }
   <fieldset class="flex flex-col gap-2">
-    <legend class="mb-2 text-sm font-medium text-navy">Dentición</legend>
+    <legend class="mb-2 text-sm font-medium text-fg">Dentición</legend>
     @for (option of dentitionOptions; track option.value) {
-      <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border px-4 py-3 text-sm text-text transition-colors"
-        [class]="newDentition() === option.value ? 'border-brand bg-card-accent' : 'border-border hover:border-brand'">
+      <label class="flex cursor-pointer items-center gap-2.5 rounded-xl border px-4 py-3 text-sm text-fg transition-colors"
+        [class]="newDentition() === option.value ? 'border-brand bg-surface-alt' : 'border-border hover:border-brand'">
         <input type="radio" name="dentition" [value]="option.value" [checked]="newDentition() === option.value"
           (change)="newDentition.set(option.value)" [attr.data-testid]="'dentition-' + option.value" class="accent-brand" />
         {{ option.label }}
@@ -160,7 +160,7 @@
 
   <div modalFooter class="flex items-center justify-end gap-3 border-t border-border px-6 py-4">
     <button type="button" (click)="closeCreate()" [disabled]="creating()"
-      class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-navy transition-colors hover:border-brand hover:text-brand disabled:opacity-50">
+      class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg disabled:opacity-50">
       Cancelar
     </button>
     <button type="button" (click)="onCreate()" [disabled]="creating()" data-testid="create-submit"

@@ -7,7 +7,7 @@
       }
     </select>
     @if (isInvalid(form.controls.status)) {
-      <span class="text-xs text-red-500">{{ errorMessage(form.controls.status) }}</span>
+      <span class="text-xs text-danger">{{ errorMessage(form.controls.status) }}</span>
     }
   </label>
 
@@ -20,12 +20,12 @@
       }
     </select>
     @if (isInvalid(form.controls.appointment_id)) {
-      <span class="text-xs text-red-500">{{ errorMessage(form.controls.appointment_id) }}</span>
+      <span class="text-xs text-danger">{{ errorMessage(form.controls.appointment_id) }}</span>
     }
   </label>
 
   <button type="submit" [disabled]="saving()"
-    class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-xs font-medium text-navy transition-colors hover:border-brand hover:text-brand disabled:opacity-60">
+    class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-xs font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg disabled:opacity-60">
     {{ saving() ? 'Guardando...' : 'Guardar' }}
   </button>
 </form>

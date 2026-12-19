@@ -28,3 +28,13 @@ export interface TreatmentPlanStatusChangeDto {
   status: TreatmentPlanStatus;
   note: string | null;
 }
+
+// GET /tenants/treatment-plans/:id/progress — conteos + % de avance,
+// siempre calculado por el backend (nunca localmente).
+export interface TreatmentPlanProgress {
+  total_items: number;
+  completed_items: number;
+  cancelled_items: number;
+  percent: number;
+  status: TreatmentPlanStatus;
+}

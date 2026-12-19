@@ -1,0 +1,125 @@
+<div class="flex flex-col gap-5">
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <!-- Próxima cita -->
+    <div class="flex flex-col gap-2 rounded-xl border border-border bg-surface p-4">
+      <h4 class="text-xs font-semibold tracking-wide text-muted uppercase">Próxima cita</h4>
+      @if (appointmentsLoading()) {
+        <p class="text-sm text-muted">Cargando...</p>
+      } @else if (nextAppointment(); as apt) {
+        <p class="text-sm font-medium text-fg">{{ formatDateTime(apt.starts_at) }}</p>
+        <p class="text-xs text-muted">{{ apt.professional_name || 'Profesional a confirmar' }}</p>
+      } @else {
+        <p class="text-sm text-muted">Sin próxima cita.</p>
+      }
+    </div>
+
+    <!-- Plan activo -->
+    <div class="flex flex-col gap-2 rounded-xl border border-border bg-surface p-4">
+      <div class="flex items-center justify-between">
+        <h4 class="text-xs font-semibold tracking-wide text-muted uppercase">Plan activo</h4>
+        @if (activePlan()) {
+          <button type="button" (click)="goToPlans()" class="text-xs font-medium text-brand-fg hover:underline">Ver</button>
+        }
+      </div>
+      @if (plansLoading()) {
+        <p class="text-sm text-muted">Cargando...</p>
+      } @else if (activePlan(); as plan) {
+        <p class="truncate text-sm font-medium text-fg">{{ plan.notes || 'Plan de tratamiento' }}</p>
+        @if (planProgress(); as progress) {
+          <div class="flex flex-col gap-1">
+            <div class="h-1.5 overflow-hidden rounded-full bg-border">
+              <div class="h-full rounded-full bg-brand" [style.width.%]="progress.percent"></div>
+            </div>
+            <span class="text-xs text-muted">{{ progress.completed_items }}/{{ progress.total_items }} items · {{ progress.percent.toFixed(0) }}%</span>
+          </div>
+        }
+      } @else {
+        <p class="text-sm text-muted">Sin planes de tratamiento.</p>
+        <button type="button" (click)="goToPlans()" class="w-fit text-xs font-medium text-brand-fg hover:underline">Crear plan</button>
+      }
+    </div>
+
+    <!-- Odontograma actual -->
+    <div class="flex flex-col gap-2 rounded-xl border border-border bg-surface p-4">
+      <h4 class="text-xs font-semibold tracking-wide text-muted uppercase">Odontograma</h4>
+      @if (odontogramState() === 'loading') {
+        <p class="text-sm text-muted">Cargando...</p>
+      } @else if (odontogramState() === 'ready' && odontogram(); as o) {
+        <p class="text-sm font-medium text-fg">{{ dentitionLabel(o.dentition) }}</p>
+        <p class="text-xs text-muted">Actualizado: {{ formatDate(o.snapshot_date) }}</p>
+        <button type="button" (click)="goToOdontogram()" class="w-fit text-xs font-medium text-brand-fg hover:underline">Ver</button>
+      } @else if (odontogramState() === 'error') {
+        <p class="text-sm text-muted">No se pudo cargar el odontograma.</p>
+      } @else {
+        <p class="text-sm text-muted">Sin odontograma todavía.</p>
+        <button type="button" (click)="goToOdontogram()" class="w-fit text-xs font-medium text-brand-fg hover:underline">Crear odontograma</button>
+      }
+    </div>
+
+    <!-- Últimas radiografías -->
+    <div class="flex flex-col gap-2 rounded-xl border border-border bg-surface p-4">
+      <div class="flex items-center justify-between">
+        <h4 class="text-xs font-semibold tracking-wide text-muted uppercase">Últimas radiografías</h4>
+        <button type="button" (click)="goToAttachments()" class="text-xs font-medium text-brand-fg hover:underline">Ver todas</button>
+      </div>
+      @if (attachmentsLoading()) {
+        <p class="text-sm text-muted">Cargando...</p>
+      } @else if (recentAttachments().length === 0) {
+        <p class="text-sm text-muted">Sin radiografías todavía.</p>
+        <button type="button" (click)="goToAttachments()" class="w-fit text-xs font-medium text-brand-fg hover:underline">Subir</button>
+      } @else {
+        <div class="flex gap-2">
+          @for (a of recentAttachments(); track a.id) {
+            <div class="flex h-14 w-14 items-center justify-center rounded-lg bg-canvas">
+              <i class="ti" [class]="a.content_type === 'application/pdf' ? 'ti-file-type-pdf' : 'ti-file'" style="font-size: 1.5rem;"></i>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Últimos encuentros -->
+  <div class="flex flex-col gap-2 rounded-xl border border-border bg-surface p-4">
+    <div class="flex items-center justify-between">
+      <h4 class="text-xs font-semibold tracking-wide text-muted uppercase">Últimos encuentros</h4>
+      <button type="button" (click)="goToEncounters()" class="text-xs font-medium text-brand-fg hover:underline">Ver todos</button>
+    </div>
+    @if (encountersLoading()) {
+      <p class="text-sm text-muted">Cargando...</p>
+    } @else if (recentEncounters().length === 0) {
+      <p class="text-sm text-muted">Sin encuentros todavía.</p>
+    } @else {
+      <ul class="flex flex-col gap-1.5">
+        @for (e of recentEncounters(); track e.id) {
+          <li class="flex items-center justify-between text-sm text-fg">
+            <span>{{ formatDate(e.encounter_date) }}</span>
+            <span class="text-xs text-muted">{{ e.chief_complaint || e.status }}</span>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+
+  <!-- Últimas facturas -->
+  <div class="flex flex-col gap-2 rounded-xl border border-border bg-surface p-4">
+    <div class="flex items-center justify-between">
+      <h4 class="text-xs font-semibold tracking-wide text-muted uppercase">Últimas facturas</h4>
+      <button type="button" (click)="goToInvoices()" class="text-xs font-medium text-brand-fg hover:underline">Ver todas</button>
+    </div>
+    @if (invoicesLoading()) {
+      <p class="text-sm text-muted">Cargando...</p>
+    } @else if (recentInvoices().length === 0) {
+      <p class="text-sm text-muted">Sin facturas todavía.</p>
+    } @else {
+      <ul class="flex flex-col gap-1.5">
+        @for (i of recentInvoices(); track i.id) {
+          <li class="flex items-center justify-between text-sm text-fg">
+            <span>{{ i.invoice_number || 'Sin emitir' }}</span>
+            <span class="text-xs text-muted">{{ formatAmount(i.total, i.currency) }} · {{ i.status }}</span>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+</div>

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
 import { Professional } from '../../../core/models/professional.model';
 import { Branch } from '../../../core/models/branch.model';
+import { startOfWeek } from '../calendar-view/week.util';
 
 @Component({
   selector: 'app-calendar-toolbar',
@@ -23,14 +24,18 @@ export class CalendarToolbar {
   readonly rangeLabel = computed(() => {
     const ref = this.referenceDate();
     if (this.viewMode() === 'day') {
-      return ref.toLocaleDateString('es-ES', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+      const label = ref.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      return label.charAt(0).toUpperCase() + label.slice(1);
     }
-    const start = new Date(ref);
-    start.setDate(ref.getDate() - ref.getDay());
+    const start = startOfWeek(ref);
     const end = new Date(start);
     end.setDate(start.getDate() + 6);
-    const fmt = (d: Date) => d.toLocaleDateString('es-ES', { day: '2-digit', month: 'short' });
-    return `${fmt(start)} – ${fmt(end)}`;
+    const month = (d: Date) => d.toLocaleDateString('es-ES', { month: 'long' });
+    if (start.getMonth() === end.getMonth()) {
+      return `${start.getDate()} – ${end.getDate()} de ${month(end)} de ${end.getFullYear()}`;
+    }
+    const startYear = start.getFullYear() === end.getFullYear() ? '' : ` de ${start.getFullYear()}`;
+    return `${start.getDate()} de ${month(start)}${startYear} – ${end.getDate()} de ${month(end)} de ${end.getFullYear()}`;
   });
 
   setViewMode(mode: 'day' | 'week'): void {

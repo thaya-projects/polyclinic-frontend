@@ -1,7 +1,7 @@
 <div class="flex flex-col gap-6">
   <div class="flex items-center justify-between gap-4">
     <div>
-      <h2 class="text-2xl font-bold text-navy">Gestión de tenants</h2>
+      <h2 class="text-2xl font-bold text-fg">Gestión de tenants</h2>
       <p class="mt-1 text-sm text-muted">Listado de clínicas (tenants) registradas en la plataforma.</p>
     </div>
     <button type="button" (click)="openCreateModal()"
@@ -12,7 +12,7 @@
   </div>
 
   @if (listError()) {
-    <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+    <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
       <i class="ti ti-alert-circle"></i>
       {{ listError() }}
     </div>
@@ -35,7 +35,7 @@
 <!-- Alta de tenant (wizard) -->
 <app-modal [open]="modalMode() === 'create'" title="Nuevo tenant" size="lg" (closed)="closeModal()">
   @if (actionError()) {
-    <div class="mb-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+    <div class="mb-4 flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
       <i class="ti ti-alert-circle"></i>
       {{ actionError() }}
     </div>
@@ -47,7 +47,7 @@
     <div class="flex items-center gap-3">
       @if (tenantForm.currentStep() > 1) {
         <button type="button" (click)="tenantForm.back()" [disabled]="saving()"
-          class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-navy transition-colors hover:border-brand hover:text-brand disabled:opacity-50">
+          class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg disabled:opacity-50">
           Atrás
         </button>
       }
@@ -69,7 +69,7 @@
 <!-- Detalle de tenant -->
 <app-modal [open]="modalMode() === 'detail'" title="Detalle del tenant" size="lg" (closed)="closeModal()">
   @if (actionError()) {
-    <div class="mb-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+    <div class="mb-4 flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
       <i class="ti ti-alert-circle"></i>
       {{ actionError() }}
     </div>
@@ -88,13 +88,13 @@
       <button type="button" (click)="requestToggleActive()"
         class="flex h-10 items-center justify-center rounded-xl border px-4 text-sm font-medium transition-colors"
         [class]="tenant.is_active
-          ? 'border-border text-navy hover:border-red-400 hover:text-red-500'
-          : 'border-border text-navy hover:border-brand hover:text-brand'">
+          ? 'border-border text-fg hover:border-danger hover:text-danger'
+          : 'border-border text-fg hover:border-brand hover:text-brand-fg'">
         {{ tenant.is_active ? 'Suspender' : 'Activar' }}
       </button>
       <div class="flex items-center gap-3">
         <button type="button" (click)="closeModal()"
-          class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-navy transition-colors hover:border-brand hover:text-brand">
+          class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg">
           Cerrar
         </button>
         <button type="button" (click)="openEdit()"
@@ -110,7 +110,7 @@
 @if (selectedTenant(); as tenant) {
   <app-modal [open]="modalMode() === 'edit'" title="Editar tenant" size="lg" (closed)="closeModal()">
     @if (actionError()) {
-      <div class="mb-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+      <div class="mb-4 flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
         <i class="ti ti-alert-circle"></i>
         {{ actionError() }}
       </div>
@@ -119,7 +119,7 @@
 
     <div modalFooter class="flex items-center justify-end gap-3 border-t border-border px-6 py-4">
       <button type="button" (click)="backToDetail()" [disabled]="saving()"
-        class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-navy transition-colors hover:border-brand hover:text-brand disabled:opacity-50">
+        class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg disabled:opacity-50">
         Cancelar
       </button>
       <button type="button" (click)="editForm.submit()" [disabled]="saving()"

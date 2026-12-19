@@ -7,7 +7,7 @@
       }
     </div>
     <select [value]="status()" (change)="onStatusChange($any($event.target).value)"
-      class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-xs text-text focus:border-brand focus:outline-none">
+      class="rounded-lg border border-border bg-bg px-2.5 py-1.5 text-xs text-fg focus:border-brand focus:outline-none">
       <option value="">Todos los estados</option>
       @for (s of statuses; track s) {
         <option [value]="s">{{ statusLabels[s] }}</option>
@@ -16,7 +16,7 @@
   </div>
 
   @if (error()) {
-    <div class="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-600">
+    <div class="flex items-center gap-2 rounded-lg border border-danger-line bg-danger-soft px-3 py-2 text-xs text-danger">
       <i class="ti ti-alert-circle"></i>
       {{ error() }}
     </div>
@@ -35,15 +35,15 @@
             <span class="text-xs font-semibold tracking-wide text-muted uppercase">{{ s.currency }}</span>
             <div class="grid grid-cols-3 gap-3">
               <div>
-                <p class="text-lg font-bold text-navy">{{ s.issued_count }}</p>
+                <p class="text-lg font-bold text-fg">{{ s.issued_count }}</p>
                 <p class="text-xs text-muted">Emitidas</p>
               </div>
               <div>
-                <p class="text-lg font-bold text-navy">{{ formatAmount(s.collected, s.currency) }}</p>
+                <p class="text-lg font-bold text-fg">{{ formatAmount(s.collected, s.currency) }}</p>
                 <p class="text-xs text-muted">Cobrado</p>
               </div>
               <div>
-                <p class="text-lg font-bold" [class]="s.balance > 0 ? 'text-red-500' : 'text-navy'">
+                <p class="text-lg font-bold" [class]="s.balance > 0 ? 'text-danger' : 'text-fg'">
                   {{ formatAmount(s.balance, s.currency) }}
                 </p>
                 <p class="text-xs text-muted">Saldo</p>

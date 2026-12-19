@@ -109,7 +109,7 @@ export class DentalConditionForm {
       return 'Solo minúsculas, números y guion bajo (ej: fractura_coronaria).';
     }
     if (control === this.form.controls.default_color && errors?.['pattern']) {
-      return 'Usá el formato #RRGGBB (ej: #E53935).';
+      return 'Usa el formato #RRGGBB (ej: #E53935).';
     }
     return fieldErrorMessage(control);
   }

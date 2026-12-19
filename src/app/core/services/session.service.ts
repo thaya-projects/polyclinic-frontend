@@ -24,16 +24,14 @@ export class SessionService {
   }
 
   logout(): void {
-    const wasSuperAdmin = this.store.user()?.is_superadmin ?? false;
     this.authApi.logout().subscribe({ error: () => {} });
     this.clearSession();
-    this.router.navigateByUrl(wasSuperAdmin ? '/superadmin/login' : '/login');
+    this.router.navigateByUrl('/login');
   }
 
-  // Siempre vuelve al login de super admin, nunca al de clínica.
   exitImpersonation(): void {
     this.authApi.logout().subscribe({ error: () => {} });
     this.clearSession();
-    this.router.navigateByUrl('/superadmin/login');
+    this.router.navigateByUrl('/login');
   }
 }

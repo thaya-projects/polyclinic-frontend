@@ -1,16 +1,16 @@
 <div class="flex flex-col gap-6">
   <div class="flex items-center justify-between gap-4">
     <div>
-      <a routerLink="/encounters" class="inline-flex items-center gap-1 text-xs font-medium text-muted hover:text-brand">
+      <a routerLink="/encounters" class="inline-flex items-center gap-1 text-xs font-medium text-muted hover:text-brand-fg">
         <i class="ti ti-arrow-left"></i>
         Encuentros
       </a>
-      <h2 class="mt-1 text-2xl font-bold text-navy">Nota de evolución</h2>
+      <h2 class="mt-1 text-2xl font-bold text-fg">Nota de evolución</h2>
     </div>
     @if (odontogramEnabled() && encounter(); as e) {
       <a [routerLink]="['/patients', e.patient_id, 'odontogram']" [queryParams]="odontogramQueryParams()"
         data-testid="encounter-odontogram"
-        class="flex h-10 items-center justify-center gap-2 rounded-xl border border-border px-4 text-sm font-medium text-navy no-underline transition-colors hover:border-brand hover:text-brand">
+        class="flex h-10 items-center justify-center gap-2 rounded-xl border border-border px-4 text-sm font-medium text-fg no-underline transition-colors hover:border-brand hover:text-brand-fg">
         <i class="ti ti-dental"></i>
         Odontograma
       </a>
@@ -18,7 +18,7 @@
   </div>
 
   @if (actionError()) {
-    <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600" data-testid="action-error">
+    <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger" data-testid="action-error">
       <i class="ti ti-alert-circle"></i>
       {{ actionError() }}
     </div>
@@ -36,10 +36,10 @@
     </div>
   } @else {
   @if (lookups.professionalsError(); as profError) {
-    <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600" data-testid="professionals-error">
+    <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger" data-testid="professionals-error">
       <span class="flex items-center gap-2"><i class="ti ti-alert-circle"></i>{{ profError }}</span>
       <button type="button" (click)="retryProfessionals()" data-testid="professionals-retry"
-        class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 transition-colors hover:border-red-400">
+        class="rounded-lg border border-danger-line px-3 py-1.5 text-xs font-medium text-danger transition-colors hover:border-danger">
         Reintentar
       </button>
     </div>
@@ -125,10 +125,10 @@
       Cargando encuentro...
     </div>
   } @else if (loadError()) {
-    <div class="flex flex-col items-center justify-center gap-3 rounded-xl border border-red-200 bg-red-50 py-10 text-sm text-red-600" data-testid="load-error">
+    <div class="flex flex-col items-center justify-center gap-3 rounded-xl border border-danger-line bg-danger-soft py-10 text-sm text-danger" data-testid="load-error">
       <span class="flex items-center gap-2"><i class="ti ti-alert-circle"></i>{{ loadError() }}</span>
       <button type="button" (click)="reload()" data-testid="load-retry"
-        class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-medium text-red-600 transition-colors hover:border-red-400">
+        class="rounded-lg border border-danger-line px-3 py-1.5 text-xs font-medium text-danger transition-colors hover:border-danger">
         Reintentar
       </button>
     </div>
@@ -146,7 +146,7 @@
 <app-confirm-dialog
   [open]="leaveConfirmOpen()"
   title="Cambios sin guardar"
-  message="La nota tiene cambios sin guardar. Si salís ahora se pierden."
+  message="La nota tiene cambios sin guardar. Si sales ahora se pierden."
   confirmLabel="Salir sin guardar"
   cancelLabel="Seguir editando"
   tone="danger"

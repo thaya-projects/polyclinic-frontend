@@ -71,7 +71,7 @@ export class ServiceForm {
   durationErrorMessage(): string {
     const control = this.form.controls.duration_minutes;
     return control.hasError('pattern') && !control.hasError('server')
-      ? 'Ingresá una cantidad entera de minutos.'
+      ? 'Ingresa una cantidad entera de minutos.'
       : fieldErrorMessage(control);
   }
 

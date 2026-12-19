@@ -5,7 +5,7 @@
       <input id="prof-full-name" type="text" formControlName="full_name" placeholder="ej: Dra. Perez"
         [class]="inputClass(form.controls.full_name)" />
       @if (isInvalid(form.controls.full_name)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.full_name) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.full_name) }}</span>
       }
     </div>
 
@@ -14,7 +14,7 @@
       <input id="prof-license" type="text" formControlName="license_number" placeholder="Opcional"
         [class]="inputClass(form.controls.license_number)" />
       @if (isInvalid(form.controls.license_number)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.license_number) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.license_number) }}</span>
       }
     </div>
 
@@ -22,18 +22,18 @@
       <span class="text-xs font-medium text-muted uppercase tracking-wide">Teléfono (opcional)</span>
       <app-phone-input formControlName="phone" />
       @if (isInvalid(form.controls.phone)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.phone) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.phone) }}</span>
       }
     </div>
 
     <div class="flex flex-col gap-1.5 md:col-span-2">
       <label class="text-xs font-medium text-muted uppercase tracking-wide" for="prof-email">
-        Email @if (!isEdit()) { <span class="text-red-500">*</span> }
+        Email @if (!isEdit()) { <span class="text-danger">*</span> }
       </label>
       <input id="prof-email" type="email" formControlName="email" placeholder="ej: nombre@clinica.com"
         [class]="inputClass(form.controls.email)" />
       @if (isInvalid(form.controls.email)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.email) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.email) }}</span>
       } @else if (!isEdit()) {
         <span class="text-xs text-muted">
           Con este correo se crea la cuenta de acceso del profesional — la clave temporal se muestra
@@ -52,8 +52,8 @@
         @for (s of availableSpecialties(); track s.id) {
           <button type="button" (click)="toggleSpecialty(s.id)"
             [class]="isSelected(s.id)
-              ? 'inline-flex items-center gap-1.5 rounded-full border border-brand bg-brand/10 px-3 py-1.5 text-xs font-medium text-brand transition-colors'
-              : 'inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-brand hover:text-brand'">
+              ? 'inline-flex items-center gap-1.5 rounded-full border border-brand bg-brand/10 px-3 py-1.5 text-xs font-medium text-brand-fg transition-colors'
+              : 'inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:border-brand hover:text-brand-fg'">
             @if (isSelected(s.id)) { <i class="ti ti-check"></i> }
             {{ s.name }}
           </button>

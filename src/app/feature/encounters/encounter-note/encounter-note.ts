@@ -8,7 +8,7 @@ import { applyServerError } from '../../../shared/utils/server-errors.util';
 import { formatEncounterDateTime } from '../encounter-format.util';
 
 const TEXTAREA_BASE =
-  'w-full rounded-xl border bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-muted focus:ring-3 focus:outline-none';
+  'w-full rounded-xl border bg-surface px-3.5 py-2.5 text-sm text-fg placeholder:text-muted focus:ring-3 focus:outline-none';
 
 type NoteField = 'chief_complaint' | 'anamnesis' | 'exam';
 
@@ -122,7 +122,7 @@ export class EncounterNote {
   textareaClass(field: NoteField): string {
     const control = this.form.controls[field];
     const state = isFieldInvalid(control)
-      ? 'border-red-400 focus:border-red-400 focus:ring-red-400/18'
+      ? 'border-danger focus:border-danger focus:ring-danger/18'
       : 'border-border focus:border-brand focus:ring-brand/18';
     const ro = this.fieldsLocked() ? ' bg-surface-alt/40 cursor-default' : '';
     return `${TEXTAREA_BASE} ${state}${ro}`;

@@ -23,7 +23,7 @@
           @for (row of rows(); track rowKey()(row)) {
             <tr class="border-b border-border last:border-0 hover:bg-table-hover">
               @for (col of columns(); track col.key) {
-                <td class="px-4 py-5 text-text" [class]="alignClass(col.align)">
+                <td class="px-4 py-5 text-fg" [class]="alignClass(col.align)">
                   @if (templateFor(col.key); as tpl) {
                     <ng-container [ngTemplateOutlet]="tpl" [ngTemplateOutletContext]="{ $implicit: row }" />
                   } @else {

@@ -1,5 +1,5 @@
 @if (error()) {
-  <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+  <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
     <i class="ti ti-alert-circle"></i>
     {{ error() }}
   </div>
@@ -12,7 +12,7 @@
   <div class="rounded-xl border border-border bg-surface p-5">
     <div class="mb-1 flex items-center gap-2">
       <h3 class="text-xs font-semibold tracking-wide text-muted uppercase">MRR mensual</h3>
-      <span class="rounded-full bg-chip-wait-bg px-2 py-0.5 text-[0.65rem] font-bold tracking-wide text-chip-wait-fg uppercase">
+      <span class="rounded-full bg-warning-soft px-2 py-0.5 text-[0.65rem] font-bold tracking-wide text-warning uppercase">
         Estimado
       </span>
     </div>
@@ -26,7 +26,7 @@
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
         @for (m of s.by_currency; track m.currency) {
           <div class="rounded-lg bg-bg p-4">
-            <p class="text-xl font-bold text-navy">{{ formatAmount(m.mrr_estimated, m.currency) }}</p>
+            <p class="text-xl font-bold text-fg">{{ formatAmount(m.mrr_estimated, m.currency) }}</p>
             <p class="text-xs text-muted">MRR estimado · {{ m.currency }}</p>
           </div>
         }

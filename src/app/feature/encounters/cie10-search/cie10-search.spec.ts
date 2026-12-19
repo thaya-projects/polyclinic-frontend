@@ -166,7 +166,7 @@ describe('Cie10Search', () => {
     }))));
     type('ce');
     tick();
-    expect(q('cie10-error')?.textContent).toContain('Escribí al menos 2 caracteres para buscar.');
+    expect(q('cie10-error')?.textContent).toContain('Escribe al menos 2 caracteres para buscar.');
   });
 
   it('Escape cierra la lista; error de búsqueda muestra aviso', () => {

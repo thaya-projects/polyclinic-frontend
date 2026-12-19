@@ -4,7 +4,7 @@
       <span class="text-xs font-medium text-muted">Nombre completo</span>
       <input type="text" formControlName="full_name" [class]="inputClass(form.controls.full_name)" />
       @if (isInvalid(form.controls.full_name)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.full_name) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.full_name) }}</span>
       }
     </label>
 
@@ -12,7 +12,7 @@
       <span class="text-xs font-medium text-muted">Relación</span>
       <input type="text" formControlName="relationship" placeholder="ej. Madre, esposo..." [class]="inputClass(form.controls.relationship)" />
       @if (isInvalid(form.controls.relationship)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.relationship) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.relationship) }}</span>
       }
     </label>
 
@@ -20,14 +20,14 @@
       <span class="text-xs font-medium text-muted">Teléfono</span>
       <app-phone-input formControlName="phone" />
       @if (isInvalid(form.controls.phone)) {
-        <span class="text-xs text-red-500">{{ errorMessage(form.controls.phone) }}</span>
+        <span class="text-xs text-danger">{{ errorMessage(form.controls.phone) }}</span>
       }
     </div>
   </div>
 
   <div class="flex justify-end gap-3">
     <button type="button" (click)="cancel()" [disabled]="saving()"
-      class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-navy transition-colors hover:border-brand hover:text-brand disabled:opacity-50">
+      class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg disabled:opacity-50">
       Cancelar
     </button>
     <button type="submit" [disabled]="saving()"

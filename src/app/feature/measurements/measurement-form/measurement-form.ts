@@ -146,7 +146,7 @@ export class MeasurementForm {
 
   inputClass(control: AbstractControl, extra = ''): string {
     return `${INPUT_BASE_CLASS} w-full ${extra} ${this.showError(control)
-      ? 'border-red-400 focus:border-red-400 focus:ring-red-400/18'
+      ? 'border-danger focus:border-danger focus:ring-danger/18'
       : 'border-border focus:border-brand focus:ring-brand/18'}`;
   }
 
@@ -185,13 +185,13 @@ export class MeasurementForm {
   }
 
   typeErrorText(): string {
-    return this.serverError(this.form.controls.type) ?? 'Elegí un tipo.';
+    return this.serverError(this.form.controls.type) ?? 'Elige un tipo.';
   }
 
   unitErrorText(): string {
     const control = this.form.controls.unit;
     return this.serverError(control)
-      ?? (control.hasError('maxlength') ? `Máximo ${this.unitLimit} caracteres.` : 'Indicá la unidad.');
+      ?? (control.hasError('maxlength') ? `Máximo ${this.unitLimit} caracteres.` : 'Indica la unidad.');
   }
 
   noteErrorText(): string {
@@ -202,7 +202,7 @@ export class MeasurementForm {
     const errors = this.form.controls.value.errors;
     if (!errors) return '';
     if (typeof errors['server'] === 'string') return errors['server'];
-    if (errors['required']) return 'Ingresá un valor numérico.';
+    if (errors['required']) return 'Ingresa un valor numérico.';
     if (errors['range']) return this.rangeText() ?? 'Valor fuera de rango.';
     if (errors['decimals']) return `Hasta ${MEASUREMENT_LIMITS.decimals} decimales.`;
     if (errors['tooLarge']) return 'El valor es demasiado grande.';
@@ -213,8 +213,8 @@ export class MeasurementForm {
     const errors = this.form.controls.custom_type.errors;
     if (!errors) return '';
     if (typeof errors['server'] === 'string') return errors['server'];
-    if (errors['required']) return 'Ingresá el código del tipo.';
-    if (errors['known']) return 'Ese tipo ya está en el catálogo: elegilo de la lista.';
+    if (errors['required']) return 'Ingresa el código del tipo.';
+    if (errors['known']) return 'Ese tipo ya está en el catálogo: elígelo de la lista.';
     return MEASUREMENT_TYPE_FORMAT_MESSAGE;
   }
 
@@ -222,8 +222,8 @@ export class MeasurementForm {
     const errors = this.form.controls.measured_at.errors;
     if (!errors) return '';
     if (typeof errors['server'] === 'string') return errors['server'];
-    if (errors['required']) return 'Indicá la fecha y hora de la medición.';
-    if (errors['nonexistent']) return 'Esa hora no existe en tu zona horaria por el cambio de horario. Elegí otra.';
+    if (errors['required']) return 'Indica la fecha y hora de la medición.';
+    if (errors['nonexistent']) return 'Esa hora no existe en tu zona horaria por el cambio de horario. Elige otra.';
     if (errors['future']) return 'La fecha de medición no puede ser futura.';
     if (errors['tooOld']) return 'La fecha de medición no puede ser anterior a 1900.';
     return 'Fecha inválida.';

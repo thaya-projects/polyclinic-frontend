@@ -9,9 +9,9 @@ const err = (status: number, error: unknown) => new HttpErrorResponse({ status, 
 describe('server-errors.util', () => {
   it('400 de model binding: ignora "request" y nombra el campo con un motivo según su tipo', () => {
     const body = { errors: { request: ['The request field is required.'], '$.sex': ['The JSON value could not be converted to X. Path: $.sex'] } };
-    expect(extractServerError(err(400, body))).toEqual({ field: 'sex', message: 'Elegí una de las opciones de la lista.' });
+    expect(extractServerError(err(400, body))).toEqual({ field: 'sex', message: 'Elige una de las opciones de la lista.' });
     expect(validationErrorMessage(err(400, { errors: { request: ['x'], '$.birth_date': ['The JSON value could not be converted'] } })))
-      .toBe('Fecha de nacimiento: Ingresá una fecha válida.');
+      .toBe('Fecha de nacimiento: Ingresa una fecha válida.');
   });
 
   it('409 de código repetido marca el input `code` con el motivo', () => {
@@ -29,7 +29,7 @@ describe('server-errors.util', () => {
 
   it('reglas de negocio sin campo: texto propio en español', () => {
     expect(knownServerMessage(err(409, { detail: "Invoice 'x' cannot be issued because it has no items." })))
-      .toBe('La factura no tiene ítems: agregá al menos uno antes de emitirla.');
+      .toBe('La factura no tiene ítems: agrega al menos uno antes de emitirla.');
     expect(knownServerMessage(err(409, { detail: "Payment of 99999 exceeds the remaining balance of 230,00 for invoice 'x'." })))
       .toBe('El monto (99999) supera el saldo pendiente de la factura (230,00).');
     expect(knownServerMessage(err(409, { detail: "Appointment cannot transition from 'Completed' to 'Scheduled'." })))

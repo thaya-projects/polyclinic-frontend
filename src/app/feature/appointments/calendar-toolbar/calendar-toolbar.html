@@ -1,48 +1,61 @@
-<div class="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
-  <div class="flex flex-wrap items-center gap-2">
-    <button type="button" (click)="goPrev()" aria-label="Anterior"
-      class="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-navy transition-colors hover:border-brand hover:text-brand">
-      <i class="ti ti-chevron-left"></i>
-    </button>
-    <button type="button" (click)="goToday()"
-      class="flex h-9 items-center justify-center rounded-lg border border-border px-3 text-sm font-medium text-navy transition-colors hover:border-brand hover:text-brand">
-      Hoy
-    </button>
-    <button type="button" (click)="goNext()" aria-label="Siguiente"
-      class="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-navy transition-colors hover:border-brand hover:text-brand">
-      <i class="ti ti-chevron-right"></i>
-    </button>
-    <span class="ml-2 text-sm font-semibold text-navy capitalize">{{ rangeLabel() }}</span>
+<div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+  <div class="flex items-center gap-3">
+    <div class="flex items-center rounded-xl border border-border bg-surface p-0.5 shadow-[0_1px_2px_rgb(3_34_70/0.05)]">
+      <button type="button" (click)="goPrev()" [attr.aria-label]="viewMode() === 'day' ? 'Día anterior' : 'Semana anterior'"
+        class="flex size-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-alt hover:text-fg focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none">
+        <i class="ti ti-chevron-left" aria-hidden="true"></i>
+      </button>
+      <button type="button" (click)="goToday()"
+        class="h-9 rounded-lg px-3 text-sm font-medium text-fg transition-colors hover:bg-surface-alt focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none">
+        Hoy
+      </button>
+      <button type="button" (click)="goNext()" [attr.aria-label]="viewMode() === 'day' ? 'Día siguiente' : 'Semana siguiente'"
+        class="flex size-9 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-alt hover:text-fg focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none">
+        <i class="ti ti-chevron-right" aria-hidden="true"></i>
+      </button>
+    </div>
+    <p class="text-lg font-semibold tracking-tight text-fg" aria-live="polite">{{ rangeLabel() }}</p>
   </div>
 
   <div class="flex flex-wrap items-center gap-2">
     @if (!hideProfessionalFilter()) {
-      <select [value]="selectedProfessionalId()" (change)="selectProfessional($any($event.target).value)"
-        class="h-9 rounded-lg border border-border bg-surface px-3 text-sm text-text">
-        <option value="">Todos los profesionales</option>
-        @for (p of professionals(); track p.id) {
-          <option [value]="p.id">{{ p.full_name }}</option>
-        }
-      </select>
+      <label class="relative">
+        <span class="sr-only">Profesional</span>
+        <i class="ti ti-stethoscope pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted" aria-hidden="true"></i>
+        <select [value]="selectedProfessionalId()" (change)="selectProfessional($any($event.target).value)"
+          class="h-10 rounded-xl border border-border bg-surface pr-8 pl-9 text-sm text-fg transition-colors hover:border-brand/50 focus:border-brand focus:ring-3 focus:ring-brand/18 focus:outline-none">
+          <option value="">Todos los profesionales</option>
+          @for (p of professionals(); track p.id) {
+            <option [value]="p.id">{{ p.full_name }}</option>
+          }
+        </select>
+      </label>
     }
 
-    <select [value]="selectedBranchId()" (change)="selectBranch($any($event.target).value)"
-      class="h-9 rounded-lg border border-border bg-surface px-3 text-sm text-text">
-      <option value="">Todas las sucursales</option>
-      @for (b of branches(); track b.id) {
-        <option [value]="b.id">{{ b.name }}</option>
-      }
-    </select>
+    <label class="relative">
+      <span class="sr-only">Sucursal</span>
+      <i class="ti ti-building-hospital pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-muted" aria-hidden="true"></i>
+      <select [value]="selectedBranchId()" (change)="selectBranch($any($event.target).value)"
+        class="h-10 rounded-xl border border-border bg-surface pr-8 pl-9 text-sm text-fg transition-colors hover:border-brand/50 focus:border-brand focus:ring-3 focus:ring-brand/18 focus:outline-none">
+        <option value="">Todas las sucursales</option>
+        @for (b of branches(); track b.id) {
+          <option [value]="b.id">{{ b.name }}</option>
+        }
+      </select>
+    </label>
 
-    <div class="flex overflow-hidden rounded-lg border border-border">
-      <button type="button" (click)="setViewMode('day')"
-        class="px-3 py-1.5 text-sm font-medium transition-colors"
-        [class]="viewMode() === 'day' ? 'bg-brand text-white' : 'text-navy hover:bg-icon-soft'">
+    <div role="group" aria-label="Vista"
+      class="relative grid h-10 grid-cols-2 rounded-xl border border-border bg-surface-alt p-0.5" [attr.data-view]="viewMode()">
+      <span class="absolute inset-y-0.5 left-0.5 w-[calc(50%-0.125rem)] rounded-lg bg-surface shadow-[0_1px_3px_rgb(3_34_70/0.14)] transition-transform duration-300 ease-out-expo motion-reduce:transition-none"
+        [class.translate-x-full]="viewMode() === 'week'" aria-hidden="true"></span>
+      <button type="button" (click)="setViewMode('day')" [attr.aria-pressed]="viewMode() === 'day'"
+        class="relative z-10 px-4 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none rounded-lg"
+        [class]="viewMode() === 'day' ? 'text-fg' : 'text-muted hover:text-fg'">
         Día
       </button>
-      <button type="button" (click)="setViewMode('week')"
-        class="px-3 py-1.5 text-sm font-medium transition-colors"
-        [class]="viewMode() === 'week' ? 'bg-brand text-white' : 'text-navy hover:bg-icon-soft'">
+      <button type="button" (click)="setViewMode('week')" [attr.aria-pressed]="viewMode() === 'week'"
+        class="relative z-10 px-4 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:outline-none rounded-lg"
+        [class]="viewMode() === 'week' ? 'text-fg' : 'text-muted hover:text-fg'">
         Semana
       </button>
     </div>

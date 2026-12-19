@@ -23,12 +23,12 @@
            la permanente con piezas del mismo tamaño); crece con el contenedor hasta un tope por columna. -->
       <div class="mx-auto flex flex-col rounded-2xl bg-bg px-4 py-4"
         [style.width]="chartWidth(chart)" [style.max-width.px]="chartMaxWidth(chart)" [style.min-width.px]="chartMinWidth(chart)">
-        <div class="grid grid-cols-3 px-1 pb-1 text-[10px] font-semibold tracking-wide text-fg-subtle uppercase">
+        <div class="grid grid-cols-3 px-1 pb-1 text-[10px] font-semibold tracking-wide text-subtle uppercase">
           <span>Derecha</span><span class="text-center">Superior</span><span class="text-right">Izquierda</span>
         </div>
         <ng-container [ngTemplateOutlet]="arch" [ngTemplateOutletContext]="{ $implicit: chart.upper, upper: true }" />
         <ng-container [ngTemplateOutlet]="arch" [ngTemplateOutletContext]="{ $implicit: chart.lower, upper: false }" />
-        <div class="flex justify-center pt-1 text-[10px] font-semibold tracking-wide text-fg-subtle uppercase">
+        <div class="flex justify-center pt-1 text-[10px] font-semibold tracking-wide text-subtle uppercase">
           <span>Inferior</span>
         </div>
       </div>
@@ -71,7 +71,7 @@
 
     <!-- Resaltado (hover / seleccionada) solo sobre el diente: la banda de números queda continua -->
     <span class="flex w-full flex-col items-center gap-1 rounded-xl px-0.5 transition-colors duration-150 group-focus-visible:ring-2 group-focus-visible:ring-brand/50"
-      [class]="selected ? 'bg-card-accent ring-[1.5px] ring-brand' : 'group-hover:bg-table-hover'"
+      [class]="selected ? 'bg-surface-alt ring-[1.5px] ring-brand' : 'group-hover:bg-table-hover'"
       [class.pt-1.5]="upper" [class.pb-1.5]="!upper" [class.mb-1]="upper" [class.mt-1]="!upper">
       @if (!upper) {
         <ng-container [ngTemplateOutlet]="occlusal" [ngTemplateOutletContext]="{ $implicit: fdi }" />
@@ -79,7 +79,7 @@
 
       <!-- Silueta vestibular: raíz hacia afuera de la boca, corona hacia la línea oclusal -->
       <svg [attr.viewBox]="toothShape.viewBox" class="block" [style.width.%]="silhouetteWidthPct(fdi)" aria-hidden="true" stroke-width="1.25" stroke-linejoin="round"
-        [class]="selected ? 'text-brand' : 'text-tooth-stroke group-hover:text-navy/60'">
+        [class]="selected ? 'text-brand-fg' : 'text-tooth-stroke group-hover:text-fg/60'">
         <g [attr.transform]="upper ? null : 'matrix(1 0 0 -1 0 76)'" stroke="currentColor">
           @for (root of toothShape.roots; track $index) {
             <path [attr.d]="root" fill="url(#odo-root)" />
@@ -106,7 +106,7 @@
 <ng-template #number let-fdi let-selected="selected">
   <span class="flex h-8 items-center">
     <span class="rounded-full px-2 py-1 text-xs leading-none font-semibold tabular-nums transition-colors"
-      [class]="selected ? 'bg-brand text-white' : 'text-navy group-hover:text-brand'">{{ fdi }}</span>
+      [class]="selected ? 'bg-brand text-white' : 'text-fg group-hover:text-brand-fg'">{{ fdi }}</span>
   </span>
 </ng-template>
 

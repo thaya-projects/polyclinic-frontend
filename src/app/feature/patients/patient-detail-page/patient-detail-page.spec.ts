@@ -29,10 +29,9 @@ const ROUTES = [
   { path: 'patients/:patientId/odontogram', component: Stub },
 ];
 
-// Fase 4: botones "Encuentros" / "Nueva nota" de la ficha según el acceso a notas clínicas.
-// Saltado: ENCOUNTER_QUICK_ACTIONS_VISIBLE en patient-ficha-tabs.ts está en
-// false (ocultos a pedido, no se quitó el código) — reactivar junto con eso.
-describe.skip('PatientDetailPage: botones de encuentros', () => {
+// Fase 4: botones "Encuentros"/"Signos vitales"/"Recetas" de la ficha según el
+// acceso a notas clínicas (reactivados e integrados a la barra única de tabs).
+describe('PatientDetailPage: botones de encuentros', () => {
   let harness: RouterTestingHarness;
   let repo: MockEncountersRepository;
   let http: HttpTestingController;
@@ -62,10 +61,9 @@ describe.skip('PatientDetailPage: botones de encuentros', () => {
     harness = await RouterTestingHarness.create();
   });
 
-  it('profesional activo: ambos botones habilitados', async () => {
+  it('profesional activo: botones habilitados', async () => {
     await open();
     expect(q('patient-encounters')?.disabled).toBe(false);
-    expect(q('patient-new-encounter')?.disabled).toBe(false);
   });
 
   it('"Signos vitales" junto a "Encuentros": habilitado y navega a /patients/:id/measurements', async () => {
@@ -100,17 +98,8 @@ describe.skip('PatientDetailPage: botones de encuentros', () => {
     repo.setCurrentUser('user-sin-profesional');
     await open();
     expect(q('patient-encounters')).toBeNull();
-    expect(q('patient-new-encounter')).toBeNull();
     expect(q('patient-measurements')).toBeNull();
     expect(q('patient-prescriptions')).toBeNull();
-  });
-
-  it('admin con clinical.void sin profesional: ve Encuentros, "Nueva nota" deshabilitada', async () => {
-    repo.setCurrentUser('admin-user', ['clinical.void']);
-    await open();
-    expect(q('patient-encounters')?.disabled).toBe(false);
-    expect(q('patient-new-encounter')?.disabled).toBe(true);
-    expect(q('patient-new-encounter')?.title).toBe('Solo profesionales pueden crear encuentros.');
   });
 
   it('mientras se verifica el acceso: deshabilitados con "Cargando…"', async () => {
@@ -118,12 +107,6 @@ describe.skip('PatientDetailPage: botones de encuentros', () => {
     await open();
     expect(q('patient-encounters')?.disabled).toBe(true);
     expect(q('patient-encounters')?.title).toBe('Cargando…');
-  });
-
-  it('paciente inactivo: "Nueva nota" deshabilitada con "Paciente inactivo"', async () => {
-    await open({ ...PATIENT, is_active: false });
-    expect(q('patient-new-encounter')?.disabled).toBe(true);
-    expect(q('patient-new-encounter')?.title).toBe('Paciente inactivo');
   });
 });
 

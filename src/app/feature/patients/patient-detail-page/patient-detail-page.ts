@@ -42,7 +42,7 @@ export class PatientDetailPage {
     if (err) return err;
     const patient = this.patientToDeactivate();
     return patient
-      ? `¿Seguro que querés desactivar a "${patient.first_name} ${patient.last_name}"? Ya no va a poder ser agendado hasta reactivarlo.`
+      ? `¿Seguro que quieres desactivar a "${patient.first_name} ${patient.last_name}"? Ya no va a poder ser agendado hasta reactivarlo.`
       : '';
   });
 

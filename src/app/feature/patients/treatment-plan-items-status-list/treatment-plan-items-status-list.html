@@ -8,26 +8,56 @@
       <div class="flex flex-col gap-3 rounded-xl border border-border bg-surface p-4">
         <div class="flex items-center justify-between gap-3">
           <div class="flex min-w-0 flex-col">
-            <span class="truncate text-sm font-medium text-text">{{ item.description }}</span>
+            <span class="truncate text-sm font-medium text-fg">{{ item.description }}</span>
             <span class="text-xs text-muted">
               {{ item.quantity }} × {{ item.unit_price.toFixed(2) }}
               @if (item.tooth_fdi) { · Pieza {{ item.tooth_fdi }} }
             </span>
           </div>
           <div class="flex items-center gap-3">
-            <span class="text-sm font-semibold text-text">{{ subtotal(item).toFixed(2) }}</span>
+            <span class="text-sm font-semibold text-fg">{{ subtotal(item).toFixed(2) }}</span>
+            @if (canComplete(item)) {
+              <button type="button" (click)="toggleComplete(item.id)"
+                class="rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg">
+                Completar
+              </button>
+            }
             @if (item.status === 'completed') {
-              <button type="button" (click)="bill.emit(item)"
-                class="rounded-lg border border-brand px-2.5 py-1.5 text-xs font-medium text-brand transition-colors hover:bg-brand hover:text-white">
-                Facturar
+              <button type="button" (click)="bill.emit(item)" [disabled]="billedItemIds().has(item.id)"
+                [title]="billedItemIds().has(item.id) ? 'Ya facturado' : ''"
+                class="rounded-lg border border-brand px-2.5 py-1.5 text-xs font-medium text-brand-fg transition-colors hover:bg-brand hover:text-white disabled:cursor-not-allowed disabled:border-border disabled:text-muted disabled:hover:bg-transparent">
+                {{ billedItemIds().has(item.id) ? 'Ya facturado' : 'Facturar' }}
               </button>
             }
             <button type="button" (click)="remove.emit(item.id)"
-              class="rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium text-navy transition-colors hover:border-red-400 hover:text-red-500">
+              class="rounded-lg border border-border px-2.5 py-1.5 text-xs font-medium text-fg transition-colors hover:border-danger hover:text-danger">
               Quitar
             </button>
           </div>
         </div>
+
+        @if (completingId() === item.id) {
+          <div class="flex flex-wrap items-end gap-2 rounded-lg border border-border bg-canvas p-3">
+            <label class="flex flex-1 flex-col gap-1.5">
+              <span class="text-xs font-medium text-muted">Cita (opcional)</span>
+              <select [value]="completingAppointmentId()" (change)="completingAppointmentId.set($any($event.target).value)"
+                class="h-9 rounded-lg border border-border bg-surface px-2 text-xs text-fg">
+                <option value="">Sin vincular</option>
+                @for (apt of appointments(); track apt.id) {
+                  <option [value]="apt.id">{{ apt.label }}</option>
+                }
+              </select>
+            </label>
+            <button type="button" (click)="confirmComplete(item.id)"
+              class="flex h-9 items-center justify-center rounded-lg bg-brand px-3 text-xs font-medium text-white transition-colors hover:bg-brand-dark">
+              Confirmar
+            </button>
+            <button type="button" (click)="toggleComplete(item.id)"
+              class="flex h-9 items-center justify-center rounded-lg border border-border px-3 text-xs font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg">
+              Cancelar
+            </button>
+          </div>
+        }
 
         <app-treatment-plan-item-status-form
           [item]="item"

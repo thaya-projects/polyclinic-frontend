@@ -7,11 +7,11 @@
 
       <app-data-table [columns]="columns" [rows]="rowsFor(group.services)" emptyMessage="Todavía no hay servicios en esta categoría.">
         <ng-template appDataTableCell="code" let-row>
-          <code class="rounded bg-icon-soft px-1.5 py-0.5 text-xs text-muted">{{ row.code }}</code>
+          <code class="rounded bg-brand-soft px-1.5 py-0.5 text-xs text-muted">{{ row.code }}</code>
         </ng-template>
 
         <ng-template appDataTableCell="name" let-row>
-          <span class="font-semibold text-text">{{ row.name }}</span>
+          <span class="font-semibold text-fg">{{ row.name }}</span>
         </ng-template>
 
         <ng-template appDataTableCell="duration_minutes" let-row>
@@ -29,12 +29,12 @@
         <ng-template appDataTableCell="actions" let-row>
           <div class="flex items-center justify-end gap-2">
             <button type="button" (click)="edit.emit(row)"
-              class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-navy transition-colors hover:border-brand hover:text-brand">
+              class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg">
               Editar
             </button>
             <button type="button" (click)="toggleActive.emit(row)"
-              class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-navy transition-colors"
-              [class]="row.is_active ? 'hover:border-red-400 hover:text-red-500' : 'hover:border-brand hover:text-brand'">
+              class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-fg transition-colors"
+              [class]="row.is_active ? 'hover:border-danger hover:text-danger' : 'hover:border-brand hover:text-brand-fg'">
               {{ row.is_active ? 'Desactivar' : 'Activar' }}
             </button>
           </div>

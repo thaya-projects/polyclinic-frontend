@@ -4,6 +4,7 @@ import { Observable, map, switchMap, tap } from 'rxjs';
 import { TreatmentPlanItemsApi } from './treatment-plan-items-api';
 import { TreatmentPlansService } from './treatment-plans.service';
 import {
+  CompleteTreatmentPlanItemDto,
   TreatmentPlanItem,
   TreatmentPlanItemDto,
   TreatmentPlanItemStatusChangeDto,
@@ -71,6 +72,15 @@ export class TreatmentPlanItemsService {
   // nunca se mandan desde acá.
   changeStatus(planId: string, itemId: string, dto: TreatmentPlanItemStatusChangeDto): Observable<TreatmentPlanItem> {
     return this.api.changeStatus(planId, itemId, dto).pipe(
+      tap(item => this.upsertLocal(item)),
+      switchMap(item => this.plansSvc.loadDetail(planId).pipe(map(() => item))),
+    );
+  }
+
+  // POST .../items/:itemId/complete — acción dedicada (done_by estricto),
+  // distinta del /status genérico. Mismo refresco del detalle del plan.
+  complete(planId: string, itemId: string, dto: CompleteTreatmentPlanItemDto): Observable<TreatmentPlanItem> {
+    return this.api.complete(planId, itemId, dto).pipe(
       tap(item => this.upsertLocal(item)),
       switchMap(item => this.plansSvc.loadDetail(planId).pipe(map(() => item))),
     );

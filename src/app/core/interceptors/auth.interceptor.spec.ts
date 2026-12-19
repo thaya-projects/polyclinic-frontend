@@ -42,7 +42,7 @@ describe('authInterceptor — sesión expirada', () => {
     http.expectOne(`${environment.apiUrl}/auth/refresh`).flush(null, { status: 401, statusText: 'Unauthorized' });
 
     const errors = TestBed.inject(ToastService).toasts().filter(t => t.tone === 'error');
-    expect(errors.map(t => t.message)).toEqual(['Tu sesión expiró. Iniciá sesión de nuevo.']);
+    expect(errors.map(t => t.message)).toEqual(['Tu sesión expiró. Inicia sesión de nuevo.']);
     expect(logouts).toBe(1);
   });
 });

@@ -8,8 +8,8 @@ function backendText(err: HttpErrorResponse): string | null {
 }
 
 function baseMaterialsMessage(err: HttpErrorResponse): string | null {
-  if (err.status === 401) return 'Tu sesión expiró. Iniciá sesión de nuevo.';
-  if (err.status === 403) return 'No tenés permiso para gestionar el inventario de materiales.';
+  if (err.status === 401) return 'Tu sesión expiró. Inicia sesión de nuevo.';
+  if (err.status === 403) return 'No tienes permiso para gestionar el inventario de materiales.';
   if (err.status === 404) return 'El material ya no existe.';
   if (err.status === 0) return 'No se pudo conectar con el servidor.';
   return null;

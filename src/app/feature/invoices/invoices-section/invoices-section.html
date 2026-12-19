@@ -1,0 +1,22 @@
+<div class="flex flex-col gap-6">
+  <app-invoices-filters [(search)]="search" [(values)]="filters" [(dateFrom)]="dateFrom" [(dateTo)]="dateTo"
+    [hidePatientFilter]="lockedPatientId() !== null" />
+
+  @if (listError()) {
+    <div role="alert" class="flex items-center gap-2 rounded-xl bg-danger-soft px-4 py-3 text-sm text-danger">
+      <i class="ti ti-alert-circle" aria-hidden="true"></i>
+      {{ listError() }}
+    </div>
+  }
+
+  @if (listLoading()) {
+    <div class="flex items-center justify-center gap-2 rounded-xl border border-border bg-surface py-10 text-sm text-muted">
+      <i class="ti ti-loader-2 animate-spin" aria-hidden="true"></i>
+      Cargando facturas...
+    </div>
+  } @else {
+    <app-invoices-table [invoices]="filteredInvoices()" (view)="openDetail($event)" />
+  }
+</div>
+
+<app-invoice-detail-modal [invoiceId]="selectedInvoiceId()" (closed)="closeDetail()" />

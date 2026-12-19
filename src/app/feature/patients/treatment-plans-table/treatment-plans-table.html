@@ -8,13 +8,13 @@
   </ng-template>
 
   <ng-template appDataTableCell="total_estimated" let-row>
-    <span class="font-semibold text-text">{{ formatAmount(row.total_estimated, row.currency) }}</span>
+    <span class="font-semibold text-fg">{{ formatAmount(row.total_estimated, row.currency) }}</span>
   </ng-template>
 
   <ng-template appDataTableCell="actions" let-row>
     <div class="flex items-center justify-end gap-2">
       <button type="button" (click)="view.emit(row)"
-        class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-navy transition-colors hover:border-brand hover:text-brand">
+        class="rounded-lg border border-border px-3 py-1.5 text-xs font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg">
         Ver detalle
       </button>
     </div>

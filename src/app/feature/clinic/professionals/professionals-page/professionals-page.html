@@ -1,7 +1,7 @@
 <div class="flex flex-col gap-6">
   <div class="flex items-center justify-between gap-4">
     <div>
-      <h2 class="text-2xl font-bold text-navy">Profesionales</h2>
+      <h2 class="text-2xl font-bold text-fg">Profesionales</h2>
       <p class="mt-1 text-sm text-muted">Doctores, especialistas y demás profesionales de la clínica.</p>
     </div>
     <button type="button" (click)="openCreateModal()"
@@ -12,13 +12,13 @@
   </div>
 
   @if (listError()) {
-    <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+    <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
       <i class="ti ti-alert-circle"></i>
       {{ listError() }}
     </div>
   }
   @if (deactivateError()) {
-    <div class="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+    <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
       <i class="ti ti-alert-circle"></i>
       {{ deactivateError() }}
     </div>
@@ -39,27 +39,27 @@
 <app-modal [open]="modalMode() === 'create'" title="Nuevo profesional" size="lg" (closed)="closeModal()">
   @if (temporaryPassword(); as tempPassword) {
     <div class="flex flex-col gap-4 px-6 py-5">
-      <div class="flex items-start gap-3 rounded-xl border border-brand/20 bg-icon-soft px-4 py-3 text-sm text-navy">
-        <i class="ti ti-key mt-0.5 text-brand"></i>
+      <div class="flex items-start gap-3 rounded-xl border border-brand/20 bg-brand-soft px-4 py-3 text-sm text-fg">
+        <i class="ti ti-key mt-0.5 text-brand-fg"></i>
         <div>
-          <p class="font-medium">Copiá esta contraseña temporal ahora.</p>
+          <p class="font-medium">Copia esta contraseña temporal ahora.</p>
           <p class="mt-1 text-muted">
             No se envía por correo (la clínica no tiene ese servicio habilitado) y no se vuelve a
-            mostrar en ningún otro lugar — entregásela al profesional de forma segura.
+            mostrar en ningún otro lugar — entrégasela al profesional de forma segura.
           </p>
         </div>
       </div>
       <div class="flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-3">
-        <code class="flex-1 font-mono text-sm text-navy">{{ tempPassword }}</code>
+        <code class="flex-1 font-mono text-sm text-fg">{{ tempPassword }}</code>
         <button type="button" (click)="copyTemporaryPassword()"
-          class="text-xs font-medium text-brand hover:underline">
+          class="text-xs font-medium text-brand-fg hover:underline">
           {{ temporaryPasswordCopied() ? 'Copiado' : 'Copiar' }}
         </button>
       </div>
     </div>
   } @else {
     @if (actionError()) {
-      <div class="mb-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+      <div class="mb-4 flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
         <i class="ti ti-alert-circle"></i>
         {{ actionError() }}
       </div>
@@ -78,7 +78,7 @@
   } @else {
     <div modalFooter class="flex items-center justify-end gap-3 border-t border-border px-6 py-4">
       <button type="button" (click)="closeModal()" [disabled]="saving()"
-        class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-navy transition-colors hover:border-brand hover:text-brand disabled:opacity-50">
+        class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg disabled:opacity-50">
         Cancelar
       </button>
       <button type="button" (click)="submitCreateForm()" [disabled]="saving()"
@@ -93,7 +93,7 @@
 @if (selectedProfessional(); as professional) {
   <app-modal [open]="modalMode() === 'edit'" title="Editar profesional" size="lg" (closed)="closeModal()">
     @if (actionError()) {
-      <div class="mb-4 flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
+      <div class="mb-4 flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
         <i class="ti ti-alert-circle"></i>
         {{ actionError() }}
       </div>
@@ -104,7 +104,7 @@
 
     <div modalFooter class="flex items-center justify-end gap-3 border-t border-border px-6 py-4">
       <button type="button" (click)="closeModal()" [disabled]="saving()"
-        class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-navy transition-colors hover:border-brand hover:text-brand disabled:opacity-50">
+        class="flex h-10 items-center justify-center rounded-xl border border-border px-4 text-sm font-medium text-fg transition-colors hover:border-brand hover:text-brand-fg disabled:opacity-50">
         Cancelar
       </button>
       <button type="button" (click)="editForm.submit()" [disabled]="saving()"

@@ -19,11 +19,11 @@ export class ToastContainer {
   toneClass(tone: ToastTone): string {
     switch (tone) {
       case 'error':
-        return 'bg-chip-danger-bg text-chip-danger-fg';
+        return 'bg-danger-soft text-danger';
       case 'success':
-        return 'bg-chip-ok-bg text-chip-ok-fg';
+        return 'bg-success-soft text-success';
       default:
-        return 'bg-icon-soft text-fg';
+        return 'bg-brand-soft text-fg';
     }
   }
 

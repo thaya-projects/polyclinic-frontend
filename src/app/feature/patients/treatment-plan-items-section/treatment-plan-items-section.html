@@ -1,0 +1,65 @@
+@if (planProgress(); as progress) {
+  <div class="flex flex-col gap-1.5">
+    <div class="flex items-center justify-between text-xs text-muted">
+      <span class="font-semibold tracking-wide uppercase">Avance</span>
+      <span>{{ progress.completed_items }}/{{ progress.total_items }} items · {{ progress.percent.toFixed(0) }}%</span>
+    </div>
+    <div class="h-2 overflow-hidden rounded-full bg-border">
+      <div class="h-full rounded-full bg-brand" [style.width.%]="progress.percent"></div>
+    </div>
+  </div>
+}
+
+<section class="flex flex-col gap-3 border-t border-border pt-4">
+  <div class="flex items-center justify-between">
+    <h4 class="text-xs font-semibold tracking-wide text-muted uppercase">Items</h4>
+    @if (!addingItem()) {
+      <button type="button" (click)="openAddItem()" class="text-xs font-medium text-brand-fg hover:underline">
+        + Agregar item
+      </button>
+    }
+  </div>
+
+  @if (itemActionError()) {
+    <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
+      <i class="ti ti-alert-circle"></i>
+      {{ itemActionError() }}
+    </div>
+  }
+
+  @if (addingItem()) {
+    <div class="rounded-xl border border-border bg-surface p-4">
+      <app-treatment-plan-item-form [resetOnAdd]="false" (added)="onItemAdded($event)" />
+    </div>
+  }
+
+  @if (itemsError()) {
+    <div class="flex items-center gap-2 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger">
+      <i class="ti ti-alert-circle"></i>
+      {{ itemsError() }}
+    </div>
+  }
+
+  @if (itemsLoading()) {
+    <div class="flex items-center justify-center gap-2 rounded-xl border border-border bg-surface py-8 text-sm text-muted">
+      <i class="ti ti-loader-2 animate-spin"></i>
+      Cargando items...
+    </div>
+  } @else {
+    <app-treatment-plan-items-status-list
+      [items]="items()"
+      [appointments]="appointmentOptions()"
+      [savingItemId]="itemStatusSavingId()"
+      [billedItemIds]="billedItemIds()"
+      (changed)="onItemStatusChanged($event)"
+      (remove)="onItemRemoved($event)"
+      (bill)="openBill($event)"
+      (complete)="onItemCompleted($event)" />
+  }
+</section>
+
+<app-bill-treatment-plan-item-modal
+  [patientId]="patientId()"
+  [item]="billingItem()"
+  [currency]="plan().currency"
+  (closed)="closeBill()" />

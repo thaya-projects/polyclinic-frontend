@@ -128,15 +128,15 @@ describe('odontogramError: condiciones por pieza (/teeth)', () => {
   });
 
   it('422 tooth_fdi requerido / de otra dentición', () => {
-    expect(msg(422, "tooth_fdi is required. (Parameter 'tooth_fdi')").message).toBe('Elegí la pieza a marcar.');
+    expect(msg(422, "tooth_fdi is required. (Parameter 'tooth_fdi')").message).toBe('Elige la pieza a marcar.');
     expect(msg(422, "tooth_fdi 51 is not valid for a 'permanent' dentition.").message)
       .toBe('La pieza 51 no corresponde a la dentición permanente de este odontograma.');
   });
 
   it('422 condition_id requerido / inexistente en el catálogo', () => {
-    expect(msg(422, "condition_id is required. (Parameter 'condition_id')").message).toBe('Elegí una condición del catálogo.');
+    expect(msg(422, "condition_id is required. (Parameter 'condition_id')").message).toBe('Elige una condición del catálogo.');
     expect(msg(422, "condition_id '3f1c' does not exist in the dental condition catalog.").message)
-      .toBe('La condición elegida ya no existe en el catálogo dental. Recargá la página y elegí otra.');
+      .toBe('La condición elegida ya no existe en el catálogo dental. Recarga la página y elige otra.');
   });
 
   it('422 surface / state / note', () => {
@@ -191,6 +191,6 @@ describe('odontogramError 422 no reconocido', () => {
     expect(odontogramError(httpErr(422, { detail: 'Something odd happened.', field: 'note' })).message)
       .toBe(ODONTOGRAM_VALIDATION_MESSAGE);
     expect(odontogramError(httpErr(400, { errors: { '$.surface': ['The JSON value could not be converted.'] } })).message)
-      .toBe('Cara: Elegí una de las opciones de la lista.');
+      .toBe('Cara: Elige una de las opciones de la lista.');
   });
 });
